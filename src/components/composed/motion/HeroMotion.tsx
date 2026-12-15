@@ -1,15 +1,9 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
-import {
-  easeOut,
-  heroWordContainer,
-  heroWordItem,
-  scaleInVariants,
-} from "@/lib/motion";
-import { cn } from "@/lib/utils";
+import { easeOut, heroWordContainer, heroWordItem } from "@/lib/motion";
 
 type HeroTitleProps = {
   title: string;
@@ -65,36 +59,5 @@ export function HeroActions({ children, className }: HeroActionsProps) {
     >
       {children}
     </motion.div>
-  );
-}
-
-type HeroPhotoProps = {
-  children: ReactNode;
-  className?: string;
-};
-
-/** Visible from `lg+` via CSS; motion entrance avoids matchMedia hydration flash. */
-export function HeroPhoto({ children, className }: HeroPhotoProps) {
-  const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    return <div className={cn("hidden lg:flex", className)}>{children}</div>;
-  }
-
-  return (
-    <div className={cn("hidden lg:flex", className)}>
-      <AnimatePresence>
-        <motion.div
-          key="hero-photo"
-          className="flex items-center justify-center"
-          variants={scaleInVariants}
-          initial="hidden"
-          animate="visible"
-          transition={{ ...easeOut, delay: 0.35 }}
-        >
-          {children}
-        </motion.div>
-      </AnimatePresence>
-    </div>
   );
 }

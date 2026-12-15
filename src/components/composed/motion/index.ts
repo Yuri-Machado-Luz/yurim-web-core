@@ -1,5 +1,5 @@
 export { FadeIn } from "./FadeIn";
-export { HeroActions, HeroPhoto, HeroTitle } from "./HeroMotion";
+export { HeroActions, HeroTitle } from "./HeroMotion";
 export {
   MotionSection,
   RecentWritingList,
