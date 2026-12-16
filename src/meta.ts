@@ -9,7 +9,7 @@ export const SITE = {
   titleDefault: "Yuri Machado Luz",
   titleTemplate: "%s · Yuri Machado Luz",
   description:
-    "Yuri Machado Luz — desenvolvedor full-stack em Santo André, SP. Sistemas web, APIs e automações com React, Next.js e TypeScript.",
+    "Yuri Machado Luz — desenvolvedor full-stack em São Paulo, SP. Sistemas web, APIs e automações com React, Next.js e TypeScript.",
   locale: "pt-BR",
   localeOg: "pt_BR",
   siteUrl: "https://www.yurimachado.dev.br",
@@ -75,7 +75,7 @@ export const SEO_KEYWORDS = [
   "APIs",
   "automações",
   "sistemas web",
-  "Santo André",
+  "São Paulo",
 ] as const;
 
 export const OG_SIZE = ASSETS.og.size;
@@ -249,7 +249,7 @@ export function personJsonLd() {
     jobTitle: SITE.jobTitle,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Santo André",
+      addressLocality: "São Paulo",
       addressCountry: "BR",
     },
     sameAs: [SITE.social.github, SITE.social.linkedin],
