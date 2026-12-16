@@ -1,7 +1,7 @@
 {
   "name": "yurim-web-core",
   "private": true,
-  "version": "5.1.2",
+  "version": "5.2.0-alpha.2",
   "description": "yurimachado.dev.br — portfolio + blog (Next.js)",
   "packageManager": "pnpm@11.18.0",
   "scripts": {
@@ -19,6 +19,8 @@
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
+    "@fontsource/fraunces": "^5.3.2",
+    "@fontsource/inter": "^5.3.2",
     "@hookform/resolvers": "^5.9.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
