@@ -14,15 +14,38 @@ function localizedUrl(locale: string, path: string) {
   return `${base}/${locale}${path === "/" ? "" : path}`;
 }
 
+function contentDate(post: {
+  updatedAt?: string;
+  pubDate?: string;
+}): Date | undefined {
+  const value = post.updatedAt ?? post.pubDate;
+  return value ? new Date(value) : undefined;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = listPostMeta();
   const entries: MetadataRoute.Sitemap = [];
+
+  // lastModified vem do conteúdo, não da data do build: rebuild sem
+  // mudança de conteúdo não deve fingir atualização para o buscador.
+  const latestContent = posts
+    .map(contentDate)
+    .filter((date): date is Date => Boolean(date))
+    .sort((a, b) => b.getTime() - a.getTime())[0];
+  const latestProject = posts
+    .filter((post) => post.format === "projeto")
+    .map(contentDate)
+    .filter((date): date is Date => Boolean(date))
+    .sort((a, b) => b.getTime() - a.getTime())[0];
 
   for (const locale of routing.locales) {
     for (const path of STATIC_PATHS) {
       entries.push({
         url: localizedUrl(locale, path),
-        lastModified: new Date(),
+        lastModified:
+          path === "/projetos"
+            ? (latestProject ?? latestContent)
+            : latestContent,
         changeFrequency: path === "/blog" ? "weekly" : "monthly",
         priority: path === "/" ? 1 : 0.7,
       });
@@ -31,11 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const post of posts) {
       entries.push({
         url: localizedUrl(locale, post.href),
-        lastModified: post.updatedAt
-          ? new Date(post.updatedAt)
-          : post.pubDate
-            ? new Date(post.pubDate)
-            : new Date(),
+        lastModified: contentDate(post),
         changeFrequency: "monthly",
         priority: 0.6,
       });

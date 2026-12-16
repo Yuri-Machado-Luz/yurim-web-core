@@ -13,8 +13,8 @@ type FadeInProps = HTMLMotionProps<"div"> & {
 export function FadeIn({
   children,
   delay = 0,
-  initial = { opacity: 0, y: 20 },
-  whileInView = { opacity: 1, y: 0 },
+  initial = { y: 14 },
+  whileInView = { y: 0 },
   transition = easeOut,
   viewport = viewportOnce,
   ...props
@@ -29,7 +29,7 @@ export function FadeIn({
     <motion.div
       initial={initial}
       whileInView={whileInView}
-      transition={{ ...transition, delay }}
+      transition={{ ...transition, delay: Math.min(delay, 0.15) }}
       viewport={viewport}
       {...props}
     >

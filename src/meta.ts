@@ -8,7 +8,8 @@ export const SITE = {
   shortName: "Yuri Machado",
   titleDefault: "Yuri Machado Luz",
   titleTemplate: "%s · Yuri Machado Luz",
-  description: "Sistemas web, APIs e automações.",
+  description:
+    "Yuri Machado Luz — desenvolvedor full-stack em Santo André, SP. Sistemas web, APIs e automações com React, Next.js e TypeScript.",
   locale: "pt-BR",
   localeOg: "pt_BR",
   siteUrl: "https://www.yurimachado.dev.br",
@@ -64,7 +65,7 @@ export type OgKind = keyof typeof ASSETS.og.images;
 export const SITE_ICONS = {
   icon: [{ url: ASSETS.favicon.href, type: ASSETS.favicon.type }],
   shortcut: [ASSETS.favicon.href],
-  apple: [{ url: ASSETS.favicon.href, type: ASSETS.favicon.type }],
+  apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
 };
 
 export const SEO_KEYWORDS = [
@@ -74,7 +75,7 @@ export const SEO_KEYWORDS = [
   "APIs",
   "automações",
   "sistemas web",
-  "São Paulo",
+  "Santo André",
 ] as const;
 
 export const OG_SIZE = ASSETS.og.size;
@@ -110,6 +111,7 @@ export function rootMetadata(locale?: string): Metadata {
     keywords: [...SEO_KEYWORDS],
     category: "technology",
     icons: SITE_ICONS,
+    manifest: "/manifest.webmanifest",
     alternates: {
       canonical:
         locale && locale !== routing.defaultLocale
@@ -152,6 +154,11 @@ export function pageMetadata(input: {
   path: string;
   locale?: string;
   og?: OgKind;
+  article?: {
+    publishedTime?: string;
+    modifiedTime?: string;
+    authors?: string[];
+  };
 }) {
   const image = getOgImage(input.og ?? "portfolio");
   const routePath =
@@ -176,7 +183,14 @@ export function pageMetadata(input: {
       languages,
     },
     openGraph: {
-      type: "website",
+      type: input.article ? "article" : "website",
+      ...(input.article
+        ? {
+            publishedTime: input.article.publishedTime,
+            modifiedTime: input.article.modifiedTime,
+            authors: input.article.authors ?? [SITE.author],
+          }
+        : {}),
       locale: input.locale === "en" ? "en_US" : SITE.localeOg,
       url,
       siteName: SITE.name,
@@ -235,7 +249,7 @@ export function personJsonLd() {
     jobTitle: SITE.jobTitle,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "São Paulo",
+      addressLocality: "Santo André",
       addressCountry: "BR",
     },
     sameAs: [SITE.social.github, SITE.social.linkedin],

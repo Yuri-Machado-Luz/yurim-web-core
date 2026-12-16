@@ -5,7 +5,7 @@ status: desatualizado
 draft: false
 order: 2
 featured: false
-github: "https://github.com/Yuri-Machado-Luz/tool.autohotkey-macros"
+github: "https://github.com/Yuri-Machado-Luz/tool-autohotkey-macros"
 pubDate: 2026-03-17
 updatedAt: 2026-03-23
 ---

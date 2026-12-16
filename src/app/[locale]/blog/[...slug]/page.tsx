@@ -21,6 +21,7 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { STATUS_KEY_MAP } from "@/i18n/types";
 import { getPost, listPostMeta } from "@/lib/content";
+import { formatDate } from "@/lib/date";
 import { proseClassName } from "@/lib/prose";
 import { capitalize } from "@/lib/utils";
 import { pageMetadata } from "@/meta";
@@ -56,6 +57,10 @@ export async function generateMetadata({
     path: post.href,
     locale,
     og: "blog",
+    article: {
+      publishedTime: post.pubDate,
+      modifiedTime: post.updatedAt ?? post.pubDate,
+    },
   });
 }
 
@@ -107,7 +112,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             className="text-muted-foreground text-sm"
             dateTime={post.pubDate}
           >
-            {post.pubDate}
+            {formatDate(post.pubDate, locale)}
           </time>
         ) : null}
       </section>
@@ -123,7 +128,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           <AlertTitle className="text-destructive text-base font-semibold tracking-wide uppercase">
             {postCopy("outdatedWarningTitle")}
           </AlertTitle>
-          <AlertDescription className="text-destructive/90 mt-1 flex flex-col gap-3">
+          <AlertDescription className="text-destructive mt-1 flex flex-col gap-3">
             {outdatedDisclaimer.map((line) => (
               <p key={line} className="mb-0!">
                 {line}
@@ -148,13 +153,13 @@ export default async function BlogPostPage({ params }: PageProps) {
       <footer className="mt-10">
         <nav className="flex gap-4 text-sm">
           <Link
-            className="text-primary underline-offset-4 hover:underline"
+            className="text-primary-text underline-offset-4 hover:underline"
             href="/blog"
           >
             {postCopy("backToBlog")}
           </Link>
           <Link
-            className="text-primary underline-offset-4 hover:underline"
+            className="text-primary-text underline-offset-4 hover:underline"
             href="/"
           >
             {postCopy("backToPortfolio")}

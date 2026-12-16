@@ -15,5 +15,6 @@
     "title": "The person behind the code",
     "body": "Background, stack, and education: what I built and where I worked.",
     "cta": "About me"
-  }
+  },
+  "metaDescription": "Yuri Machado Luz — full-stack developer in Santo André, Brazil. Web systems, APIs, and automations with React, Next.js, and TypeScript."
 }

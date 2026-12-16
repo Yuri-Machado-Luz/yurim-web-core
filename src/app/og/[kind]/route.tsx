@@ -106,7 +106,9 @@ export async function GET(
   const { kind: rawKind } = await params;
   const kind = rawKind.replace(/\.png$/, "") as OgKind;
 
-  if (!(kind in TITLES)) {
+  // Allowlist fechada: `in` aceitaria chaves do protótipo
+  // (toString/constructor/__proto__) e a rota respondia 500.
+  if (!Object.hasOwn(TITLES, kind)) {
     return new Response("Not found", { status: 404 });
   }
 

@@ -52,6 +52,7 @@ export default async function ContactPage({ params }: LocalePageProps) {
               namePlaceholder: contact("form.namePlaceholder"),
               emailPlaceholder: contact("form.emailPlaceholder"),
               messagePlaceholder: contact("form.messagePlaceholder"),
+              privacy: contact("form.privacy"),
             }}
           />
         </FadeIn>

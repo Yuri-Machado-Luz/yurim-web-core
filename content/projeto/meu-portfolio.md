@@ -5,7 +5,7 @@ draft: false
 status: desatualizado
 order: 1
 featured: true
-github: "https://github.com/Yuri-Machado-Luz/personal--portfolio"
+github: "https://github.com/Yuri-Machado-Luz/yurim-web-core"
 liveLink: "https://www.yurimachado.dev.br"
 ---
 

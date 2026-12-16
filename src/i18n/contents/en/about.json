@@ -1,5 +1,6 @@
 {
   "title": "Yuri Machado Luz",
+  "metaTitle": "About",
   "description": "Full-Stack Developer · Systems Analyst · São Paulo, Brazil",
   "bio": [
     "Independent full-stack developer since 2020. I build web systems, APIs, and automations for small businesses and my own products.",
@@ -20,6 +21,8 @@
     "navLabel": "Download resume",
     "pdf": "Download resume as PDF",
     "docx": "Download resume as DOCX",
-    "json": "Download resume as JSON"
+    "json": "Download resume as JSON",
+    "heading": "Download resume",
+    "yaml": "Download resume as YAML"
   }
 }

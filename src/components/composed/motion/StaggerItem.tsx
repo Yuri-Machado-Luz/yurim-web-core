@@ -48,8 +48,8 @@ export function StaggerItem({
       <Comp
         className={className}
         variants={{
-          hidden: { opacity: 0, y: 16 },
-          visible: { opacity: 1, y: 0, transition: easeOut },
+          hidden: { y: 12 },
+          visible: { y: 0, transition: easeOut },
         }}
       >
         {children}
@@ -60,8 +60,8 @@ export function StaggerItem({
   return (
     <Comp
       className={className}
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: 12 }}
+      whileInView={{ y: 0 }}
       viewport={viewportOnce}
       transition={{ ...easeOut, delay: staggerDelay(index) }}
     >

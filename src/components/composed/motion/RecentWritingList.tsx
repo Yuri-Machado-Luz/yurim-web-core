@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 import { Link } from "@/i18n/navigation";
 import { easeOut } from "@/lib/motion";
+import { formatDate } from "@/lib/date";
 import { cn } from "@/lib/utils";
 
 export type RecentWritingItem = {
@@ -20,12 +21,14 @@ type RecentWritingListProps = {
   posts: RecentWritingItem[];
   heading: string;
   viewAllLabel: string;
+  locale: string;
 };
 
 export function RecentWritingList({
   posts,
   heading,
   viewAllLabel,
+  locale,
 }: RecentWritingListProps) {
   const reduceMotion = useReducedMotion();
 
@@ -42,63 +45,65 @@ export function RecentWritingList({
           {viewAllLabel}
         </Link>
       </div>
-      <ul className="flex flex-col gap-2">
-        {posts.map((post) => {
-          const isFeatured = Boolean(post.featured);
-          const body = (
-            <Link
-              href={post.href}
-              className={cn(
-                "group flex transition-[border-color,background-color,color] duration-300 ease-out",
-                isFeatured
-                  ? "surface-glass card-glow-subtle border-primary/40 hover:border-primary/60 flex-col gap-3 rounded-2xl border px-5 py-5 sm:flex-row sm:items-end sm:justify-between"
-                  : "border-border/40 bg-card/30 hover:border-primary/35 items-baseline justify-between gap-4 rounded-xl border px-4 py-3 backdrop-blur-sm",
-              )}
-            >
-              <div className="flex min-w-0 flex-col gap-2">
-                <span
-                  className={cn(
-                    "text-foreground group-hover:text-primary font-medium transition-colors duration-300 ease-out",
-                    isFeatured && "font-heading text-lg md:text-xl",
-                  )}
-                >
-                  {post.title}
-                </span>
-                {isFeatured && post.description ? (
-                  <p className="text-muted-foreground line-clamp-2 text-sm leading-relaxed">
-                    {post.description}
-                  </p>
+      {posts.length === 0 ? null : (
+        <ul className="flex flex-col gap-2">
+          {posts.map((post) => {
+            const isFeatured = Boolean(post.featured);
+            const body = (
+              <Link
+                href={post.href}
+                className={cn(
+                  "group flex transition-[border-color,background-color,color] duration-300 ease-out",
+                  isFeatured
+                    ? "surface-glass card-glow-subtle border-primary/40 hover:border-primary/60 flex-col gap-3 rounded-2xl border px-5 py-5 sm:flex-row sm:items-end sm:justify-between"
+                    : "border-border/40 bg-card/30 hover:border-primary/35 items-baseline justify-between gap-4 rounded-xl border px-4 py-3 backdrop-blur-sm",
+                )}
+              >
+                <div className="flex min-w-0 flex-col gap-2">
+                  <span
+                    className={cn(
+                      "text-foreground group-hover:text-primary-text font-medium transition-colors duration-300 ease-out",
+                      isFeatured && "font-heading text-lg md:text-xl",
+                    )}
+                  >
+                    {post.title}
+                  </span>
+                  {isFeatured && post.description ? (
+                    <p className="text-muted-foreground line-clamp-2 text-sm leading-relaxed">
+                      {post.description}
+                    </p>
+                  ) : null}
+                </div>
+                {post.pubDate ? (
+                  <time
+                    className="text-muted-foreground shrink-0 text-xs"
+                    dateTime={post.pubDate}
+                  >
+                    {formatDate(post.pubDate, locale)}
+                  </time>
                 ) : null}
-              </div>
-              {post.pubDate ? (
-                <time
-                  className="text-muted-foreground shrink-0 text-xs"
-                  dateTime={post.pubDate}
-                >
-                  {post.pubDate}
-                </time>
-              ) : null}
-            </Link>
-          );
+              </Link>
+            );
 
-          if (reduceMotion) {
-            return <li key={post.slug}>{body}</li>;
-          }
+            if (reduceMotion) {
+              return <li key={post.slug}>{body}</li>;
+            }
 
-          return (
-            <motion.li
-              key={post.slug}
-              layout
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10%" }}
-              transition={easeOut}
-            >
-              {body}
-            </motion.li>
-          );
-        })}
-      </ul>
+            return (
+              <motion.li
+                key={post.slug}
+                layout
+                initial={{ y: 10 }}
+                whileInView={{ y: 0 }}
+                viewport={{ once: true, margin: "-10%" }}
+                transition={easeOut}
+              >
+                {body}
+              </motion.li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }
@@ -118,8 +123,8 @@ export function MotionSection({ children, className }: SectionShellProps) {
   return (
     <motion.section
       className={className}
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: 14 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, margin: "-12%" }}
       transition={easeOut}
     >

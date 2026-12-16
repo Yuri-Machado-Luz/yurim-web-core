@@ -34,7 +34,7 @@ export function MobileNav({ items, openLabel, closeLabel }: MobileNavProps) {
           variant="outline"
           size="icon-sm"
           aria-label={openLabel}
-          className="border-border/80"
+          className="border-border/80 size-11"
         >
           <MenuIcon className="size-4" strokeWidth={2} />
         </Button>
@@ -50,8 +50,8 @@ export function MobileNav({ items, openLabel, closeLabel }: MobileNavProps) {
                 item={item}
                 className={
                   item.isContact
-                    ? "mt-3 w-full justify-center"
-                    : "hover:bg-muted/60 w-full justify-center rounded-lg px-3 py-2.5 text-base after:hidden"
+                    ? "mt-3 min-h-11 w-full justify-center"
+                    : "hover:bg-muted/60 min-h-11 w-full justify-center rounded-lg px-3 py-2.5 text-base after:hidden"
                 }
               />
             </SheetClose>

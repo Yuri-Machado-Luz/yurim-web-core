@@ -38,7 +38,7 @@ export function ProjectCard({ project, labels, className }: ProjectCardProps) {
             <CardTitle
               className={cn(
                 "text-xl font-semibold tracking-tight",
-                "text-foreground group-hover/title:text-primary transition-colors duration-300 ease-out",
+                "text-foreground group-hover/title:text-primary-text transition-colors duration-300 ease-out",
               )}
             >
               {project.title}

@@ -21,6 +21,7 @@ export async function generateMetadata({
 }: LocalePageProps): Promise<Metadata> {
   return createPageMetadata(params, "about", {
     path: "/sobre",
+    titleKey: "metaTitle",
     og: "sobre",
   });
 }
@@ -78,9 +79,11 @@ export default async function AboutPage({ params }: LocalePageProps) {
             <ResumeDownloads
               labels={{
                 navLabel: copy("downloads.navLabel"),
+                heading: copy("downloads.heading"),
                 pdf: copy("downloads.pdf"),
                 docx: copy("downloads.docx"),
                 json: copy("downloads.json"),
+                yaml: copy("downloads.yaml"),
               }}
             />
           </div>
@@ -191,9 +194,9 @@ export default async function AboutPage({ params }: LocalePageProps) {
                 {item.degree}
               </p>
               <p className="text-muted-foreground">{item.institution}</p>
-              <p className="text-muted-foreground/70 text-sm">{item.detail}</p>
+              <p className="text-muted-foreground text-sm">{item.detail}</p>
               {item.description ? (
-                <p className="text-muted-foreground/60 mt-2 text-sm">
+                <p className="text-muted-foreground mt-2 text-sm">
                   {item.description}
                 </p>
               ) : null}
@@ -229,10 +232,7 @@ export default async function AboutPage({ params }: LocalePageProps) {
 
       <Separator />
 
-      <FadeIn
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-      >
+      <FadeIn initial={{ y: 10 }} whileInView={{ y: 0 }}>
         <section className="flex min-h-[40vh] flex-col items-center justify-center gap-6 py-16 text-center">
           <h2 className="font-heading text-foreground text-3xl font-semibold md:text-4xl">
             {copy("ctaTitle")}

@@ -37,6 +37,7 @@ export type ContactFormLabels = {
   namePlaceholder?: string;
   emailPlaceholder?: string;
   messagePlaceholder?: string;
+  privacy?: string;
 };
 
 type ContactFormProps = {
@@ -149,10 +150,16 @@ export function ContactForm({
         <Button
           type="submit"
           disabled={form.formState.isSubmitting}
-          className="w-full self-center sm:w-auto"
+          className="min-h-11 w-full self-center sm:w-auto"
         >
           {labels.submit}
         </Button>
+
+        {labels.privacy ? (
+          <p className="text-muted-foreground text-center text-xs leading-relaxed">
+            {labels.privacy}
+          </p>
+        ) : null}
       </form>
     </Form>
   );
