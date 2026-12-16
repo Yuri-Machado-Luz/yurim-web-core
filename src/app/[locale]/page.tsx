@@ -3,18 +3,17 @@ import type { Metadata } from "next";
 import {
   FadeIn,
   HeroActions,
-  HeroPhoto,
   HeroTitle,
   MotionSection,
   RecentWritingList,
   StaggerItem,
 } from "@/components/composed/motion";
 import { ProjectCard, SocialLinks, TechStack } from "@/components/composed";
-import { Avatar, AvatarFallback, AvatarImage, Button } from "@/components/ui";
+import { Button } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { STATUS_KEY_MAP } from "@/i18n/types";
 import { listByFormat, listPostMeta } from "@/lib/content";
-import { createPageMetadata, SITE, type LocalePageProps } from "@/meta";
+import { createPageMetadata, type LocalePageProps } from "@/meta";
 import { getTranslations } from "next-intl/server";
 
 export async function generateMetadata({
@@ -54,7 +53,7 @@ export default async function HomePage({ params }: LocalePageProps) {
       <section className="relative flex min-h-[70svh] flex-col py-12 select-none md:min-h-[calc(100svh-var(--navbar-height,4rem))] md:py-16">
         <div className="bg-primary/15 pointer-events-none absolute inset-x-0 top-1/4 -z-10 h-64 blur-3xl" />
 
-        <div className="grid w-full flex-1 content-center gap-12 lg:grid-cols-[2fr_1fr] lg:items-center">
+        <div className="grid w-full flex-1 content-center gap-12">
           <div className="flex flex-col gap-6">
             <FadeIn delay={0.05}>
               <div className="border-border bg-secondary/50 inline-flex w-fit items-center gap-2 rounded-full border px-4 py-2">
@@ -103,20 +102,6 @@ export default async function HomePage({ params }: LocalePageProps) {
               </div>
             </HeroActions>
           </div>
-
-          <HeroPhoto className="items-center justify-center overflow-visible">
-            <div className="hero-picture-wrap shrink-0">
-              <span className="picture-ring" aria-hidden="true" />
-              <span
-                className="picture-ring picture-ring-b"
-                aria-hidden="true"
-              />
-              <Avatar className="border-border size-64 border xl:size-72">
-                <AvatarImage src="/profile-picture.png" alt={SITE.author} />
-                <AvatarFallback>YM</AvatarFallback>
-              </Avatar>
-            </div>
-          </HeroPhoto>
         </div>
 
         <FadeIn

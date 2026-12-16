@@ -1,14 +1,4 @@
-/* Glow, glass, hero rings — ported from OLD portfolio brand language. */
-
-@keyframes ambientGlow {
-  0%,
-  100% {
-    box-shadow: var(--shadow-ambient-min);
-  }
-  50% {
-    box-shadow: var(--shadow-ambient-max);
-  }
-}
+/* Glow, glass — ported from OLD portfolio brand language. */
 
 @keyframes ambientGlowSubtle {
   0%,
@@ -17,17 +7,6 @@
   }
   50% {
     box-shadow: var(--shadow-ambient-subtle-max);
-  }
-}
-
-@keyframes picture-ring-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  100% {
-    transform: scale(1.55);
-    opacity: 0;
   }
 }
 
@@ -42,37 +21,6 @@
   .card-glow-subtle {
     animation: ambientGlowSubtle var(--glow-duration-subtle) ease-in-out
       infinite;
-  }
-
-  .hero-picture-wrap {
-    position: relative;
-    display: inline-flex;
-    width: fit-content;
-    height: fit-content;
-    align-items: center;
-    justify-content: center;
-    overflow: visible;
-    border-radius: 50%;
-  }
-
-  .hero-picture-wrap [data-slot="avatar"] {
-    position: relative;
-    z-index: var(--z-above);
-    box-shadow: var(--shadow-hero-ring);
-    animation: ambientGlow 4s ease-in-out infinite;
-  }
-
-  .picture-ring {
-    position: absolute;
-    inset: -2px;
-    border-radius: 50%;
-    border: 1.5px solid color-mix(in srgb, var(--primary) 40%, transparent);
-    animation: picture-ring-pulse 2.8s ease-out infinite;
-    pointer-events: none;
-  }
-
-  .picture-ring-b {
-    animation-delay: 1.4s;
   }
 
   /* Tech stack marquee (CSS-only; prefers-reduced-motion pauses below) */
@@ -146,8 +94,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .card-glow-subtle,
-  .hero-picture-wrap [data-slot="avatar"],
-  .picture-ring,
   [data-slot="button"][data-variant="default"],
   .tech-marquee-track {
     animation: none !important;
@@ -159,10 +105,6 @@
 
   .card-glow-subtle {
     box-shadow: var(--shadow-card-subtle);
-  }
-
-  .picture-ring {
-    opacity: 0;
   }
 
   .tech-marquee-track {
