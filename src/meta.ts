@@ -65,9 +65,7 @@ export type OgKind = keyof typeof ASSETS.og.images;
 export const SITE_ICONS = {
   icon: [{ url: ASSETS.favicon.href, type: ASSETS.favicon.type }],
   shortcut: [ASSETS.favicon.href],
-  apple: [
-    { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-  ],
+  apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
 };
 
 export const SEO_KEYWORDS = [
