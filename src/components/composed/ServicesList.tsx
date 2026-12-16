@@ -48,12 +48,12 @@ export function ServicesList({
                 }}
               >
                 <CardHeader className="flex flex-row items-start justify-between gap-3">
-                  <h2 className="text-foreground group-hover/card:text-primary font-sans text-xl font-semibold transition-colors duration-300">
+                  <h2 className="text-foreground group-hover/card:text-primary-text font-sans text-xl font-semibold transition-colors duration-300">
                     {item.title}
                   </h2>
                   <ExternalLink
                     aria-hidden
-                    className="text-muted-foreground group-hover/card:text-primary mt-1 size-4 shrink-0 transition-colors duration-300"
+                    className="text-muted-foreground group-hover/card:text-primary-text mt-1 size-4 shrink-0 transition-colors duration-300"
                   />
                 </CardHeader>
                 <CardContent>

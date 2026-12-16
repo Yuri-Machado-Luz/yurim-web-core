@@ -93,14 +93,14 @@ function ExperienceCard({
         "surface-glass border-border/60 rounded-2xl border p-6 md:min-h-[11rem] md:p-8",
         "transition-[border-color,box-shadow,opacity] duration-300 ease-out",
         isActive
-          ? "border-primary/45 opacity-100 shadow-[var(--shadow-card-hover-subtle)]"
-          : "opacity-45",
+          ? "border-primary/45 shadow-[var(--shadow-card-hover-subtle)]"
+          : "border-border/40",
       )}
     >
       <h3
         className={cn(
           "text-lg font-semibold transition-colors duration-300 md:text-xl",
-          isActive ? "text-foreground" : "text-muted-foreground",
+          "text-foreground",
         )}
       >
         {item.role}
@@ -115,9 +115,7 @@ function ExperienceCard({
             key={bullet}
             className={cn(
               "relative pl-4 text-sm leading-relaxed before:absolute before:left-0 before:font-bold before:content-['·'] md:text-[0.95rem]",
-              isActive
-                ? "text-muted-foreground before:text-primary"
-                : "text-muted-foreground/65 before:text-primary/35",
+              "text-muted-foreground before:text-primary-text",
             )}
           >
             {bullet}

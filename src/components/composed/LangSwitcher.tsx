@@ -3,7 +3,9 @@
 import { useLocale } from "next-intl";
 
 import { buttonVariants } from "@/components/ui";
-import { Link, usePathname } from "@/i18n/navigation";
+import Link from "next/link";
+
+import { getPathname, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 const FLAG_PT = (
@@ -32,15 +34,18 @@ export function LangSwitcher() {
   const nextLocale = locale === "pt-BR" ? "en" : "pt-BR";
   const isPt = locale === "pt-BR";
 
+  // getPathname respeita localePrefix "as-needed": voltar para pt-BR
+  // gera a rota sem prefixo, sem o hop 307 de /pt-BR/*.
+  const href = getPathname({ href: pathname, locale: nextLocale });
+
   return (
     <Link
-      href={pathname}
-      locale={nextLocale}
+      href={href}
       className={cn(
         buttonVariants({ variant: "outline", size: "sm" }),
         // outline defaults to dark:bg-transparent + rounded-4xl; on a dark bar that
         // reads as side-only arcs. Keep sm height (match Contato) with a solid chip.
-        "border-border bg-secondary h-8 gap-1.5 rounded-full px-2.5 font-medium tracking-wide",
+        "border-border bg-secondary min-h-11 min-w-11 gap-1.5 rounded-full px-3 font-medium tracking-wide",
         "hover:bg-muted dark:bg-secondary dark:hover:bg-muted",
       )}
       aria-label={isPt ? "Switch to English" : "Mudar para Português"}

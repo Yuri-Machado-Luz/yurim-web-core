@@ -53,9 +53,9 @@ export function HeroActions({ children, className }: HeroActionsProps) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ ...easeOut, delay: 0.45 }}
+      initial={{ y: 12 }}
+      animate={{ y: 0 }}
+      transition={{ ...easeOut, delay: 0.1 }}
     >
       {children}
     </motion.div>

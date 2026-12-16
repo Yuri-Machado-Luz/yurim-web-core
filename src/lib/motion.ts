@@ -1,7 +1,7 @@
 import type { Transition, Variants } from "motion/react";
 
 export const easeOut: Transition = {
-  duration: 0.55,
+  duration: 0.32,
   ease: [0.22, 1, 0.36, 1],
 };
 
@@ -13,31 +13,31 @@ export const springSoft: Transition = {
 };
 
 export const fadeUpVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
+  hidden: { y: 14 },
+  visible: { y: 0 },
 };
 
 export const fadeLeftVariants: Variants = {
-  hidden: { opacity: 0, x: -20 },
-  visible: { opacity: 1, x: 0 },
+  hidden: { x: -14 },
+  visible: { x: 0 },
 };
 
 export const fadeRightVariants: Variants = {
-  hidden: { opacity: 0, x: 20 },
-  visible: { opacity: 1, x: 0 },
+  hidden: { x: 14 },
+  visible: { x: 0 },
 };
 
 export const scaleInVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.92 },
-  visible: { opacity: 1, scale: 1 },
+  hidden: { scale: 0.98 },
+  visible: { scale: 1 },
 };
 
 export const staggerContainer: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.12,
+      staggerChildren: 0.04,
+      delayChildren: 0,
     },
   },
 };
@@ -46,18 +46,17 @@ export const heroWordContainer: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.15,
+      staggerChildren: 0.05,
+      delayChildren: 0,
     },
   },
 };
 
 export const heroWordItem: Variants = {
-  hidden: { opacity: 0, x: -16 },
+  hidden: { x: -10 },
   visible: {
-    opacity: 1,
     x: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -66,6 +65,6 @@ export const viewportOnce = {
   margin: "-10%" as const,
 };
 
-export function staggerDelay(index: number, base = 0.08) {
+export function staggerDelay(index: number, base = 0.04) {
   return index * base;
 }

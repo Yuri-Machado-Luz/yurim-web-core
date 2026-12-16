@@ -15,14 +15,14 @@ const badgeVariants = cva(
     "text-xs font-medium whitespace-nowrap transition-all",
     // #endregion
     // #region Estados de Foco
-    "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
+    "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring",
     // #endregion
     // #region Ícones (inline-end/start)
     "has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5",
     // #endregion
     // #region Estados de Validação (aria-invalid)
-    "aria-invalid:border-destructive aria-invalid:ring-destructive/20",
-    "dark:aria-invalid:ring-destructive/40",
+    "aria-invalid:border-destructive aria-invalid:ring-destructive",
+    "dark:aria-invalid:ring-destructive",
     // #endregion
     // #region Estilos para SVG filhos
     "[&>svg]:pointer-events-none [&>svg]:size-3!",
@@ -43,8 +43,8 @@ const badgeVariants = cva(
 
         destructive: [
           "bg-destructive/10 text-destructive",
-          "focus-visible:ring-destructive/20",
-          "dark:bg-destructive/20 dark:focus-visible:ring-destructive/40",
+          "focus-visible:ring-destructive",
+          "dark:bg-destructive/20 dark:focus-visible:ring-destructive",
           "[a]:hover:bg-destructive/20",
         ].join(" "),
 
@@ -58,7 +58,9 @@ const badgeVariants = cva(
           "dark:hover:bg-muted/50",
         ].join(" "),
 
-        link: ["text-primary underline-offset-4", "hover:underline"].join(" "),
+        link: ["text-primary-text underline-offset-4", "hover:underline"].join(
+          " ",
+        ),
       },
     },
     defaultVariants: {

@@ -20,6 +20,7 @@
     "namePlaceholder": "Seu nome",
     "emailPlaceholder": "seu@email.com",
     "messagePlaceholder": "Conte um pouco sobre o projeto.",
-    "submit": "Enviar"
+    "submit": "Enviar",
+    "privacy": "Seus dados (nome, e-mail e mensagem) são usados só para responder a este contato e são enviados via EmailJS. Sem cadastro e sem compartilhamento para marketing."
   }
 }

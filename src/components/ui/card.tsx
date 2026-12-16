@@ -17,7 +17,7 @@ function Card({
         "ring-foreground/5 shadow-[var(--shadow-card-subtle)] ring-1",
         "transition-[box-shadow,border-color,background-color,ring-color] duration-300 ease-out",
         "hover:border-primary/35 hover:bg-card/70",
-        "hover:ring-primary/10 hover:shadow-[var(--shadow-card-hover-subtle)]",
+        "hover:ring-primary-text hover:shadow-[var(--shadow-card-hover-subtle)]",
         "motion-reduce:transition-colors",
         "[--card-spacing:--spacing(6)]",
         "data-[size=sm]:[--card-spacing:--spacing(4)]",

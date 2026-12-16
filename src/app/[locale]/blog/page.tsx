@@ -41,6 +41,7 @@ export default async function BlogPage({ params }: LocalePageProps) {
           items={posts.map((post) => ({
             post,
             labels: {
+              locale,
               readPost: shared("actions.readPost"),
               format: shared(`formats.${post.format}`),
               status: post.status

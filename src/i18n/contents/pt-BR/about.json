@@ -1,5 +1,6 @@
 {
   "title": "Yuri Machado Luz",
+  "metaTitle": "Sobre",
   "description": "Desenvolvedor Full-Stack · Analista de Sistemas · São Paulo, Brasil",
   "bio": [
     "Desenvolvedor full-stack autônomo desde 2020. Construo sistemas web, APIs e automações para pequenas empresas e projetos próprios.",
@@ -20,6 +21,8 @@
     "navLabel": "Baixar currículo",
     "pdf": "Baixar currículo em PDF",
     "docx": "Baixar currículo em DOCX",
-    "json": "Baixar currículo em JSON"
+    "json": "Baixar currículo em JSON",
+    "heading": "Baixar currículo",
+    "yaml": "Baixar currículo em YAML"
   }
 }

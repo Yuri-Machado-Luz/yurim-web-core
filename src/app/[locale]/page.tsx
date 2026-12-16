@@ -22,6 +22,7 @@ export async function generateMetadata({
   return createPageMetadata(params, "home", {
     path: "/",
     titleKey: "metaTitle",
+    descriptionKey: "metaDescription",
     og: "portfolio",
   });
 }
@@ -32,8 +33,17 @@ export default async function HomePage({ params }: LocalePageProps) {
     .filter((p) => p.featured)
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
     .slice(0, 6);
+  // Vitrine da home só com texto atual/representativo: fora o
+  // "Dando um tempo" e posts de stack abandonada (status desatualizado).
+  // Os posts continuam no arquivo do blog; aqui é só despromoção.
   const recentWriting = listPostMeta()
-    .filter((p) => p.format !== "projeto")
+    .filter(
+      (p) =>
+        p.format !== "projeto" &&
+        p.slug !== "dando-um-tempo" &&
+        p.status !== "desatualizado" &&
+        p.status !== "arquivado",
+    )
     .slice(0, 3);
 
   const [home, projects, shared] = await Promise.all([
@@ -50,7 +60,7 @@ export default async function HomePage({ params }: LocalePageProps) {
 
   return (
     <>
-      <section className="relative flex min-h-[70svh] flex-col py-12 select-none md:min-h-[calc(100svh-var(--navbar-height,4rem))] md:py-16">
+      <section className="relative flex min-h-[70svh] flex-col py-12 md:min-h-[calc(100svh-var(--navbar-height,4rem))] md:py-16">
         <div className="bg-primary/15 pointer-events-none absolute inset-x-0 top-1/4 -z-10 h-64 blur-3xl" />
 
         <div className="grid w-full flex-1 content-center gap-12">
@@ -161,7 +171,7 @@ export default async function HomePage({ params }: LocalePageProps) {
           </ul>
         )}
 
-        {recentWriting.length > 0 ? (
+        {
           <RecentWritingList
             heading={home("recentWritingHeading")}
             viewAllLabel={home("viewAllPosts")}
@@ -173,8 +183,9 @@ export default async function HomePage({ params }: LocalePageProps) {
               pubDate: post.pubDate,
               featured: post.featured,
             }))}
+            locale={locale}
           />
-        ) : null}
+        }
       </MotionSection>
 
       <MotionSection className="flex flex-col items-center gap-5 py-16 text-center md:py-24">

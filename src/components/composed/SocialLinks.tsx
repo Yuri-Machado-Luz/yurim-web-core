@@ -62,7 +62,7 @@ export function SocialLinks({
         >
           <a href={`mailto:${SITE.social.email}`} aria-label="E-mail">
             <Icon name="gmail" className={iconClass} />
-            {showLabels ? " Gmail" : null}
+            {showLabels ? " E-mail" : null}
           </a>
         </Button>
       ) : null}
