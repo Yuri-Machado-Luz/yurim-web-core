@@ -1,3 +1,10 @@
+# [5.2.0-alpha.1](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.1.2...v5.2.0-alpha.1) (2026-12-16)
+
+
+### Features
+
+* remove foto do site e gera OG sem foto ([620df1d](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/620df1d0729ac86b2ef802200e98122589b90c0f))
+
 ## [5.1.2](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.1.1...v5.1.2) (2026-08-25)
 
 
