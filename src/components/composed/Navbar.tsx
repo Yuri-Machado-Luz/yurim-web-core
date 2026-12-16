@@ -33,7 +33,10 @@ export async function Navbar() {
       >
         <Logo />
 
-        <nav className="hidden h-full items-center gap-x-5 lg:flex">
+        <nav
+          aria-label={t("navigation.label")}
+          className="hidden h-full items-center gap-x-5 lg:flex"
+        >
           {desktopItems.map((item) => (
             <NavLink key={item.href} item={item} />
           ))}
@@ -48,6 +51,9 @@ export async function Navbar() {
             items={mobileItems}
             openLabel={t("actions.openMenu")}
             closeLabel={t("actions.closeMenu")}
+            navLabel={t("navigation.label")}
+            blogNote={t("footer.blogNote")}
+            availability={t("footer.availability")}
           />
         </div>
       </div>

@@ -1,7 +1,68 @@
 {
   "title": "Projects",
-  "description": "A varied selection of projects — active, in development, and discontinued.",
+  "description": "Selected work written as cases: problem, constraints, decisions, and outcome. Experiments from earlier phases live in the Lab, labeled as archive.",
+  "metaDescription": "Selected projects by Yuri Machado Luz: an inventory and POS system in real use, onboarding automation, and a Next.js portfolio — problem, decisions, and outcome for each.",
   "empty": "No projects listed at the moment.",
   "github": "GitHub",
-  "live": "Live"
+  "live": "Live site",
+  "caseLink": "Read the case",
+  "roleLabel": "Role",
+  "proofLabel": "Proof",
+  "featuredHeading": "Selected",
+  "labHeading": "Lab and archive",
+  "labDescription": "Tools and contributions from earlier phases. They stay public as a record, but they do not represent my current stack.",
+  "indexHeading": "Work index",
+  "indexDescription": "What was built, when, and how you can check it.",
+  "indexColumns": {
+    "period": "Period",
+    "work": "Work",
+    "proofType": "Type of proof"
+  },
+  "cards": {
+    "meu-portfolio": {
+      "title": "My portfolio",
+      "problem": "My site had to prove, in its own code, the work I sell: bilingual, no photo, and easy to maintain solo.",
+      "role": "Design and development — solo",
+      "proof": "Live, with public code, CI, and versioned releases",
+      "period": "Current · Dec 2026",
+      "proofType": "Production + code",
+      "tags": ["Next.js 16", "TypeScript", "next-intl"]
+    },
+    "sistema-inventario-pdv": {
+      "title": "Inventory and POS system",
+      "problem": "A store managed products, stock, and sales with no system of its own — and cost is not always known at the moment of sale.",
+      "role": "Product, development, and support — solo",
+      "proof": "In real use at a store, with sales and margin reporting",
+      "period": "2026 · in use",
+      "proofType": "Anonymized case",
+      "tags": ["Next.js", "Supabase · PostgreSQL", "PWA"]
+    },
+    "automacao-onboarding": {
+      "title": "Onboarding automation",
+      "problem": "In an administrative operation, onboarding a new person took 7 days across documents, validations, and scattered files.",
+      "role": "Processes and automation — administrative role",
+      "proof": "Onboarding from 7 to 3 days (−57%)",
+      "period": "2024–2025",
+      "proofType": "Operations background",
+      "tags": ["Python", "Excel · VBA", "SOPs"]
+    },
+    "hotkey-combo-maker": {
+      "title": "Hotkey Combo Maker",
+      "problem": "Windows shortcuts collide when every program wants the same key combinations.",
+      "role": "Author",
+      "proof": "Public code on GitHub",
+      "period": "2026 · archive",
+      "proofType": "Lab — public code",
+      "tags": ["AutoHotkey v2", "Windows", "Desktop automation"]
+    },
+    "explorer-sort": {
+      "title": "Explorer Sort",
+      "problem": "Folders with many files per component get hard to navigate in VS Code.",
+      "role": "Open-source contributor",
+      "proof": "Public code of the contribution",
+      "period": "2026 · archive",
+      "proofType": "Lab — contribution",
+      "tags": ["TypeScript", "VS Code API", "pt-BR i18n"]
+    }
+  }
 }

@@ -1,7 +1,68 @@
 {
   "title": "Projetos",
-  "description": "Seleção de projetos variados — ativos, em desenvolvimento e descontinuados.",
+  "description": "Trabalho selecionado em formato de case: problema, restrições, decisões e resultado. Experimentos de outras fases ficam no Lab, rotulados como arquivo.",
+  "metaDescription": "Projetos selecionados de Yuri Machado Luz: sistema de inventário e PDV em uso real, automação de onboarding e portfólio em Next.js — problema, decisões e resultado de cada um.",
   "empty": "Nenhum projeto listado no momento.",
   "github": "GitHub",
-  "live": "Ao vivo"
+  "live": "Site no ar",
+  "caseLink": "Ler o case",
+  "roleLabel": "Papel",
+  "proofLabel": "Prova",
+  "featuredHeading": "Selecionados",
+  "labHeading": "Lab e arquivo",
+  "labDescription": "Ferramentas e contribuições de outras fases. Continuam públicas como registro, mas não representam minha stack atual.",
+  "indexHeading": "Índice de trabalho",
+  "indexDescription": "O que foi feito, quando e como dá para conferir.",
+  "indexColumns": {
+    "period": "Período",
+    "work": "Trabalho",
+    "proofType": "Tipo de prova"
+  },
+  "cards": {
+    "meu-portfolio": {
+      "title": "Meu portfólio",
+      "problem": "Meu site precisava provar, no próprio código, o trabalho que eu vendo: bilíngue, sem foto e fácil de manter sozinho.",
+      "role": "Design e desenvolvimento — solo",
+      "proof": "No ar, com código público, CI e releases versionadas",
+      "period": "Atual · dez/2026",
+      "proofType": "Produção + código",
+      "tags": ["Next.js 16", "TypeScript", "next-intl"]
+    },
+    "sistema-inventario-pdv": {
+      "title": "Sistema de inventário e PDV",
+      "problem": "Uma loja controlava produtos, estoque e vendas sem sistema próprio — e o custo nem sempre é conhecido na hora da venda.",
+      "role": "Produto, desenvolvimento e suporte — solo",
+      "proof": "Em uso real numa loja, com relatório de vendas e margem",
+      "period": "2026 · em uso",
+      "proofType": "Case anonimizado",
+      "tags": ["Next.js", "Supabase · PostgreSQL", "PWA"]
+    },
+    "automacao-onboarding": {
+      "title": "Automação de onboarding",
+      "problem": "Numa operação administrativa, integrar uma pessoa nova levava 7 dias entre documentos, validações e arquivos espalhados.",
+      "role": "Processos e automação — função administrativa",
+      "proof": "Onboarding de 7 para 3 dias (−57%)",
+      "period": "2024–2025",
+      "proofType": "Background operacional",
+      "tags": ["Python", "Excel · VBA", "SOPs"]
+    },
+    "hotkey-combo-maker": {
+      "title": "Hotkey Combo Maker",
+      "problem": "Atalhos do Windows viram conflito quando cada programa quer as mesmas combinações de teclas.",
+      "role": "Autor",
+      "proof": "Código público no GitHub",
+      "period": "2026 · arquivo",
+      "proofType": "Lab — código público",
+      "tags": ["AutoHotkey v2", "Windows", "Automação desktop"]
+    },
+    "explorer-sort": {
+      "title": "Explorer Sort",
+      "problem": "Pastas com muitos arquivos por componente ficam difíceis de navegar no VS Code.",
+      "role": "Contribuidor open-source",
+      "proof": "Código público da contribuição",
+      "period": "2026 · arquivo",
+      "proofType": "Lab — contribuição",
+      "tags": ["TypeScript", "VS Code API", "i18n pt-BR"]
+    }
+  }
 }

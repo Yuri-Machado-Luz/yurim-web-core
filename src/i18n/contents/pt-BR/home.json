@@ -1,14 +1,32 @@
 {
-  "metaTitle": "Portfólio",
+  "metaTitle": "Desenvolvedor Full-Stack — React, Next.js e TypeScript",
   "title": "Yuri Machado Luz",
-  "badge": "Desenvolvedor full-stack",
-  "description": "Sistemas web, APIs e automações.",
-  "paragraph": "Consultor e desenvolvedor independente. Passagens por IBM, Cielo e Santander. Sistemas web, APIs e automações.",
-  "primaryAction": "Sobre",
-  "secondaryAction": "Projetos",
-  "featuredHeading": "Destaques",
-  "featuredDescription": "Projetos, contribuições e ferramentas que desenvolvi ou participei.",
-  "viewAllFeatured": "Ver projetos",
+  "availability": "Disponível para vagas Júnior/Pleno e projetos selecionados · dez/2026",
+  "description": "Transformo processo operacional em produto web.",
+  "paragraph": "Desenvolvo sistemas internos, automações e sites unindo experiência em operação administrativa a design e escrita clara. Entender o processo antes de automatizar é o que deixa a interface simples para quem usa todo dia.",
+  "contextLine": "Desenvolvedor full-stack · São Paulo/SP · remoto ou híbrido · inglês avançado",
+  "primaryAction": "Ver projetos selecionados",
+  "cvAction": "Baixar CV",
+  "contactAction": "Falar sobre um projeto",
+  "proofLabel": "Provas rápidas",
+  "proofItems": [
+    {
+      "value": "7 → 3 dias",
+      "label": "tempo de onboarding em experiência operacional anterior (2024–2025)"
+    },
+    {
+      "value": "Em uso real",
+      "label": "sistema de inventário e PDV rodando para uma loja"
+    },
+    {
+      "value": "Em produção",
+      "label": "este site bilíngue, com CI e releases versionadas"
+    }
+  ],
+  "stackLabel": "Stack principal",
+  "featuredHeading": "Projetos selecionados",
+  "featuredDescription": "Três trabalhos em formato de case: o problema, as restrições, as decisões e o que ficou de pé.",
+  "viewAllFeatured": "Ver projetos, Lab e arquivo",
   "recentWritingHeading": "Publicações recentes",
   "viewAllPosts": "Ver publicações",
   "aboutTeaser": {
@@ -16,5 +34,5 @@
     "body": "Histórico, stack e formação: o que construí e onde atuei.",
     "cta": "Sobre mim"
   },
-  "metaDescription": "Yuri Machado Luz — desenvolvedor full-stack em São Paulo, SP. Sistemas web, APIs e automações com React, Next.js e TypeScript."
+  "metaDescription": "Yuri Machado Luz — desenvolvedor full-stack em São Paulo, SP. Transformo processo operacional em produto web: sistemas internos, APIs e automações com React, Next.js e TypeScript."
 }

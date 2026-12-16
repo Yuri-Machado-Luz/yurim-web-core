@@ -1,26 +1,85 @@
 {
   "title": "Contact",
-  "lead": "Have a project in mind? Get in touch.",
-  "description": "Have a project in mind? Get in touch.",
+  "lead": "I'm open to Junior/Mid-level roles and selected projects. Pick the path below — or write directly, no form needed.",
+  "description": "Contact Yuri Machado Luz, full-stack developer in São Paulo, Brazil: Junior/Mid-level roles, selected projects, services, work process, and frequently asked questions.",
+  "availability": "Currently available (December 2026): Junior/Mid-level roles and selected projects · São Paulo, Brazil · remote or hybrid · advanced English",
   "infoTitle": "Details",
   "emailLabel": "Email",
   "whatsappLabel": "WhatsApp",
   "locationLabel": "Location",
-  "location": "São Paulo, Brazil",
+  "location": "São Paulo/SP, Brazil",
   "socialTitle": "Social",
   "formTitle": "Send a message",
+  "responseExpectation": "I read everything myself and reply within 2 business days. If it's urgent, WhatsApp is the fastest way to reach me.",
   "whatsappMessage": "Hi! I found your portfolio and would like to chat.",
-  "success": "Message sent. I’ll get back to you soon.",
-  "error": "Could not send. Please try again.",
+  "success": "Message sent. I'll get back to you within 2 business days.",
+  "error": "Could not send. Please try again or email me instead.",
   "emailFallback": "Or write to",
+  "paths": {
+    "job": {
+      "title": "For a role",
+      "body": "I'm looking for a Junior or Mid-level full-stack developer position. I'm also open to process, data, and back-office roles, where my administrative experience matters as much as the code. My resume and LinkedIn are here — if the role is a fit, just reach out.",
+      "cv": "Download resume (PDF, in Portuguese)",
+      "linkedin": "LinkedIn",
+      "cta": "Talk about a role"
+    },
+    "project": {
+      "title": "For a project",
+      "body": "I build web systems and automation for operations that currently run on spreadsheets, paper, or rework. I start by understanding the process before designing any screen — that's where my administrative experience comes in.",
+      "services": "See services and process",
+      "cta": "Talk about a project"
+    }
+  },
+  "directTitle": "Direct channels",
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "question": "Do you work remotely or hybrid?",
+        "answer": "Both. I work remotely and also in hybrid setups in São Paulo, Brazil, with a commute that's feasible by public transit. For projects, most of the work is remote, with in-person meetings when they help."
+      },
+      {
+        "question": "Can you invoice as a contractor (PJ)?",
+        "answer": "Yes. I have an active CNPJ (Brazilian business registration) and can work as a PJ contractor, both on projects and in roles under that model. I'm also open to CLT employment — it depends on the role."
+      },
+      {
+        "question": "How is your English?",
+        "answer": "Advanced: I read documentation, write, and have already interviewed in English. I can work with English-speaking teams and materials; for long meetings and complex negotiations, I still prefer Portuguese."
+      },
+      {
+        "question": "Where are you based? Do you commute?",
+        "answer": "I'm based in São Paulo, Brazil. For hybrid or on-site work, I evaluate the commute case by case; remotely, I work with people anywhere in Brazil."
+      },
+      {
+        "question": "What is your availability?",
+        "answer": "I'm open to Junior/Mid-level roles and selected projects. For a role, I can start immediately. For a project, the start date depends on scope — I'll tell you in our first conversation whether I can fit it in."
+      },
+      {
+        "question": "How much does a project cost? How long does it take?",
+        "answer": "It depends on scope. After mapping the process, I present a fixed proposal covering what's included, what's not, and a timeline estimate. I'd rather not guess a number before understanding the problem."
+      }
+    ]
+  },
   "form": {
     "name": "Name",
     "email": "Email",
+    "type": "Subject",
+    "typeOptions": {
+      "job": "A role",
+      "project": "A project",
+      "other": "Something else"
+    },
     "message": "Message",
     "namePlaceholder": "Your name",
     "emailPlaceholder": "you@email.com",
-    "messagePlaceholder": "Tell me a bit about the project.",
-    "submit": "Send",
-    "privacy": "Your details (name, email, and message) are used only to reply to this contact and are sent via EmailJS. No sign-up and no sharing for marketing."
+    "messagePlaceholder": "The essentials: the role, or the problem you want to solve.",
+    "submit": "Send message",
+    "privacy": "Your details (name, email, subject, and message) are used only to reply to this contact and are sent via EmailJS. No sign-up and no sharing for marketing.",
+    "errors": {
+      "name": "Please enter your name (at least 2 characters).",
+      "email": "Please enter a valid email so I can reply.",
+      "type": "Please choose a subject.",
+      "message": "Please write a bit more (at least 10 characters)."
+    }
   }
 }

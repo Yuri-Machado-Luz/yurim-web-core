@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -18,18 +19,22 @@ import {
 } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
-const contactSchema = z.object({
-  name: z.string().min(2),
-  email: z.string().email(),
-  message: z.string().min(10),
-  _hp: z.string().max(0).optional(),
-});
+export const CONTACT_TYPES = ["job", "project", "other"] as const;
+export type ContactType = (typeof CONTACT_TYPES)[number];
 
-export type ContactFormValues = z.infer<typeof contactSchema>;
+export type ContactFormValues = {
+  name: string;
+  email: string;
+  type: ContactType;
+  message: string;
+  _hp?: string;
+};
 
 export type ContactFormLabels = {
   name: string;
   email: string;
+  type: string;
+  typeOptions: Record<ContactType, string>;
   message: string;
   submit: string;
   success: string;
@@ -38,33 +43,67 @@ export type ContactFormLabels = {
   emailPlaceholder?: string;
   messagePlaceholder?: string;
   privacy?: string;
+  errors: {
+    name: string;
+    email: string;
+    type: string;
+    message: string;
+  };
 };
 
 type ContactFormProps = {
   labels: ContactFormLabels;
   onSubmit: (values: ContactFormValues) => Promise<void> | void;
   compact?: boolean;
+  defaultType?: ContactType;
 };
 
 export function ContactForm({
   labels,
   onSubmit,
   compact = false,
+  defaultType = "other",
 }: ContactFormProps) {
+  const [sent, setSent] = useState(false);
+
+  // Mensagens de erro vêm dos rótulos: sem isso o zod vaza o padrão
+  // em inglês no formulário em português (e vice-versa).
+  const schema = useMemo(
+    () =>
+      z.object({
+        name: z.string().min(2, labels.errors.name),
+        email: z.string().email(labels.errors.email),
+        type: z.enum(CONTACT_TYPES, { message: labels.errors.type }),
+        message: z.string().min(10, labels.errors.message),
+        _hp: z.string().max(0).optional(),
+      }),
+    [labels.errors],
+  );
+
   const form = useForm<ContactFormValues>({
-    resolver: zodResolver(contactSchema),
-    defaultValues: { name: "", email: "", message: "", _hp: "" },
+    resolver: zodResolver(schema),
+    defaultValues: {
+      name: "",
+      email: "",
+      type: defaultType,
+      message: "",
+      _hp: "",
+    },
   });
 
   async function handleSubmit(values: ContactFormValues) {
     try {
       await onSubmit(values);
       toast.success(labels.success);
-      form.reset();
+      setSent(true);
+      form.reset({ ...values, name: "", email: "", message: "", _hp: "" });
     } catch {
+      setSent(false);
       toast.error(labels.error);
     }
   }
+
+  const itemClass = compact ? "gap-1.5" : "pb-2";
 
   return (
     <Form {...form}>
@@ -91,14 +130,37 @@ export function ContactForm({
 
         <FormField
           control={form.control}
+          name="type"
+          render={({ field }) => (
+            <FormItem className={itemClass}>
+              <FormLabel>{labels.type}</FormLabel>
+              <FormControl>
+                <select
+                  {...field}
+                  className="bg-input/50 border-input focus-visible:border-ring focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-destructive h-11 w-full min-w-0 rounded-3xl border px-3 py-1 text-base transition-[color,box-shadow,background-color] outline-none focus-visible:ring-3 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-3 md:text-sm [&>option]:bg-neutral-900"
+                >
+                  {CONTACT_TYPES.map((type) => (
+                    <option key={type} value={type}>
+                      {labels.typeOptions[type]}
+                    </option>
+                  ))}
+                </select>
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
           name="name"
           render={({ field }) => (
-            <FormItem className={compact ? "gap-1.5" : "pb-2"}>
+            <FormItem className={itemClass}>
               <FormLabel>{labels.name}</FormLabel>
               <FormControl>
                 <Input
                   autoComplete="name"
-                  className="w-full"
+                  className="h-11 w-full"
                   placeholder={labels.namePlaceholder}
                   {...field}
                 />
@@ -112,13 +174,13 @@ export function ContactForm({
           control={form.control}
           name="email"
           render={({ field }) => (
-            <FormItem className={compact ? "gap-1.5" : "pb-2"}>
+            <FormItem className={itemClass}>
               <FormLabel>{labels.email}</FormLabel>
               <FormControl>
                 <Input
                   type="email"
                   autoComplete="email"
-                  className="w-full"
+                  className="h-11 w-full"
                   placeholder={labels.emailPlaceholder}
                   {...field}
                 />
@@ -132,12 +194,12 @@ export function ContactForm({
           control={form.control}
           name="message"
           render={({ field }) => (
-            <FormItem className={compact ? "gap-1.5" : "pb-2"}>
+            <FormItem className={itemClass}>
               <FormLabel>{labels.message}</FormLabel>
               <FormControl>
                 <Textarea
-                  rows={compact ? 3 : 5}
-                  className={cn("w-full", compact && "min-h-20")}
+                  rows={compact ? 4 : 5}
+                  className={cn("w-full", compact && "min-h-24")}
                   placeholder={labels.messagePlaceholder}
                   {...field}
                 />
@@ -154,6 +216,15 @@ export function ContactForm({
         >
           {labels.submit}
         </Button>
+
+        {sent ? (
+          <p
+            role="status"
+            className="text-foreground text-center text-sm font-medium"
+          >
+            {labels.success}
+          </p>
+        ) : null}
 
         {labels.privacy ? (
           <p className="text-muted-foreground text-center text-xs leading-relaxed">

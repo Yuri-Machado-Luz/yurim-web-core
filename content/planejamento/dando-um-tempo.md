@@ -1,8 +1,9 @@
 ---
+status: arquivado
 title: Dando um tempo
 description: 'A decisão de "dar um tempo" e o que isso significa: planos futuros, reorganização e a minha jornada de autodesenvolvimento.'
 draft: false
-featured: true
+featured: false
 pubDate: 2026-07-16
 ---
 

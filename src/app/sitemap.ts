@@ -4,7 +4,11 @@ import { routing } from "@/i18n/routing";
 import { listPostMeta } from "@/lib/content";
 import { SITE } from "@/meta";
 
-const STATIC_PATHS = ["/", "/blog", "/projetos", "/sobre", "/contato"] as const;
+// Páginas com tradução real nos dois idiomas. O blog é só em
+// português: fora do sitemap em inglês até ser traduzido, para o
+// hreflang não prometer uma tradução que não existe.
+const LOCALIZED_PATHS = ["/", "/projetos", "/sobre", "/contato"] as const;
+const PT_ONLY_PATHS = ["/blog"] as const;
 
 function localizedUrl(locale: string, path: string) {
   const base = SITE.siteUrl.replace(/\/$/, "");
@@ -12,6 +16,14 @@ function localizedUrl(locale: string, path: string) {
     return `${base}${path === "/" ? "" : path}` || base;
   }
   return `${base}/${locale}${path === "/" ? "" : path}`;
+}
+
+function languageAlternates(path: string) {
+  return {
+    languages: Object.fromEntries(
+      routing.locales.map((locale) => [locale, localizedUrl(locale, path)]),
+    ),
+  };
 }
 
 function contentDate(post: {
@@ -39,26 +51,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .sort((a, b) => b.getTime() - a.getTime())[0];
 
   for (const locale of routing.locales) {
-    for (const path of STATIC_PATHS) {
+    for (const path of LOCALIZED_PATHS) {
       entries.push({
         url: localizedUrl(locale, path),
         lastModified:
           path === "/projetos"
             ? (latestProject ?? latestContent)
             : latestContent,
-        changeFrequency: path === "/blog" ? "weekly" : "monthly",
-        priority: path === "/" ? 1 : 0.7,
-      });
-    }
-
-    for (const post of posts) {
-      entries.push({
-        url: localizedUrl(locale, post.href),
-        lastModified: contentDate(post),
         changeFrequency: "monthly",
-        priority: 0.6,
+        priority: path === "/" ? 1 : 0.7,
+        alternates: languageAlternates(path),
       });
     }
+  }
+
+  for (const path of PT_ONLY_PATHS) {
+    entries.push({
+      url: localizedUrl(routing.defaultLocale, path),
+      lastModified: latestContent,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    });
+  }
+
+  for (const post of posts) {
+    entries.push({
+      url: localizedUrl(routing.defaultLocale, post.href),
+      lastModified: contentDate(post),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    });
   }
 
   return entries;

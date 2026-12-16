@@ -1,20 +1,38 @@
 {
-  "metaTitle": "Portfolio",
+  "metaTitle": "Full-Stack Developer — React, Next.js and TypeScript",
   "title": "Yuri Machado Luz",
-  "badge": "Full-stack developer",
-  "description": "Web systems, APIs, and automations.",
-  "paragraph": "Independent consultant and developer. Stints at IBM, Cielo, and Santander. Web systems, APIs, and automations.",
-  "primaryAction": "About",
-  "secondaryAction": "Projects",
-  "featuredHeading": "Featured",
-  "featuredDescription": "Projects, contributions, and tools I built or took part in.",
-  "viewAllFeatured": "View all projects",
-  "recentWritingHeading": "Recent publications",
-  "viewAllPosts": "View publications",
+  "availability": "Open to Junior/Mid-level roles and selected projects · Dec 2026",
+  "description": "I turn operational processes into web products.",
+  "paragraph": "I build internal systems, automations, and websites, combining administrative operations experience with design and clear writing. Understanding the process before automating it is what keeps the interface simple for the people who use it every day.",
+  "contextLine": "Full-stack developer · São Paulo, Brazil · remote or hybrid · advanced English",
+  "primaryAction": "View selected projects",
+  "cvAction": "Download CV (PT)",
+  "contactAction": "Talk about a project",
+  "proofLabel": "Quick proof",
+  "proofItems": [
+    {
+      "value": "7 → 3 days",
+      "label": "onboarding time in a previous operations role (2024–2025)"
+    },
+    {
+      "value": "In real use",
+      "label": "inventory and POS system running for a store"
+    },
+    {
+      "value": "In production",
+      "label": "this bilingual site, with CI and versioned releases"
+    }
+  ],
+  "stackLabel": "Core stack",
+  "featuredHeading": "Selected projects",
+  "featuredDescription": "Three pieces of work written as cases: the problem, the constraints, the decisions, and what held up.",
+  "viewAllFeatured": "View projects, Lab, and archive",
+  "recentWritingHeading": "Recent writing",
+  "viewAllPosts": "View writing",
   "aboutTeaser": {
     "title": "The person behind the code",
     "body": "Background, stack, and education: what I built and where I worked.",
     "cta": "About me"
   },
-  "metaDescription": "Yuri Machado Luz — full-stack developer in São Paulo, Brazil. Web systems, APIs, and automations with React, Next.js, and TypeScript."
+  "metaDescription": "Yuri Machado Luz — full-stack developer in São Paulo, Brazil. I turn operational processes into web products: internal systems, APIs, and automations with React, Next.js, and TypeScript."
 }

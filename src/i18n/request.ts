@@ -11,14 +11,14 @@ function isValidLocale(
  * Loads all message namespaces on the server (small JSON; acceptable for this site).
  * Client provider only receives `{ shared }` — see `[locale]/layout.tsx`.
  */
-export default getRequestConfig(async ({ locale }) => {
-  let resolvedLocale = locale ?? routing.defaultLocale;
+export default getRequestConfig(async ({ requestLocale }) => {
+  let resolvedLocale = (await requestLocale) ?? routing.defaultLocale;
 
   if (!isValidLocale(resolvedLocale)) {
     resolvedLocale = routing.defaultLocale;
   }
 
-  const [shared, home, blog, post, projects, services, about, contact, resume] =
+  const [shared, home, blog, post, projects, services, about, contact] =
     await Promise.all([
       import(`./contents/${resolvedLocale}/shared.json`).then((m) => m.default),
       import(`./contents/${resolvedLocale}/home.json`).then((m) => m.default),
@@ -34,7 +34,6 @@ export default getRequestConfig(async ({ locale }) => {
       import(`./contents/${resolvedLocale}/contact.json`).then(
         (m) => m.default,
       ),
-      import(`./contents/${resolvedLocale}/resume.json`).then((m) => m.default),
     ]);
 
   return {
@@ -48,7 +47,6 @@ export default getRequestConfig(async ({ locale }) => {
       services,
       about,
       contact,
-      resume,
     },
   };
 });

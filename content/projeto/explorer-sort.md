@@ -1,14 +1,16 @@
 ---
 title: Explorer Sort
-description: Contribuição open-source à extensão VS Code Explorer Sort.
+description: "Pastas com muitos arquivos por componente ficam difíceis de navegar no VS Code."
 draft: false
 status: desatualizado
-order: 3
+order: 12
 featured: false
 github: "https://github.com/Yuri-Machado-Luz/contribution.explorer-sort"
 pubDate: 2026-06-08
 updatedAt: 2026-07-12
 ---
+
+**Lab e arquivo** — contribuição de outra fase, mantida como registro. Não representa minha stack atual.
 
 Contribuição ao projeto [Explorer Sort](https://github.com/Jinchanghyeok/explorer-sort): extensão VS Code para ordenação de arquivos e pastas por regras e prioridades configuráveis.
 

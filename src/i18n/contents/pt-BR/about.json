@@ -1,20 +1,161 @@
 {
   "title": "Yuri Machado Luz",
   "metaTitle": "Sobre",
-  "description": "Desenvolvedor Full-Stack · Analista de Sistemas · São Paulo, Brasil",
+  "description": "Desenvolvedor Full-Stack · São Paulo/SP · sistemas internos, automação de processos e interfaces web",
+  "quickFacts": [
+    "Aberto a vagas Júnior/Pleno e projetos selecionados",
+    "São Paulo/SP · remoto ou híbrido",
+    "Inglês avançado",
+    "React · Next.js · TypeScript · PostgreSQL",
+    "GitHub: Yuri-Machado-Luz",
+    "LinkedIn: yurimachadoluz"
+  ],
   "bio": [
-    "Desenvolvedor full-stack autônomo desde 2020. Construo sistemas web, APIs e automações para pequenas empresas e projetos próprios.",
-    "Em 2024–2025, na IBM, redesenhei o onboarding e reduzi o tempo de integração de 7 para 3 dias (−57%). Automatizei arquivamento em massa com Python e montei dashboard de KPIs em Excel/VBA.",
-    "Em paralelo: identidade visual, prototipagem UI/UX e documentação técnica para clientes sob NDA."
+    "Trabalho na interseção entre desenvolvimento web, operação administrativa e design/redação. Construo sistemas internos, sites e automações com React, Next.js e TypeScript — e cheguei até aqui pelo caminho inverso ao de muita gente: primeiro vivi o processo por dentro, depois aprendi a construir a ferramenta que resolve o processo.",
+    "Comecei em suporte técnico e backoffice em ambientes bancários e de meios de pagamento. Na Cielo, automatizei a triagem e o roteamento de e-mails com Power Automate; na IBM, redesenhei o onboarding de uma operação e reduzi o tempo de integração de 7 para 3 dias, automatizei arquivamento em massa com Python e montei dashboards de indicadores em Excel/VBA, com manual de SOPs. Foi mapeando processos e automatizando o trabalho repetitivo que percebi onde eu queria estar: do lado de quem constrói o sistema.",
+    "Desde julho de 2022 atuo como desenvolvedor full-stack autônomo: sistemas internos, portfólios, sites institucionais, e-commerces, landing pages, integrações e automações, com PostgreSQL/SQL, CI/CD, acessibilidade e LGPD no radar desde o desenho. Em paralelo, desde 2020, faço design gráfico e redação — identidade visual, materiais institucionais e revisão acadêmica — o que me ajuda a escrever interface e documentação que as pessoas realmente entendem.",
+    "Moro em São Paulo/SP e trabalho remoto ou híbrido. Tenho inglês avançado, curso Análise e Desenvolvimento de Sistemas e cursei oito semestres de Psicologia, que não finalizei — mas que segue presente no jeito como penso em quem usa o sistema. Estou aberto a vagas Júnior/Pleno e a projetos selecionados."
   ],
   "sections": {
-    "bio": "Bio",
-    "skills": "Habilidades",
-    "skillsLead": "Stack e ferramentas que uso em produção.",
+    "bio": "Da operação ao desenvolvimento",
+    "skills": "Stack",
+    "skillsLead": "Sem inflar: separo o que uso com confiança, em produção, do que já usei em trabalho real e sigo aprofundando.",
     "experience": "Experiência",
     "education": "Formação",
     "languages": "Idiomas"
   },
+  "stackGroups": [
+    {
+      "label": "Uso com confiança",
+      "skills": [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "Supabase / PostgreSQL (RLS)",
+        "SQL",
+        "Vercel",
+        "GitHub Actions (CI/CD)"
+      ]
+    },
+    {
+      "label": "Experiência com",
+      "skills": [
+        "Node.js",
+        "Python (automação)",
+        "Prisma",
+        "Docker",
+        "Power Automate",
+        "Excel / VBA",
+        "Figma",
+        "Adobe Suite"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Desenvolvedor Full-Stack",
+      "company": "Autônomo",
+      "period": "jul/2022 – atual",
+      "bullets": [
+        "Sistemas internos, portfólios, sites institucionais, e-commerces e landing pages; integrações, automações e refatoração de produtos.",
+        "React, Next.js, TypeScript, Node.js, Prisma, PostgreSQL e Docker, com foco em performance, SEO, CI/CD, acessibilidade e LGPD."
+      ]
+    },
+    {
+      "role": "Design e Redação",
+      "company": "Autônomo · São Paulo/SP",
+      "period": "jan/2020 – atual",
+      "bullets": [
+        "Identidade visual, peças gráficas e materiais institucionais (Adobe Suite, Figma, Canva).",
+        "Revisão e coautoria acadêmica sob normas ABNT."
+      ]
+    },
+    {
+      "role": "Consultor de Processos e Atendimentos",
+      "company": "Clínica Natuee",
+      "period": "dez/2025 – abr/2026",
+      "bullets": [
+        "Mapeamento de processos e sistemas de atendimento; diagnóstico e roadmap de projetos estratégicos.",
+        "Bot de atendimento com árvore de decisões e migração de plataforma como ponto focal."
+      ]
+    },
+    {
+      "role": "Assistente Administrativo, Processos & Automação",
+      "company": "IBM (BPO Decision)",
+      "period": "dez/2024 – abr/2025",
+      "bullets": [
+        "Onboarding redesenhado de 7 para 3 dias (−57%), com 1.200 processos/mês sob responsabilidade; arquivo de documentações.",
+        "Automação em Python para extração e arquivamento com validação de tipos de documentos; dashboard de indicadores em Excel/VBA e manual de SOPs.",
+        "Migração de sistemas com validação, reconciliação e estruturação de dados."
+      ]
+    },
+    {
+      "role": "Estagiário",
+      "company": "Associação Estrela Azul · Mauá/SP",
+      "period": "mar/2023 – jun/2023",
+      "bullets": [
+        "Suporte ao desenvolvimento de jovens; materiais pedagógicos e prontuários."
+      ]
+    },
+    {
+      "role": "Estagiário",
+      "company": "Clínica de saúde mental · São Paulo/SP",
+      "period": "ago/2022 – abr/2023",
+      "bullets": [
+        "Estágio multidisciplinar: evolução de prontuários, atualizações no site da clínica e auxílio em materiais de consultoria.",
+        "Rotinas administrativas."
+      ]
+    },
+    {
+      "role": "Analista de Backoffice",
+      "company": "Cielo (BPO Atento Brasil)",
+      "period": "jul/2021 – abr/2022",
+      "bullets": [
+        "Processamento de recebíveis; ponto focal de Ouvidoria e Jurídico.",
+        "Automação de triagem e roteamento de e-mails com Power Automate, reduzindo o SLA de tratativa."
+      ]
+    },
+    {
+      "role": "Analista de Suporte Técnico",
+      "company": "Santander (BPO Atma)",
+      "period": "mai/2020 – jan/2021",
+      "bullets": [
+        "Suporte N2 a usuários internos e manutenção de base de dados.",
+        "Protocolos de segurança da informação em contexto bancário."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Análise e Desenvolvimento de Sistemas",
+      "institution": "UNICID",
+      "detail": "ago/2025 – ago/2027 · em andamento"
+    },
+    {
+      "degree": "Psicologia",
+      "institution": "UNINOVE",
+      "detail": "jan/2020 – dez/2023 · 8 semestres concluídos (não finalizado)"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Português",
+      "level": "Nativo"
+    },
+    {
+      "name": "Inglês",
+      "level": "Avançado"
+    },
+    {
+      "name": "Espanhol",
+      "level": "Básico"
+    },
+    {
+      "name": "Francês",
+      "level": "Básico"
+    }
+  ],
   "ctaTitle": "Vamos conversar?",
   "cta": "Entrar em contato",
   "downloads": {

@@ -1,10 +1,9 @@
 {
   "backToBlog": "Blog",
   "backToPortfolio": "Portfolio",
-  "outdatedWarningTitle": "Notice",
-  "outdatedProjectDisclaimer": [
-    "This content is outdated and will be revised soon.",
-    "Learn more about the portfolio refresh process and what is coming next in the post:"
-  ],
-  "outdatedProjectLink": "Taking a break — my self-development process."
+  "languageNote": "This post is written in Portuguese; it has not been translated yet.",
+  "publishedOn": "Published on {date}",
+  "revisedOn": "Revised on {date}",
+  "archived": "Archived",
+  "outdatedNote": "This text records an earlier stage of the site and may not reflect the current stack or decisions. It stays in the archive as history, with the last revision date above."
 }

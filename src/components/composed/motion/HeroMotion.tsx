@@ -26,13 +26,12 @@ export function HeroTitle({ title, className }: HeroTitleProps) {
       animate="visible"
     >
       {words.map((word, index) => (
-        <motion.span
-          key={`${word}-${index}`}
-          variants={heroWordItem}
-          className="mr-[0.25em] inline-block last:mr-0"
-        >
-          {word}
-        </motion.span>
+        <span key={`${word}-${index}`}>
+          {index > 0 ? " " : null}
+          <motion.span variants={heroWordItem} className="inline-block">
+            {word}
+          </motion.span>
+        </span>
       ))}
     </motion.h1>
   );
