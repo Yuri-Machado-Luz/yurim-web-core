@@ -34,12 +34,36 @@ const FONT_FILES = {
   inter: "node_modules/@fontsource/inter/files/inter-latin-500-normal.woff",
 } as const;
 
+// Fallback caso os arquivos não estejam no deploy (file tracing da Vercel
+// nem sempre inclui os symlinks do pnpm em node_modules).
+const FONT_CDN = {
+  fraunces:
+    "https://cdn.jsdelivr.net/fontsource/fonts/fraunces@5.3.2/latin-700-normal.woff",
+  inter:
+    "https://cdn.jsdelivr.net/fontsource/fonts/inter@5.3.2/latin-500-normal.woff",
+} as const;
+
 type OgFont = {
   name: string;
-  data: Buffer;
+  data: Buffer | ArrayBuffer;
   weight: 500 | 700;
   style: "normal";
 };
+
+async function loadFont(
+  file: string,
+  cdnUrl: string,
+): Promise<Buffer | ArrayBuffer> {
+  try {
+    return await readFile(join(process.cwd(), file));
+  } catch {
+    const res = await fetch(cdnUrl, {
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) throw new Error(`Fonte ${cdnUrl}: ${res.status}`);
+    return res.arrayBuffer();
+  }
+}
 
 let fontsPromise: Promise<OgFont[] | undefined> | undefined;
 
@@ -47,8 +71,8 @@ function loadFonts(): Promise<OgFont[] | undefined> {
   fontsPromise ??= (async () => {
     try {
       const [fraunces, inter] = await Promise.all([
-        readFile(join(process.cwd(), FONT_FILES.fraunces)),
-        readFile(join(process.cwd(), FONT_FILES.inter)),
+        loadFont(FONT_FILES.fraunces, FONT_CDN.fraunces),
+        loadFont(FONT_FILES.inter, FONT_CDN.inter),
       ]);
 
       return [
