@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonVariants } from "@/components/ui";
+import { buttonVariants } from "@/components/ui/button";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 

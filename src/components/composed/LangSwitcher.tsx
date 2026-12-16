@@ -2,7 +2,7 @@
 
 import { useLocale } from "next-intl";
 
-import { buttonVariants } from "@/components/ui";
+import { buttonVariants } from "@/components/ui/button";
 import Link from "next/link";
 
 import { getPathname, usePathname } from "@/i18n/navigation";

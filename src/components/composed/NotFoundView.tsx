@@ -1,4 +1,4 @@
-import { buttonVariants } from "@/components/ui";
+import { buttonVariants } from "@/components/ui/button";
 
 export type NotFoundViewProps = {
   code: string;
