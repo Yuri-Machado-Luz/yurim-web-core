@@ -1,3 +1,10 @@
+# [5.2.0-alpha.4](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.3...v5.2.0-alpha.4) (2026-12-16)
+
+
+### Bug Fixes
+
+* correções de vitrine, acessibilidade, SEO e processo ([6c024fc](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/6c024fccd67f756871b7bece8f298d78a56cb77e))
+
 # [5.2.0-alpha.3](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.2...v5.2.0-alpha.3) (2026-12-16)
 
 
