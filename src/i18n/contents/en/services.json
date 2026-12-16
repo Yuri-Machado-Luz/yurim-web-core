@@ -1,12 +1,12 @@
 {
   "title": "Services",
-  "description": "Web and internal systems, process mapping and automation, APIs and integrations, interface and documentation.",
-  "intro": "What I build for selected projects. If your problem isn't listed here, write anyway — I'll tell you honestly whether I can help.",
+  "description": "Web systems, process automation, APIs, interface and documentation.",
+  "intro": "I take on a few projects at a time.",
   "items": [
     {
       "slug": "sistemas-web",
       "title": "Web and internal systems",
-      "body": "Custom applications for day-to-day operations: records, inventory, sales, dashboards, and reports, with login and per-user permissions.",
+      "body": "Records, inventory, sales, dashboards and reports. Login and per-user permissions.",
       "specs": [
         "React, Next.js, and TypeScript",
         "PostgreSQL database (Supabase) with access rules",
@@ -17,7 +17,7 @@
     {
       "slug": "automacao-processos",
       "title": "Process mapping and automation",
-      "body": "Before automating anything, I map how the work happens today. Then I turn the repetitive steps into a script, an integration, or a system.",
+      "body": "I map the current process. Repetitive steps become a script, an integration or a system.",
       "specs": [
         "Mapping of the current process and its bottlenecks",
         "Scripts in Python or Node.js",
@@ -28,7 +28,7 @@
     {
       "slug": "apis-integracoes",
       "title": "APIs and integrations",
-      "body": "Connecting systems that don't talk to each other today: REST APIs, webhooks, and data sync with a record of what happened.",
+      "body": "REST APIs, webhooks and data sync between systems.",
       "specs": [
         "REST APIs with authentication",
         "Webhooks and third-party integrations",
@@ -39,7 +39,7 @@
     {
       "slug": "interface-documentacao",
       "title": "Interface and documentation",
-      "body": "Clear screens for the people who use them every day, and writing the team actually understands: interface, manual, and in-product help.",
+      "body": "Responsive interface, clear copy and a user manual.",
       "specs": [
         "Responsive interface, on phone and desktop",
         "Clear interface copy and error messages",
@@ -53,36 +53,36 @@
     "steps": [
       {
         "title": "Map the process",
-        "body": "A conversation and a close look at how the work is done today: who does it, in what order, and where it gets stuck. Without that, software just digitizes the problem."
+        "body": "How the work is done today: who does it, in what order, where it stalls."
       },
       {
         "title": "Design the solution",
-        "body": "A proposal with a fixed scope: what's included, what's not, the main screens, and how the result will show up in daily work."
+        "body": "Fixed scope: what is included, what stays out, and the main screens."
       },
       {
         "title": "Build in stages",
-        "body": "Partial deliveries you can actually test, so we can adjust course before it becomes expensive rework."
+        "body": "Partial deliveries for testing, with adjustments along the way."
       },
       {
         "title": "Document and train",
-        "body": "A short manual, step-by-step routines, and support during the first uses, so the system doesn't depend on me."
+        "body": "Short manual and support during first use."
       }
     ]
   },
   "qualification": {
-    "fitTitle": "It makes sense to reach out if…",
+    "fitTitle": "I can help if you have",
     "fit": [
-      "Your operation runs on spreadsheets, paper, or manual rework and you want to turn it into a system.",
-      "You need an internal system, dashboard, or automation — not a generic institutional website.",
-      "The role calls for web development plus an understanding of process, data, and administrative routines.",
-      "You want someone who documents and explains, not just ships code."
+      "Operations running on spreadsheets, paper or manual rework.",
+      "Internal system, dashboard or automation.",
+      "Web development role involving process, data and administrative routines.",
+      "Documentation and explanation alongside the code."
     ],
-    "notFitTitle": "I'm not the right person if…",
+    "notFitTitle": "Outside my scope",
     "notFit": [
-      "You're looking for brand identity work or a senior specialist in distributed architecture.",
-      "The project needs a fixed deadline before we understand the process and scope.",
-      "It's a native iOS/Android app or a large-scale e-commerce operation.",
-      "You expect the lowest possible price with no conversation about scope."
+      "Visual identity or senior distributed architecture.",
+      "Fixed deadline before process and scope are defined.",
+      "Native iOS/Android app or large-scale e-commerce.",
+      "Lowest possible price, with no scope discussion."
     ]
   },
   "cta": "Talk about a project",

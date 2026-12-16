@@ -1,7 +1,7 @@
 {
   "title": "Yuri Machado Luz",
   "metaTitle": "Sobre",
-  "description": "Desenvolvedor Full-Stack · São Paulo/SP · sistemas internos, automação de processos e interfaces web",
+  "description": "Desenvolvedor Full-Stack · São Paulo/SP",
   "quickFacts": [
     "Aberto a vagas Júnior/Pleno e projetos selecionados",
     "São Paulo/SP · remoto ou híbrido",
@@ -11,22 +11,22 @@
     "LinkedIn: yurimachadoluz"
   ],
   "bio": [
-    "Trabalho na interseção entre desenvolvimento web, operação administrativa e design/redação. Construo sistemas internos, sites e automações com React, Next.js e TypeScript — e cheguei até aqui pelo caminho inverso ao de muita gente: primeiro vivi o processo por dentro, depois aprendi a construir a ferramenta que resolve o processo.",
-    "Comecei em suporte técnico e backoffice em ambientes bancários e de meios de pagamento. Na Cielo, automatizei a triagem e o roteamento de e-mails com Power Automate; na IBM, redesenhei o onboarding de uma operação e reduzi o tempo de integração de 7 para 3 dias, automatizei arquivamento em massa com Python e montei dashboards de indicadores em Excel/VBA, com manual de SOPs. Foi mapeando processos e automatizando o trabalho repetitivo que percebi onde eu queria estar: do lado de quem constrói o sistema.",
-    "Desde julho de 2022 atuo como desenvolvedor full-stack autônomo: sistemas internos, portfólios, sites institucionais, e-commerces, landing pages, integrações e automações, com PostgreSQL/SQL, CI/CD, acessibilidade e LGPD no radar desde o desenho. Em paralelo, desde 2020, faço design gráfico e redação — identidade visual, materiais institucionais e revisão acadêmica — o que me ajuda a escrever interface e documentação que as pessoas realmente entendem.",
-    "Moro em São Paulo/SP e trabalho remoto ou híbrido. Tenho inglês avançado, curso Análise e Desenvolvimento de Sistemas e cursei oito semestres de Psicologia, que não finalizei — mas que segue presente no jeito como penso em quem usa o sistema. Estou aberto a vagas Júnior/Pleno e a projetos selecionados."
+    "Sou desenvolvedor full-stack. Faço sistemas internos, sites e automações com React, Next.js e TypeScript.",
+    "Antes trabalhei com suporte técnico e backoffice. Na Cielo, automatizei a triagem de e-mails com Power Automate. Na IBM, reduzi o onboarding de 7 para 3 dias e automatizei o arquivamento com Python.",
+    "Trabalho como autônomo desde julho de 2022: sistemas internos, sites, e-commerces, integrações e automações. Também faço design e redação desde 2020.",
+    "Moro em São Paulo/SP. Trabalho remoto ou híbrido. Inglês avançado. Curso Análise e Desenvolvimento de Sistemas. Fiz 8 semestres de Psicologia, sem concluir."
   ],
   "sections": {
-    "bio": "Da operação ao desenvolvimento",
+    "bio": "Trajetória",
     "skills": "Stack",
-    "skillsLead": "Sem inflar: separo o que uso com confiança, em produção, do que já usei em trabalho real e sigo aprofundando.",
+    "skillsLead": "Tecnologias que uso no trabalho.",
     "experience": "Experiência",
     "education": "Formação",
     "languages": "Idiomas"
   },
   "stackGroups": [
     {
-      "label": "Uso com confiança",
+      "label": "Uso hoje",
       "skills": [
         "TypeScript",
         "React",
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "label": "Experiência com",
+      "label": "Já usei em trabalho",
       "skills": [
         "Node.js",
         "Python (automação)",
@@ -156,7 +156,7 @@
       "level": "Básico"
     }
   ],
-  "ctaTitle": "Vamos conversar?",
+  "ctaTitle": "Contato",
   "cta": "Entrar em contato",
   "downloads": {
     "navLabel": "Baixar currículo",

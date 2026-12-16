@@ -1,32 +1,19 @@
 {
   "metaTitle": "Full-Stack Developer — React, Next.js and TypeScript",
   "title": "Yuri Machado Luz",
-  "availability": "Open to Junior/Mid-level roles and selected projects · Dec 2026",
-  "description": "I turn operational processes into web products.",
-  "paragraph": "I build internal systems, automations, and websites, combining administrative operations experience with design and clear writing. Understanding the process before automating it is what keeps the interface simple for the people who use it every day.",
-  "contextLine": "Full-stack developer · São Paulo, Brazil · remote or hybrid · advanced English",
-  "primaryAction": "View selected projects",
-  "cvAction": "Download CV (PT)",
-  "contactAction": "Talk about a project",
-  "proofLabel": "Quick proof",
-  "proofItems": [
-    {
-      "value": "7 → 3 days",
-      "label": "onboarding time in a previous operations role (2024–2025)"
-    },
-    {
-      "value": "In real use",
-      "label": "inventory and POS system running for a store"
-    },
-    {
-      "value": "In production",
-      "label": "this bilingual site, with CI and versioned releases"
-    }
-  ],
-  "stackLabel": "Core stack",
-  "featuredHeading": "Selected projects",
-  "featuredDescription": "Three pieces of work written as cases: the problem, the constraints, the decisions, and what held up.",
-  "viewAllFeatured": "View projects, Lab, and archive",
+  "availability": "Open to roles and projects",
+  "description": "Web systems, APIs and automations.",
+  "paragraph": "Full-stack developer. Previously at IBM, Cielo and Santander.",
+  "contextLine": "São Paulo, Brazil · remote or hybrid",
+  "primaryAction": "Projects",
+  "cvAction": "Résumé",
+  "contactAction": "Contact",
+  "proofLabel": "",
+  "proofItems": [],
+  "stackLabel": "",
+  "featuredHeading": "Projects",
+  "featuredDescription": "Selected work.",
+  "viewAllFeatured": "View all",
   "recentWritingHeading": "Recent writing",
   "viewAllPosts": "View writing",
   "aboutTeaser": {

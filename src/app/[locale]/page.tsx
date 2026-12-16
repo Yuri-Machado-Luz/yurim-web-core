@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 
+import { FadeIn } from "@/components/composed/motion/FadeIn";
 import {
-  FadeIn,
   HeroActions,
   HeroTitle,
+} from "@/components/composed/motion/HeroMotion";
+import {
   MotionSection,
   RecentWritingList,
-  StaggerItem,
-} from "@/components/composed/motion";
-import { ProjectCard, SocialLinks, TechStack } from "@/components/composed";
+} from "@/components/composed/motion/RecentWritingList";
+import { StaggerItem } from "@/components/composed/motion/StaggerItem";
+import { ProjectCard } from "@/components/composed/ProjectCard";
+import { SocialLinks } from "@/components/composed/SocialLinks";
 import type { ProjectCardMeta } from "@/components/composed/ProjectCard";
-import { Button } from "@/components/ui";
+import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { listByFormat, listPostMeta } from "@/lib/content";
 import { createPageMetadata, type LocalePageProps } from "@/meta";
@@ -46,9 +49,10 @@ export default async function HomePage({ params }: LocalePageProps) {
     )
     .slice(0, 3);
 
-  const [home, projects] = await Promise.all([
+  const [home, projects, shared] = await Promise.all([
     getTranslations({ locale, namespace: "home" }),
     getTranslations({ locale, namespace: "projects" }),
+    getTranslations({ locale, namespace: "shared" }),
   ]);
 
   const aboutTeaser = home.raw("aboutTeaser") as {
@@ -56,10 +60,6 @@ export default async function HomePage({ params }: LocalePageProps) {
     body: string;
     cta: string;
   };
-  const proofItems = home.raw("proofItems") as {
-    value: string;
-    label: string;
-  }[];
   const projectCards = projects.raw("cards") as Record<string, ProjectCardMeta>;
 
   return (
@@ -123,31 +123,13 @@ export default async function HomePage({ params }: LocalePageProps) {
               </Button>
             </div>
             <SocialLinks
+              ariaLabel={shared("navigation.socialLabel")}
               size="sm"
               showLabels
               className="gap-2 [&_a]:min-h-11"
             />
           </HeroActions>
         </div>
-
-        <FadeIn delay={0.15} className="mt-10 w-full sm:mt-14">
-          <ul
-            aria-label={home("proofLabel")}
-            className="border-border/60 grid gap-5 border-t pt-6 sm:grid-cols-3"
-          >
-            {proofItems.map((item) => (
-              <li key={item.value} className="flex flex-col gap-1">
-                <span className="font-heading text-foreground text-2xl font-semibold tracking-tight">
-                  {item.value}
-                </span>
-                <span className="text-muted-foreground max-w-xs text-sm leading-relaxed">
-                  {item.label}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <TechStack label={home("stackLabel")} className="mt-8" />
-        </FadeIn>
       </section>
 
       <MotionSection className="flex flex-col gap-6 pt-8 pb-4">

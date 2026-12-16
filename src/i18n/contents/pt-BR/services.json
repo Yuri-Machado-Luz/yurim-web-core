@@ -1,12 +1,12 @@
 {
   "title": "Serviços",
-  "description": "Sistemas web e internos, automação e mapeamento de processos, APIs e integrações, interface e documentação.",
-  "intro": "O que eu construo para projetos selecionados. Se o seu problema não está aqui, escreva mesmo assim — eu digo com franqueza se consigo ajudar.",
+  "description": "Sistemas web, automação de processos, APIs, interface e documentação.",
+  "intro": "Trabalho com poucos projetos por vez.",
   "items": [
     {
       "slug": "sistemas-web",
       "title": "Sistemas web e internos",
-      "body": "Aplicações sob medida para a operação: cadastro, estoque, vendas, painéis e relatórios, com login e permissões por usuário.",
+      "body": "Cadastro, estoque, vendas, painéis e relatórios. Login e permissões por usuário.",
       "specs": [
         "React, Next.js e TypeScript",
         "Banco PostgreSQL (Supabase) com regras de acesso",
@@ -17,7 +17,7 @@
     {
       "slug": "automacao-processos",
       "title": "Automação e mapeamento de processos",
-      "body": "Antes de automatizar, eu mapeio como o trabalho acontece hoje. Depois transformo as etapas repetitivas em script, integração ou sistema.",
+      "body": "Mapeio o processo atual. Etapa repetitiva vira script, integração ou sistema.",
       "specs": [
         "Mapeamento do processo atual e dos gargalos",
         "Scripts em Python ou Node.js",
@@ -28,7 +28,7 @@
     {
       "slug": "apis-integracoes",
       "title": "APIs e integrações",
-      "body": "Conexão entre sistemas que hoje não conversam: APIs REST, webhooks e sincronização de dados com registro do que aconteceu.",
+      "body": "APIs REST, webhooks e sincronização de dados entre sistemas.",
       "specs": [
         "APIs REST com autenticação",
         "Webhooks e integração com serviços externos",
@@ -39,7 +39,7 @@
     {
       "slug": "interface-documentacao",
       "title": "Interface e documentação",
-      "body": "Telas claras para quem usa todo dia e texto que a equipe entende: interface, manual e ajuda dentro do próprio sistema.",
+      "body": "Interface responsiva, textos claros e manual de uso.",
       "specs": [
         "Interface responsiva, no celular e no computador",
         "Textos de interface e mensagens de erro claras",
@@ -53,36 +53,36 @@
     "steps": [
       {
         "title": "Mapear o processo",
-        "body": "Conversa e observação de como o trabalho é feito hoje: quem faz, em que ordem, onde trava. Sem isso, o sistema só digitaliza o problema."
+        "body": "Como o trabalho é feito hoje: quem faz, em que ordem, onde trava."
       },
       {
         "title": "Desenhar a solução",
-        "body": "Proposta com escopo fechado: o que entra, o que fica de fora, as telas principais e como o resultado vai ser percebido no dia a dia."
+        "body": "Escopo fechado: o que entra, o que fica de fora e as telas principais."
       },
       {
         "title": "Construir em etapas",
-        "body": "Entregas parciais que você já consegue testar, com ajuste de rota antes de virar retrabalho caro."
+        "body": "Entregas parciais para teste, com ajuste ao longo do caminho."
       },
       {
         "title": "Documentar e treinar",
-        "body": "Manual curto, passo a passo das rotinas e acompanhamento nos primeiros usos, para o sistema não depender de mim."
+        "body": "Manual curto e acompanhamento nos primeiros usos."
       }
     ]
   },
   "qualification": {
-    "fitTitle": "Faz sentido me chamar se…",
+    "fitTitle": "Posso ajudar se você tem",
     "fit": [
-      "Sua operação depende de planilha, papel ou retrabalho manual e você quer transformar isso em sistema.",
-      "Você precisa de um sistema interno, painel ou automação — não de um site institucional genérico.",
-      "A vaga pede desenvolvimento web com entendimento de processo, dados e rotina administrativa.",
-      "Você quer alguém que documenta e explica, não só entrega código."
+      "Operação em planilha, papel ou retrabalho manual.",
+      "Sistema interno, painel ou automação.",
+      "Vaga de desenvolvimento web com processo, dados e rotina administrativa.",
+      "Documentação e explicação junto com o código."
     ],
-    "notFitTitle": "Não sou a pessoa certa se…",
+    "notFitTitle": "Fora do meu escopo",
     "notFit": [
-      "Você procura identidade visual ou um especialista sênior em arquitetura distribuída.",
-      "O projeto exige prazo fechado antes de entendermos o processo e o escopo.",
-      "É um aplicativo nativo iOS/Android ou um e-commerce de grande escala.",
-      "Você espera o menor preço possível, sem conversa sobre escopo."
+      "Identidade visual ou arquitetura distribuída sênior.",
+      "Prazo fechado antes de definir processo e escopo.",
+      "Aplicativo nativo iOS/Android ou e-commerce de grande escala.",
+      "Menor preço possível, sem conversa de escopo."
     ]
   },
   "cta": "Falar sobre um projeto",
