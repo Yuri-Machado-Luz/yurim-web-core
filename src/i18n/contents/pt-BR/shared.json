@@ -5,7 +5,8 @@
     "contact": "Contato",
     "services": "Serviços",
     "projects": "Projetos",
-    "blog": "Blog"
+    "blog": "Blog",
+    "label": "Navegação principal"
   },
   "formats": {
     "nota": "Nota",
@@ -34,7 +35,13 @@
   },
   "footer": {
     "rights": "Todos os direitos reservados.",
-    "changelog": "Changelog"
+    "changelog": "Changelog",
+    "availability": "Aberto a vagas Júnior/Pleno e projetos selecionados",
+    "location": "São Paulo/SP · remoto ou híbrido",
+    "emailLabel": "E-mail",
+    "socialLabel": "Redes sociais",
+    "navLabel": "Navegação do rodapé",
+    "blogNote": ""
   },
   "notFound": {
     "code": "404",
@@ -42,5 +49,6 @@
     "description": "A rota acessada não está disponível.",
     "backHome": "Voltar para a Página Inicial",
     "illustrationAlt": "404"
-  }
+  },
+  "blogNote": "Os textos do blog estão em português."
 }

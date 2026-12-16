@@ -1,26 +1,85 @@
 {
   "title": "Contato",
-  "lead": "Tem um projeto em mente? Entre em contato.",
-  "description": "Tem um projeto em mente? Entre em contato.",
+  "lead": "Estou aberto a vagas Júnior/Pleno e a projetos selecionados. Escolha o caminho abaixo — ou escreva direto, sem formulário.",
+  "description": "Contato de Yuri Machado Luz, desenvolvedor full-stack em São Paulo/SP: vagas Júnior/Pleno, projetos selecionados, serviços, processo de trabalho e perguntas frequentes.",
+  "availability": "Disponibilidade atual (dezembro de 2026): vagas Júnior/Pleno e projetos selecionados · São Paulo/SP · remoto ou híbrido · inglês avançado",
   "infoTitle": "Informações",
   "emailLabel": "E-mail",
   "whatsappLabel": "WhatsApp",
   "locationLabel": "Localização",
-  "location": "São Paulo, Brasil",
+  "location": "São Paulo/SP, Brasil",
   "socialTitle": "Redes sociais",
   "formTitle": "Enviar mensagem",
+  "responseExpectation": "Leio tudo pessoalmente e respondo em até 2 dias úteis. Se for urgente, o WhatsApp é o caminho mais rápido.",
   "whatsappMessage": "Olá! Vim pelo portfólio e gostaria de conversar.",
-  "success": "Mensagem enviada. Retorno em breve.",
-  "error": "Não foi possível enviar. Tente novamente.",
+  "success": "Mensagem enviada. Retorno em até 2 dias úteis.",
+  "error": "Não foi possível enviar. Tente novamente ou escreva por e-mail.",
   "emailFallback": "Ou escreva para",
+  "paths": {
+    "job": {
+      "title": "Para uma vaga",
+      "body": "Busco posição Júnior ou Pleno em desenvolvimento full-stack. Também converso sobre funções de processos, dados e backoffice, onde minha experiência administrativa pesa tanto quanto o código. Currículo e LinkedIn estão aqui — se a vaga fizer sentido, é só chamar.",
+      "cv": "Baixar currículo (PDF)",
+      "linkedin": "LinkedIn",
+      "cta": "Falar sobre uma vaga"
+    },
+    "project": {
+      "title": "Para um projeto",
+      "body": "Construo sistemas web e automações para operações que hoje vivem em planilha, papel ou retrabalho. Começo entendendo o processo antes de desenhar a tela — é aí que a minha experiência administrativa entra.",
+      "services": "Ver serviços e processo",
+      "cta": "Falar sobre um projeto"
+    }
+  },
+  "directTitle": "Canais diretos",
+  "faq": {
+    "title": "Perguntas frequentes",
+    "items": [
+      {
+        "question": "Você trabalha remoto ou híbrido?",
+        "answer": "Os dois. Trabalho remoto e também em modelo híbrido em São Paulo/SP, com deslocamento viável de transporte público. Em projeto, a maior parte é remota, com reunião presencial quando ela ajudar."
+      },
+      {
+        "question": "Você emite nota? Trabalha como PJ?",
+        "answer": "Sim. Tenho CNPJ ativo e posso atuar como PJ, tanto em projeto quanto em vaga nesse modelo. Para CLT, também converso — depende da vaga."
+      },
+      {
+        "question": "Como é o seu inglês?",
+        "answer": "Avançado: leio documentação, escrevo e já fiz entrevista em inglês. Consigo trabalhar com equipe e material em inglês; em reunião longa e negociação complexa, ainda prefiro português."
+      },
+      {
+        "question": "Onde você está? Aceita deslocamento?",
+        "answer": "Estou em São Paulo/SP. Para híbrido ou presencial, avalio o deslocamento caso a caso; remoto, atendo de qualquer lugar do Brasil."
+      },
+      {
+        "question": "Qual é a sua disponibilidade?",
+        "answer": "Estou aberto a vagas Júnior/Pleno e a projetos selecionados. Em vaga, consigo começar de imediato. Em projeto, o início depende do escopo — na primeira conversa eu digo se consigo encaixar."
+      },
+      {
+        "question": "Quanto custa um projeto? E o prazo?",
+        "answer": "Depende do escopo. Depois de mapear o processo, apresento uma proposta fechada com o que entra, o que fica de fora e uma estimativa de prazo. Prefiro não chutar número antes de entender o problema."
+      }
+    ]
+  },
   "form": {
     "name": "Nome",
     "email": "E-mail",
+    "type": "Assunto",
+    "typeOptions": {
+      "job": "Uma vaga",
+      "project": "Um projeto",
+      "other": "Outro assunto"
+    },
     "message": "Mensagem",
     "namePlaceholder": "Seu nome",
     "emailPlaceholder": "seu@email.com",
-    "messagePlaceholder": "Conte um pouco sobre o projeto.",
-    "submit": "Enviar",
-    "privacy": "Seus dados (nome, e-mail e mensagem) são usados só para responder a este contato e são enviados via EmailJS. Sem cadastro e sem compartilhamento para marketing."
+    "messagePlaceholder": "Conte o essencial: a vaga ou o problema que você quer resolver.",
+    "submit": "Enviar mensagem",
+    "privacy": "Seus dados (nome, e-mail, assunto e mensagem) são usados só para responder a este contato e são enviados via EmailJS. Sem cadastro e sem compartilhamento para marketing.",
+    "errors": {
+      "name": "Informe seu nome (pelo menos 2 letras).",
+      "email": "Informe um e-mail válido para eu conseguir responder.",
+      "type": "Escolha o assunto da mensagem.",
+      "message": "Escreva um pouco mais (pelo menos 10 caracteres)."
+    }
   }
 }

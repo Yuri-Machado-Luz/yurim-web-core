@@ -28,10 +28,7 @@ export async function generateMetadata({
 
 export default async function AboutPage({ params }: LocalePageProps) {
   const { locale } = await params;
-  const [copy, resume] = await Promise.all([
-    getTranslations({ locale, namespace: "about" }),
-    getTranslations({ locale, namespace: "resume" }),
-  ]);
+  const copy = await getTranslations({ locale, namespace: "about" });
 
   const bio = copy.raw("bio") as string[];
   const sections = copy.raw("sections") as {
@@ -42,27 +39,27 @@ export default async function AboutPage({ params }: LocalePageProps) {
     education: string;
     languages: string;
   };
-  const experience = resume.raw("experience") as Array<{
+  const experience = copy.raw("experience") as Array<{
     role: string;
     company: string;
     period: string;
     bullets: string[];
   }>;
-  const education = resume.raw("education") as Array<{
+  const education = copy.raw("education") as Array<{
     degree: string;
     institution: string;
     detail: string;
     description?: string;
   }>;
-  const skillCategories = resume.raw("skillCategories") as Array<{
+  const skillCategories = copy.raw("stackGroups") as Array<{
     label: string;
     skills: string[];
   }>;
-  const languages = resume.raw("languages") as Array<{
+  const languages = copy.raw("languages") as Array<{
     name: string;
     level: string;
   }>;
-  const quickFacts = resume.raw("quickFacts") as string[];
+  const quickFacts = copy.raw("quickFacts") as string[];
 
   return (
     <div className="flex flex-col gap-16 md:gap-20">
@@ -144,7 +141,7 @@ export default async function AboutPage({ params }: LocalePageProps) {
             <p className="text-muted-foreground mt-2">{sections.skillsLead}</p>
           </div>
         </FadeIn>
-        <StaggerGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <StaggerGroup className="grid gap-6 sm:grid-cols-2">
           {skillCategories.map((category) => (
             <StaggerItem
               key={category.label}

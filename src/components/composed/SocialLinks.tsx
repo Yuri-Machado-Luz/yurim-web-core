@@ -9,6 +9,8 @@ type SocialLinksProps = {
   size?: "sm" | "4xl";
   className?: string;
   showLabels?: boolean;
+  ariaLabel?: string;
+  emailLabel?: string;
 };
 
 export function SocialLinks({
@@ -16,11 +18,16 @@ export function SocialLinks({
   size = "4xl",
   className,
   showLabels = false,
+  ariaLabel = "Social",
+  emailLabel = "E-mail",
 }: SocialLinksProps) {
   const iconClass = size === "sm" ? "size-3.5" : "h-6 w-6";
 
   return (
-    <nav className={cn("flex flex-wrap gap-3", className)} aria-label="Social">
+    <nav
+      className={cn("flex flex-wrap gap-3", className)}
+      aria-label={ariaLabel}
+    >
       <Button
         asChild
         variant="outline"
@@ -60,9 +67,9 @@ export function SocialLinks({
           size={size}
           className={size === "sm" ? undefined : "px-5"}
         >
-          <a href={`mailto:${SITE.social.email}`} aria-label="E-mail">
+          <a href={`mailto:${SITE.social.email}`} aria-label={emailLabel}>
             <Icon name="gmail" className={iconClass} />
-            {showLabels ? " E-mail" : null}
+            {showLabels ? ` ${emailLabel}` : null}
           </a>
         </Button>
       ) : null}

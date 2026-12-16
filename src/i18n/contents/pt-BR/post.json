@@ -1,10 +1,9 @@
 {
   "backToBlog": "Blog",
   "backToPortfolio": "Portfólio",
-  "outdatedWarningTitle": "Aviso",
-  "outdatedProjectDisclaimer": [
-    "Este conteúdo está desatualizado e será revisado em breve.",
-    "Saiba mais sobre o processo de renovação do portfólio e o que vem por aí no post:"
-  ],
-  "outdatedProjectLink": "Dando um tempo — meu processo de autodesenvolvimento e mudanças futuras."
+  "languageNote": "",
+  "publishedOn": "Publicado em {date}",
+  "revisedOn": "Revisado em {date}",
+  "archived": "Arquivado",
+  "outdatedNote": "Este texto registra uma etapa anterior do site e pode não refletir a stack ou as decisões atuais. Ele fica no arquivo como histórico, com a data da última revisão acima."
 }

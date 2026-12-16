@@ -90,7 +90,21 @@ function absoluteUrl(path: string): string {
   return `${base}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+const DESCRIPTION_EN =
+  "Yuri Machado Luz — full-stack developer in São Paulo, Brazil. Web systems, APIs, and automation with React, Next.js, and TypeScript.";
+
+const KEYWORDS_EN = [
+  "Yuri Machado",
+  "full-stack developer",
+  "Next.js",
+  "APIs",
+  "automation",
+  "web systems",
+  "São Paulo",
+] as const;
+
 export function rootMetadata(locale?: string): Metadata {
+  const description = locale === "en" ? DESCRIPTION_EN : SITE.description;
   const languages: Record<string, string> = {};
   for (const loc of routing.locales) {
     languages[loc] =
@@ -103,12 +117,12 @@ export function rootMetadata(locale?: string): Metadata {
       default: SITE.titleDefault,
       template: SITE.titleTemplate,
     },
-    description: SITE.description,
+    description,
     applicationName: SITE.shortName,
     authors: [{ name: SITE.author, url: SITE.siteUrl }],
     creator: SITE.author,
     publisher: SITE.author,
-    keywords: [...SEO_KEYWORDS],
+    keywords: [...(locale === "en" ? KEYWORDS_EN : SEO_KEYWORDS)],
     category: "technology",
     icons: SITE_ICONS,
     manifest: "/manifest.webmanifest",
@@ -125,7 +139,7 @@ export function rootMetadata(locale?: string): Metadata {
       url: SITE.siteUrl,
       siteName: SITE.name,
       title: SITE.titleDefault,
-      description: SITE.description,
+      description,
       images: [
         {
           url: getOgImage("portfolio").url,
@@ -138,7 +152,7 @@ export function rootMetadata(locale?: string): Metadata {
     twitter: {
       card: "summary_large_image",
       title: SITE.titleDefault,
-      description: SITE.description,
+      description,
       images: [getOgImage("portfolio").url],
     },
     robots: {
@@ -167,21 +181,36 @@ export function pageMetadata(input: {
       : input.path;
   const url = absoluteUrl(routePath);
 
+  // O blog só existe em português. Sem hreflang para o inglês e com
+  // canonical apontando para a versão em português, a URL /en/blog/*
+  // não promete uma tradução que não existe nem compete no índice.
+  const isBlog = input.path === "/blog" || input.path.startsWith("/blog/");
   const languages: Record<string, string> = {};
-  for (const loc of routing.locales) {
-    languages[loc] =
-      loc === routing.defaultLocale
-        ? absoluteUrl(input.path)
-        : absoluteUrl(`/${loc}${input.path}`);
+  if (isBlog) {
+    languages[routing.defaultLocale] = absoluteUrl(input.path);
+  } else {
+    for (const loc of routing.locales) {
+      languages[loc] =
+        loc === routing.defaultLocale
+          ? absoluteUrl(input.path)
+          : absoluteUrl(`/${loc}${input.path}`);
+    }
   }
+  const canonical =
+    isBlog && input.locale && input.locale !== routing.defaultLocale
+      ? absoluteUrl(input.path)
+      : url;
 
   return {
     title: input.title,
     description: input.description,
     alternates: {
-      canonical: url,
+      canonical,
       languages,
     },
+    ...(isBlog && input.locale && input.locale !== routing.defaultLocale
+      ? { robots: { index: false, follow: true } }
+      : {}),
     openGraph: {
       type: input.article ? "article" : "website",
       ...(input.article
@@ -201,7 +230,7 @@ export function pageMetadata(input: {
           url: image.url,
           width: OG_SIZE.width,
           height: OG_SIZE.height,
-          alt: image.alt,
+          alt: input.title,
         },
       ],
     },
