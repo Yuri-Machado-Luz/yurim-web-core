@@ -1,3 +1,10 @@
+# [5.2.0-alpha.2](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.1...v5.2.0-alpha.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* **seo:** usa logo nas imagens OG no lugar do monograma YM ([de71e74](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/de71e74ca9de665b4734fa5cd0c523c19c4e0e97))
+
 # [5.2.0-alpha.1](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.1.2...v5.2.0-alpha.1) (2026-12-16)
 
 
