@@ -1,3 +1,10 @@
+# [5.2.0-alpha.6](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.5...v5.2.0-alpha.6) (2026-12-16)
+
+
+### Features
+
+* posicionamento, cases e contato roteado ([9b15bbb](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/9b15bbb9724ee9e16fe5305e8d95e1582c5d68ed))
+
 # [5.2.0-alpha.5](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.4...v5.2.0-alpha.5) (2026-12-16)
 
 
