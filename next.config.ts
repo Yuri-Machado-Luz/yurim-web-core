@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
     "/og/[kind]": [
       "./node_modules/@fontsource/fraunces/files/fraunces-latin-700-normal.woff",
       "./node_modules/@fontsource/inter/files/inter-latin-500-normal.woff",
+      "./node_modules/.pnpm/@fontsource+fraunces@*/node_modules/@fontsource/fraunces/files/fraunces-latin-700-normal.woff",
+      "./node_modules/.pnpm/@fontsource+inter@*/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff",
     ],
   },
   experimental: {
