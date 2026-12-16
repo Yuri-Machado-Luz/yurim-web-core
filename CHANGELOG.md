@@ -1,3 +1,10 @@
+## [5.2.1](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0...v5.2.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **seo:** garante fontes Fraunces/Inter nas imagens OG em produção ([0f1ef66](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/0f1ef66441fc5c483afd536c4ddaf4ab0f52cd2f))
+
 # [5.2.0](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.1.2...v5.2.0) (2026-12-16)
 
 
