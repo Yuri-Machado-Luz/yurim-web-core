@@ -1,3 +1,10 @@
+# [5.2.0-alpha.5](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.4...v5.2.0-alpha.5) (2026-12-16)
+
+
+### Bug Fixes
+
+* **seo:** usa São Paulo como localidade pública ([5b5e180](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/5b5e1805cfc568ed08842f6ae7980704ea1cb8c2))
+
 # [5.2.0-alpha.4](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.3...v5.2.0-alpha.4) (2026-12-16)
 
 
