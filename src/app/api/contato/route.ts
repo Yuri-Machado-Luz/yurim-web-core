@@ -11,6 +11,11 @@ import { contactSchema, type ContactType } from "@/lib/contact-schema";
  *   EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY
  *   EMAILJS_PRIVATE_KEY (opcional; vira o accessToken do EmailJS)
  * Sem elas, responde 503 — nunca finge que enviou.
+ *
+ * No painel do EmailJS (Account → Security), o acesso de API
+ * precisa estar em Hybrid ou Server-side: o padrão Client-side
+ * rejeita chamadas vindas do servidor com 403. No modo
+ * Server-side, a chave privada passa a ser obrigatória.
  */
 
 export const runtime = "nodejs";
@@ -156,7 +161,13 @@ export async function POST(request: Request) {
     );
 
     if (!response.ok) {
-      console.error(`[contato] EmailJS respondeu ${response.status}`);
+      // O corpo da resposta traz o motivo (ex.: acesso de API em
+      // modo Client-side, chave inválida). Sem ele, o log só
+      // mostra o status e não dá para saber o que corrigir.
+      const detail = await response.text().catch(() => "");
+      console.error(
+        `[contato] EmailJS respondeu ${response.status}: ${detail.slice(0, 300)}`,
+      );
       return NextResponse.json(
         { ok: false, error: "email_send_failed" },
         { status: 502 },
