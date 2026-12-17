@@ -39,42 +39,18 @@
   --radius: 0.75rem;
 
   --navbar-height: 4rem;
-  --section-gap: 8rem;
-  --section-gap-sm: 5rem;
-  --container-max: 72rem;
+  --container-max: 80rem;
   --prose-width: 72ch;
-  --drawer-top: 4.5rem;
   --container-x-base: 1.5rem;
   --container-x-sm: 2.5rem;
   --container-x-md: 4rem;
-  --container-x-lg: 6rem;
-  --z-base: 1;
-  --z-behind: 0;
-  --z-above: 2;
-  --z-navbar: 50;
-  --z-drawer: 60;
-  --z-overlay: 70;
-  --z-modal: 80;
-  --z-toast: 90;
   --duration-base: 200ms;
-  --duration-fast: 150ms;
-  --duration-slow: 400ms;
-  --duration-enter: 500ms;
-  --duration-leave: 350ms;
   --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  --primary-light: #f64646;
   /* Vermelho para texto/link/ícone sobre escuro (5,74:1); --primary
      continua como superfície de botão. */
   --primary-text: #f64646;
-  --primary-dark: #ba1313;
-  --primary-deep: #a40c0c;
-  --shock: #e82771;
-  --tone-note: #7dffd8;
-  --tone-tip: #1bd19a;
   --tone-caution: #e8a827;
-  --tone-danger: #f64646;
   --tone-success: #3ae827;
 
   --primary-50: rgba(255, 125, 125, 1);
@@ -102,5 +78,4 @@
   --shadow-link-hover:
     0 0 0 1px color-mix(in srgb, var(--primary) 55%, transparent),
     0 0 14px rgb(from var(--primary) r g b / 0.24);
-  --glow-duration-subtle: 7s;
 }

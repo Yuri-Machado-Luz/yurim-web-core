@@ -35,14 +35,19 @@
   },
   "footer": {
     "rights": "All rights reserved.",
-    "changelog": "Changelog"
+    "changelog": "Changelog",
+    "cv": "Resume (PDF)"
   },
   "notFound": {
     "code": "404",
     "title": "Page Not Found",
     "description": "The route you accessed is not available.",
-    "backHome": "Back to the Home Page",
-    "illustrationAlt": "404"
+    "backHome": "Back to the Home Page"
   },
-  "confidential": "confidential client"
+  "confidential": "confidential client",
+  "error": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred while rendering this page.",
+    "retry": "Try again"
+  }
 }

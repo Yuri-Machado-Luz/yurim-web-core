@@ -43,7 +43,6 @@ export default async function NotFound() {
       description={t("description")}
       backHome={t("backHome")}
       homeHref={homeHref}
-      illustrationAlt={t("illustrationAlt")}
     />
   );
 }

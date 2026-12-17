@@ -23,6 +23,7 @@
     "docx": "Download resume as DOCX",
     "json": "Download resume as JSON",
     "heading": "Download resume",
-    "yaml": "Download resume as YAML"
+    "yaml": "Download resume as YAML",
+    "otherFormats": "Other formats"
   }
 }

@@ -41,9 +41,17 @@ export default async function ProjectsPage({ params }: LocalePageProps) {
       </FadeIn>
 
       {projects.length === 0 ? (
-        <p className="text-muted-foreground">{copy("empty")}</p>
+        <p className="border-border text-muted-foreground mt-6 rounded-xl border px-5 py-6">
+          {copy("empty")}
+        </p>
       ) : (
-        <ul className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <ul
+          className={
+            projects.length === 4
+              ? "mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4"
+              : "mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          }
+        >
           {projects.map((project, index) => {
             const statusKey = project.status
               ? STATUS_KEY_MAP[project.status]
@@ -59,6 +67,7 @@ export default async function ProjectsPage({ params }: LocalePageProps) {
                     status: statusKey
                       ? shared(`status.${statusKey}`)
                       : undefined,
+                    statusKey,
                     github: copy("github"),
                     live: copy("live"),
                     confidential: shared("confidential"),

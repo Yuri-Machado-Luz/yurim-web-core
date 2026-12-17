@@ -314,3 +314,7 @@ export const techIcons = {
 } as const;
 
 export type TechIconName = keyof typeof techIcons;
+
+export function isTechIconName(value: string): value is TechIconName {
+  return value in techIcons;
+}

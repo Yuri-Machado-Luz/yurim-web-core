@@ -6,7 +6,6 @@ export type NotFoundViewProps = {
   description: string;
   backHome: string;
   homeHref: string;
-  illustrationAlt: string;
 };
 
 export function NotFoundView({
@@ -15,13 +14,12 @@ export function NotFoundView({
   description,
   backHome,
   homeHref,
-  illustrationAlt,
 }: NotFoundViewProps) {
   return (
     <section className="relative isolate z-[1] flex min-h-[65svh] flex-1 flex-col items-center justify-center overflow-hidden py-24">
       <img
         src="/not-found/404.svg"
-        alt={illustrationAlt}
+        alt=""
         width={320}
         height={320}
         className="pointer-events-none absolute -z-10 size-80 -translate-y-10 opacity-25"
@@ -38,7 +36,11 @@ export function NotFoundView({
         </p>
         <a
           href={homeHref}
-          className={buttonVariants({ variant: "default", size: "sm" })}
+          className={buttonVariants({
+            variant: "default",
+            size: "lg",
+            className: "min-h-11",
+          })}
         >
           {backHome}
         </a>

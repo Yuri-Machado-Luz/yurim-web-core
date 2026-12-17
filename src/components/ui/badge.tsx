@@ -7,9 +7,9 @@ import { cn } from "@/lib/utils";
 const badgeVariants = cva(
   [
     // #region Layout e Estrutura
-    "group/badge inline-flex h-5 w-fit shrink-0 items-center",
+    "group/badge inline-flex h-6 w-fit shrink-0 items-center",
     "justify-center gap-1 overflow-hidden rounded-3xl",
-    "border border-transparent px-2 py-3 text-center",
+    "border border-transparent px-2.5 py-0 text-center",
     // #endregion
     // #region Tipografia e Transições
     "text-xs font-medium whitespace-nowrap transition-all",

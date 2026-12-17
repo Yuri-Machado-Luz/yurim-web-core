@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 
 import { SocialLinks } from "./SocialLinks";
 import { Link, usePathname } from "@/i18n/navigation";
-import { breakPoints, cn } from "@/lib/utils";
+import { breakPoints, cn, containerPadding } from "@/lib/utils";
 import { SITE } from "@/meta";
 
 export function Footer() {
@@ -24,9 +24,9 @@ export function Footer() {
     >
       <div
         className={cn(
-          "mx-auto flex w-full flex-col items-center justify-between px-6",
+          "mx-auto flex w-full flex-col items-center justify-between",
+          containerPadding,
           "sm:flex-row sm:items-center",
-          "transition-[max-width] duration-300 ease-out",
           isContact ? "gap-3" : "gap-6",
           breakPoints,
         )}
@@ -40,10 +40,23 @@ export function Footer() {
           </span>
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-5 sm:justify-end">
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:justify-end">
+          <a
+            href={`mailto:${SITE.social.email}`}
+            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm underline-offset-4 transition-colors duration-300 ease-out hover:underline"
+          >
+            {SITE.social.email}
+          </a>
+          <a
+            href="/downloads/curriculo-yuri-machado.pdf"
+            download
+            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm underline-offset-4 transition-colors duration-300 ease-out hover:underline"
+          >
+            {t("cv")}
+          </a>
           <Link
             href="/blog/changelog"
-            className="text-muted-foreground hover:text-foreground text-sm underline-offset-4 transition-colors duration-300 ease-out hover:underline"
+            className="text-muted-foreground/70 hover:text-foreground inline-flex min-h-11 items-center text-xs underline-offset-4 transition-colors duration-300 ease-out hover:underline"
           >
             {t("changelog")}
           </Link>

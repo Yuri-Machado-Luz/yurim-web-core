@@ -1,15 +1,5 @@
 /* Glow, glass — ported from OLD portfolio brand language. */
 
-@keyframes ambientGlowSubtle {
-  0%,
-  100% {
-    box-shadow: var(--shadow-ambient-subtle-min);
-  }
-  50% {
-    box-shadow: var(--shadow-ambient-subtle-max);
-  }
-}
-
 @layer components {
   .surface-glass {
     background: color-mix(in srgb, var(--card) 72%, transparent);
@@ -49,35 +39,11 @@
   .surface-row:hover {
     background: color-mix(in srgb, var(--secondary) 80%, transparent);
   }
-
-  .stack-drift {
-    animation: stack-drift var(--stack-duration, 16s) ease-in-out
-      var(--stack-delay, 0s) infinite;
-  }
-}
-
-@keyframes stack-drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(var(--stack-rot, 0deg));
-  }
-  33% {
-    transform: translate3d(14px, -18px, 0)
-      rotate(calc(var(--stack-rot, 0deg) + 3deg));
-  }
-  66% {
-    transform: translate3d(-12px, -8px, 0)
-      rotate(calc(var(--stack-rot, 0deg) - 2deg));
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card-glow-subtle,
   [data-slot="button"][data-variant="default"] {
-    animation: none !important;
-  }
-
-  .stack-drift {
     animation: none !important;
   }
 
@@ -108,7 +74,8 @@
 }
 
 .stack-marquee:hover .stack-marquee-track,
-.stack-marquee:focus-within .stack-marquee-track {
+.stack-marquee:focus-within .stack-marquee-track,
+.stack-marquee[data-paused] .stack-marquee-track {
   animation-play-state: paused;
 }
 
