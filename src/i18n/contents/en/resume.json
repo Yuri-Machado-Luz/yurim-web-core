@@ -21,7 +21,7 @@
       "period": "Dec 2025 – Apr 2026",
       "bullets": [
         "Diagnosis & roadmap: mapping service processes and systems; prioritizing strategic initiatives with clear scope and impact.",
-        "Technical implementation: improvements in internal systems; decision-tree support bot; platform migration as a key point of contact."
+        "Technical implementation: improvements in internal systems; platform migration as a key point of contact."
       ]
     },
     {
@@ -69,6 +69,7 @@
       "label": "Frontend & UI",
       "skills": [
         "React",
+        "Next.js",
         "TypeScript",
         "HTML / CSS",
         "Tailwind CSS",
