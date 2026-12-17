@@ -20,10 +20,6 @@ type ResumeDownloadsProps = {
   size?: "sm" | "default";
 };
 
-/**
- * PDF em destaque (é o formato que recrutador abre); DOCX como
- * alternativa e JSON/YAML como formatos secundários, menores.
- */
 export function ResumeDownloads({
   labels,
   className,

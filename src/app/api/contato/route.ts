@@ -2,21 +2,11 @@ import { NextResponse } from "next/server";
 
 import { contactSchema, type ContactType } from "@/lib/contact-schema";
 
-/**
- * Endpoint próprio do formulário de contato.
- *
- * O envio sai do servidor (EmailJS REST) para as chaves não irem
- * no bundle do browser. Envs necessárias na Vercel (server-only,
- * sem prefixo NEXT_PUBLIC_):
- *   EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY
- *   EMAILJS_PRIVATE_KEY (opcional; vira o accessToken do EmailJS)
- * Sem elas, responde 503 — nunca finge que enviou.
- *
- * No painel do EmailJS (Account → Security), o acesso de API
- * precisa estar em Hybrid ou Server-side: o padrão Client-side
- * rejeita chamadas vindas do servidor com 403. No modo
- * Server-side, a chave privada passa a ser obrigatória.
- */
+// Envio pelo servidor (EmailJS REST). Envs server-only na Vercel:
+// EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY e,
+// se a conta exigir, EMAILJS_PRIVATE_KEY. Sem elas, responde 503.
+// No EmailJS, o acesso de API precisa estar em Hybrid ou
+// Server-side; Client-side rejeita chamada do servidor com 403.
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

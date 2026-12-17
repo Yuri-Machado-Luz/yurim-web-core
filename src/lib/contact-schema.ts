@@ -53,9 +53,7 @@ export function createContactSchema(
       .trim()
       .min(CONTACT_LIMITS.message.min, errors.message)
       .max(CONTACT_LIMITS.message.max, tooLong),
-    // Honeypot: campo invisível que só bot preenche. Não rejeita
-    // aqui — quem decide é o servidor, respondendo sucesso falso
-    // sem enviar nada, para não ensinar o bot a contornar.
+    // Honeypot: quem decide é o servidor, com sucesso falso.
     _hp: z.string().max(200).optional(),
   });
 }
