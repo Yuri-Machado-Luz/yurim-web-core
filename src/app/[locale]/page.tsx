@@ -211,7 +211,11 @@ export default async function HomePage({ params }: LocalePageProps) {
             </li>
           ))}
         </ul>
-        <Button asChild size="lg" className="mt-6 min-w-42 self-start tracking-wide">
+        <Button
+          asChild
+          size="lg"
+          className="mt-6 min-w-42 self-start tracking-wide"
+        >
           <Link href="/sobre">{aboutTeaser.cta}</Link>
         </Button>
       </MotionSection>
