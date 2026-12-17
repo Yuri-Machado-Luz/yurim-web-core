@@ -1,3 +1,10 @@
+# [5.2.0-alpha.7](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.6...v5.2.0-alpha.7) (2026-12-17)
+
+
+### Bug Fixes
+
+* restaura textos originais e polimento técnico ([bdcdfda](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/bdcdfdace6eb4c753830b15803dd3c97e77a1ade))
+
 # [5.2.0-alpha.6](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.5...v5.2.0-alpha.6) (2026-12-16)
 
 
