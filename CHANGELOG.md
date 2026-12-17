@@ -1,3 +1,10 @@
+# [5.2.0-alpha.14](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.13...v5.2.0-alpha.14) (2026-12-17)
+
+
+### Bug Fixes
+
+* hero, stacks e cards de projeto ([fb94f96](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/fb94f9672da4bfe33f4d8f366eed4b63041841ed))
+
 # [5.2.0-alpha.13](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.12...v5.2.0-alpha.13) (2026-12-17)
 
 
