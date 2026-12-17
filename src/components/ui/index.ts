@@ -1,18 +1,4 @@
-export {
-  Accordion,
-  AccordionItem,
-  AccordionTrigger,
-  AccordionContent,
-} from "./accordion";
 export { Alert, AlertTitle, AlertDescription, AlertAction } from "./alert";
-export {
-  Avatar,
-  AvatarBadge,
-  AvatarFallback,
-  AvatarGroup,
-  AvatarGroupCount,
-  AvatarImage,
-} from "./avatar";
 export { Badge, badgeVariants } from "./badge";
 export {
   Breadcrumb,

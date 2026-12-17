@@ -1,50 +1,28 @@
 ---
-title: Hotkey Combo Maker
-description: "Sistema de atalhos AutoHotkey v2 com acumulação de modificadores. Combo mode ativado por gesto: sem conflito com atalhos do sistema."
-status: desatualizado
+title: Atalhos extras sem teclado macro
+description: "Os modificadores acumulam por gesto e a letra sai numa tecla virtual livre, sem ocupar combinações do sistema."
+status: ativo
 draft: false
-order: 2
+order: 5
 featured: false
-github: "https://github.com/Yuri-Machado-Luz/tool.autohotkey-macros"
+role: ferramenta própria
+stack: ["AutoHotkey v2", "Windows"]
+github: "https://github.com/Yuri-Machado-Luz/tool-autohotkey-macros"
 pubDate: 2026-03-17
-updatedAt: 2026-03-23
+updatedAt: 2026-12-17
 ---
 
-Scripts AutoHotkey v2 para Windows, organizados em módulos plug-and-play. O projeto principal é o **Hotkey Combo Maker**: um sistema de atalhos com acumulação de modificadores.
+Ferramenta própria, em uso diário no meu Windows.
 
-## Requisitos
+## O problema
 
-- Windows 10 ou superior
-- [AutoHotkey v2.0.18+](https://www.autohotkey.com/download/)
+Atalho bom acaba rápido: as combinações com Ctrl, Alt e Shift já têm dono nos programas. Teclado com teclas macro resolve, mas eu não tinha um.
 
-## Estrutura
+## Como funciona
 
-```text
-plug-n-play/        → Scripts estáveis, prontos para executar
-active-development/ → Playground experimental (não recomendado para uso)
-tests/              → Testes de modularidade e conceitos
-```
+- Shift duas vezes abre o combo.
+- Space, Ctrl e Alt acumulam os modificadores, um gesto de cada vez.
+- A letra ou o número sai numa tecla virtual de F13 a F23, que o teclado comum não tem. Como nenhum programa usa essas teclas, o atalho fica livre para eu atribuir onde quiser.
+- O combo fecha por tempo limite ou com Shift três vezes.
 
-## Hotkey Combo Maker
-
-O script `better-remap.ahk` reimagina como atalhos de teclado funcionam no Windows. Em vez de memorizar combinações fixas (`Ctrl+Alt+F5`), o sistema usa um modo de acumulação de modificadores ativado por gesto.
-
-### Fluxo de uso
-
-1. **Duplo clique em Shift**: ativa o combo mode
-2. **Acumular modificadores**: `Space → Shift`, `Ctrl → Ctrl`, `Alt → Alt`
-3. **Pressionar letra ou número**: envia o combo acumulado via teclas virtuais F13-F23
-4. **Auto-encerramento**: por timeout ou triplo Shift
-
-O resultado é um espaço de atalhos praticamente ilimitado sem conflito com atalhos do sistema ou de aplicativos.
-
-### Arquivos disponíveis
-
-- `better-remap.ahk`: versão otimizada, recomendada para uso diário
-- `better-remap-documented.ahk`: versão com comentários explicando cada bloco
-
-## Como usar
-
-Copie qualquer arquivo `.ahk` de `plug-n-play/` e execute com o AutoHotkey instalado. Os scripts são independentes: sem dependências externas ou configuração adicional.
-
-Para personalização, a documentação oficial do AutoHotkey v2 é o melhor ponto de partida: [autohotkey.com/docs/v2](https://www.autohotkey.com/docs/v2/)
+O repositório foi reorganizado em dez/2026: script de uso, versão comentada linha a linha e manual de personalização.

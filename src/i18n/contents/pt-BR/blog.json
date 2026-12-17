@@ -1,7 +1,7 @@
 {
-  "title": "Registros técnicos",
-  "description": "Devlogs, decisões de arquitetura e documentação de projetos: sistemas web, APIs e automações.",
+  "title": "Blog",
+  "description": "Notas sobre este site e os projetos. Textos antigos ficam marcados como desatualizados.",
   "empty": "Nenhuma publicação disponível ainda.",
-  "viewAll": "Ver todas as publicações",
+  "viewAll": "Todos",
   "filterLabel": "Filtrar:"
 }

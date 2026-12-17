@@ -3,8 +3,7 @@
   "backToPortfolio": "Portfólio",
   "outdatedWarningTitle": "Aviso",
   "outdatedProjectDisclaimer": [
-    "Este conteúdo está desatualizado e será revisado em breve.",
-    "Saiba mais sobre o processo de renovação do portfólio e o que vem por aí no post:"
+    "Texto desatualizado. O estado atual do site está no changelog."
   ],
-  "outdatedProjectLink": "Dando um tempo — meu processo de autodesenvolvimento e mudanças futuras."
+  "outdatedProjectLink": "Changelog"
 }

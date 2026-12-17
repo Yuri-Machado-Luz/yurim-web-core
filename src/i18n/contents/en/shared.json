@@ -5,7 +5,8 @@
     "contact": "Contact",
     "services": "Services",
     "projects": "Projects",
-    "blog": "Blog"
+    "blog": "Blog",
+    "skipToContent": "Skip to content"
   },
   "formats": {
     "nota": "Note",
@@ -32,21 +33,22 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   },
-  "contextMenu": {
-    "label": "Navigation menu",
-    "navigateTo": "Navigate to",
-    "share": "Share",
-    "linkCopied": "Link copied!"
-  },
   "footer": {
     "rights": "All rights reserved.",
-    "changelog": "Changelog"
+    "changelog": "Changelog",
+    "resume": "Resume (PDF)",
+    "now": "What I'm doing now"
   },
   "notFound": {
     "code": "404",
-    "title": "Page Not Found",
-    "description": "The route you accessed is not available.",
-    "backHome": "Back to the Home Page",
-    "illustrationAlt": "404"
+    "title": "Page not found",
+    "description": "This address does not exist or has moved.",
+    "backHome": "Back to home"
+  },
+  "confidential": "confidential client",
+  "error": {
+    "title": "Something went wrong",
+    "description": "This page could not be loaded.",
+    "retry": "Try again"
   }
 }

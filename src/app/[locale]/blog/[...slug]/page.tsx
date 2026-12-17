@@ -3,25 +3,30 @@ import { TriangleAlert } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { PageHeader } from "@/components/composed";
+import { Icon } from "@/components/composed/Icons";
+import { FadeIn } from "@/components/composed/motion/FadeIn";
+import { ReadingProgress } from "@/components/composed/motion/ReadingProgress";
+import { PageHeader } from "@/components/composed/PageHeader";
+import { Button } from "@/components/ui/button";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
 import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-  Badge,
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-  Separator,
-} from "@/components/ui";
+} from "@/components/ui/breadcrumb";
+import { Separator } from "@/components/ui/separator";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { STATUS_KEY_MAP } from "@/i18n/types";
 import { getPost, listPostMeta } from "@/lib/content";
+import { formatDate } from "@/lib/date";
 import { proseClassName } from "@/lib/prose";
+import { statusBadgeClassName } from "@/lib/status";
+import { cn } from "@/lib/utils";
 import { capitalize } from "@/lib/utils";
 import { pageMetadata } from "@/meta";
 import { getTranslations } from "next-intl/server";
@@ -56,6 +61,10 @@ export async function generateMetadata({
     path: post.href,
     locale,
     og: "blog",
+    article: {
+      publishedTime: post.pubDate,
+      modifiedTime: post.updatedAt ?? post.pubDate,
+    },
   });
 }
 
@@ -66,10 +75,12 @@ export default async function BlogPostPage({ params }: PageProps) {
   const post = getPost(slug[0]);
   if (!post) notFound();
 
-  const [shared, postCopy] = await Promise.all([
+  const [shared, postCopy, projectsCopy] = await Promise.all([
     getTranslations({ locale, namespace: "shared" }),
     getTranslations({ locale, namespace: "post" }),
+    getTranslations({ locale, namespace: "projects" }),
   ]);
+  const isCase = post.format === "projeto";
 
   const outdatedDisclaimer = postCopy.raw(
     "outdatedProjectDisclaimer",
@@ -78,39 +89,96 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   return (
     <>
-      <Breadcrumb className="pt-10">
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/blog">{shared("navigation.blog")}</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{post.title}</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <ReadingProgress />
+      <FadeIn>
+        <Breadcrumb className="pt-10">
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link href={isCase ? "/projetos" : "/blog"}>
+                  {isCase
+                    ? shared("navigation.projects")
+                    : shared("navigation.blog")}
+                </Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>{post.title}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </FadeIn>
 
-      <PageHeader
-        title={post.title}
-        description={post.description}
-        className="gap-2 pt-4 md:pt-6"
-      />
+      <FadeIn delay={0.08}>
+        <PageHeader
+          title={post.title}
+          description={post.description}
+          className="gap-2 pt-4 md:pt-6"
+        />
+      </FadeIn>
 
-      <section className="mt-2 flex flex-wrap items-center gap-2">
-        {statusKey ? (
-          <Badge variant="destructive">{shared(`status.${statusKey}`)}</Badge>
+      <FadeIn
+        delay={0.16}
+        className={cn(
+          "mt-2 flex flex-wrap items-center gap-2",
+          isCase &&
+            "surface-glass border-border mt-4 flex-col items-start gap-4 rounded-2xl border px-5 py-5 sm:flex-row sm:items-center sm:justify-between",
+        )}
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          {isCase && post.role ? (
+            <Badge variant="outline">{post.role}</Badge>
+          ) : null}
+          {statusKey ? (
+            <Badge
+              variant="outline"
+              className={statusBadgeClassName(statusKey)}
+            >
+              {shared(`status.${statusKey}`)}
+            </Badge>
+          ) : null}
+          {post.confidential ? (
+            <Badge variant="outline">{shared("confidential")}</Badge>
+          ) : null}
+          {post.stack?.length ? (
+            <p className="text-muted-foreground font-mono text-xs">
+              {post.stack.join(" · ")}
+            </p>
+          ) : null}
+          {post.pubDate ? (
+            <time
+              className="text-muted-foreground text-sm"
+              dateTime={post.pubDate}
+            >
+              {formatDate(post.pubDate, locale)}
+            </time>
+          ) : null}
+        </div>
+        {isCase && (post.github || post.liveLink) ? (
+          <div className="flex flex-wrap gap-2">
+            {post.github ? (
+              <Button asChild variant="outline" size="sm" className="gap-1.5">
+                <a href={post.github} target="_blank" rel="noopener noreferrer">
+                  <Icon name="github" className="h-4 w-4" />
+                  {projectsCopy("github")}
+                </a>
+              </Button>
+            ) : null}
+            {post.liveLink ? (
+              <Button asChild size="sm" className="gap-1.5">
+                <a
+                  href={post.liveLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {projectsCopy("live")}
+                </a>
+              </Button>
+            ) : null}
+          </div>
         ) : null}
-        {post.pubDate ? (
-          <time
-            className="text-muted-foreground text-sm"
-            dateTime={post.pubDate}
-          >
-            {post.pubDate}
-          </time>
-        ) : null}
-      </section>
+      </FadeIn>
 
       <Separator className="my-1" />
 
@@ -123,7 +191,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           <AlertTitle className="text-destructive text-base font-semibold tracking-wide uppercase">
             {postCopy("outdatedWarningTitle")}
           </AlertTitle>
-          <AlertDescription className="text-destructive/90 mt-1 flex flex-col gap-3">
+          <AlertDescription className="text-destructive mt-1 flex flex-col gap-3">
             {outdatedDisclaimer.map((line) => (
               <p key={line} className="mb-0!">
                 {line}
@@ -131,7 +199,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             ))}
             <p className="mb-0!">
               <Link
-                href="/blog/dando-um-tempo"
+                href="/blog/changelog"
                 className="font-semibold text-white/80 underline-offset-4 hover:underline"
               >
                 {postCopy("outdatedProjectLink")}
@@ -148,13 +216,13 @@ export default async function BlogPostPage({ params }: PageProps) {
       <footer className="mt-10">
         <nav className="flex gap-4 text-sm">
           <Link
-            className="text-primary underline-offset-4 hover:underline"
-            href="/blog"
+            className="text-primary-text inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+            href={isCase ? "/projetos" : "/blog"}
           >
-            {postCopy("backToBlog")}
+            {isCase ? shared("navigation.projects") : postCopy("backToBlog")}
           </Link>
           <Link
-            className="text-primary underline-offset-4 hover:underline"
+            className="text-primary-text inline-flex min-h-11 items-center underline-offset-4 hover:underline"
             href="/"
           >
             {postCopy("backToPortfolio")}

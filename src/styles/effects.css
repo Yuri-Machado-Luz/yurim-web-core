@@ -1,39 +1,17 @@
 /* Glow, glass — ported from OLD portfolio brand language. */
 
-@keyframes ambientGlowSubtle {
-  0%,
-  100% {
-    box-shadow: var(--shadow-ambient-subtle-min);
-  }
-  50% {
-    box-shadow: var(--shadow-ambient-subtle-max);
-  }
-}
-
 @layer components {
   .surface-glass {
     background: color-mix(in srgb, var(--card) 72%, transparent);
     border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+    box-shadow: inset 0 1px 0
+      color-mix(in srgb, var(--foreground) 6%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
 
   .card-glow-subtle {
-    animation: ambientGlowSubtle var(--glow-duration-subtle) ease-in-out
-      infinite;
-  }
-
-  /* Tech stack marquee (CSS-only; prefers-reduced-motion pauses below) */
-  .tech-marquee-track {
-    display: flex;
-    width: max-content;
-    animation: tech-marquee-scroll 45s linear infinite;
-  }
-
-  .tech-marquee-group {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
+    box-shadow: var(--shadow-card-subtle);
   }
 
   .field-label {
@@ -61,14 +39,39 @@
   .surface-row:hover {
     background: color-mix(in srgb, var(--secondary) 80%, transparent);
   }
+}
 
-  .stack-drift {
-    animation: stack-drift var(--stack-duration, 16s) ease-in-out
-      var(--stack-delay, 0s) infinite;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-slot="sheet-content"],
+  [data-slot="sheet-overlay"],
+  [data-slot="dialog-content"],
+  [data-slot="dialog-overlay"] {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .card-glow-subtle,
+  [data-slot="button"][data-variant="default"] {
+    animation: none !important;
+  }
+
+  .card-glow-subtle {
+    box-shadow: var(--shadow-card-subtle);
+  }
+
+  /* Kill hover scale / lift micro-interactions */
+  [data-slot="button"]:hover,
+  [data-slot="button"]:active,
+  [data-slot="card"]:hover {
+    transform: none !important;
   }
 }
 
-@keyframes tech-marquee-scroll {
+@keyframes stack-marquee {
   from {
     transform: translateX(0);
   }
@@ -77,51 +80,19 @@
   }
 }
 
-@keyframes stack-drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(var(--stack-rot, 0deg));
-  }
-  33% {
-    transform: translate3d(14px, -18px, 0)
-      rotate(calc(var(--stack-rot, 0deg) + 3deg));
-  }
-  66% {
-    transform: translate3d(-12px, -8px, 0)
-      rotate(calc(var(--stack-rot, 0deg) - 2deg));
-  }
+.stack-marquee-track {
+  animation: stack-marquee 60s linear infinite;
+  will-change: transform;
+}
+
+.stack-marquee:hover .stack-marquee-track,
+.stack-marquee:focus-within .stack-marquee-track,
+.stack-marquee[data-paused] .stack-marquee-track {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card-glow-subtle,
-  [data-slot="button"][data-variant="default"],
-  .tech-marquee-track {
-    animation: none !important;
-  }
-
-  .stack-drift {
-    animation: none !important;
-  }
-
-  .card-glow-subtle {
-    box-shadow: var(--shadow-card-subtle);
-  }
-
-  .tech-marquee-track {
-    flex-wrap: wrap;
-    width: 100%;
-    justify-content: center;
-    gap: 0.5rem;
-  }
-
-  .tech-marquee-group[aria-hidden="true"] {
-    display: none;
-  }
-
-  /* Kill hover scale / lift micro-interactions */
-  [data-slot="button"]:hover,
-  [data-slot="button"]:active,
-  [data-slot="card"]:hover {
-    transform: none !important;
+  .stack-marquee-track {
+    animation: none;
   }
 }

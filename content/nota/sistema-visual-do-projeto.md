@@ -1,8 +1,8 @@
 ---
 title: Sistema visual do projeto
 description: Tokens CSS com Tailwind v4, paleta de cores, tipografia e componentes semânticos adotados no site.
-draft: false
-status: desatualizado
+draft: true
+status: arquivado
 pubDate: 2026-06-07
 updatedAt: 2026-07-10
 ---

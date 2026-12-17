@@ -3,6 +3,7 @@ updates:
   # One batched PR per month for npm (minor/patch). Majors ignored below.
   - package-ecosystem: npm
     directory: "/"
+    target-branch: development
     schedule:
       interval: monthly
       day: monday
@@ -41,6 +42,7 @@ updates:
 
   - package-ecosystem: github-actions
     directory: "/"
+    target-branch: development
     schedule:
       interval: monthly
       day: monday

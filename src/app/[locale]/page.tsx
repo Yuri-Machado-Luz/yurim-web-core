@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 
+import { FadeIn } from "@/components/composed/motion/FadeIn";
 import {
-  FadeIn,
-  HeroActions,
+  HeroItem,
+  HeroSequence,
   HeroTitle,
-  MotionSection,
-  RecentWritingList,
-  StaggerItem,
+  SectionHeading,
 } from "@/components/composed/motion";
-import { ProjectCard, SocialLinks, TechStack } from "@/components/composed";
-import { Button } from "@/components/ui";
+import { RecentWritingList } from "@/components/composed/motion/RecentWritingList";
+import { StaggerItem } from "@/components/composed/motion/StaggerItem";
+import { ProjectCard } from "@/components/composed/ProjectCard";
+import { SocialLinks } from "@/components/composed/SocialLinks";
+import { isTechIconName } from "@/assets/icons/tech";
+import { TechStack, type StackCard } from "@/components/composed/TechStack";
+import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { STATUS_KEY_MAP } from "@/i18n/types";
 import { listByFormat, listPostMeta } from "@/lib/content";
@@ -22,6 +26,7 @@ export async function generateMetadata({
   return createPageMetadata(params, "home", {
     path: "/",
     titleKey: "metaTitle",
+    descriptionKey: "metaDescription",
     og: "portfolio",
   });
 }
@@ -32,8 +37,15 @@ export default async function HomePage({ params }: LocalePageProps) {
     .filter((p) => p.featured)
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
     .slice(0, 6);
+  // Vitrine da home só com texto atual; os demais posts seguem no blog.
   const recentWriting = listPostMeta()
-    .filter((p) => p.format !== "projeto")
+    .filter(
+      (p) =>
+        p.format !== "projeto" &&
+        p.slug !== "dando-um-tempo" &&
+        p.status !== "desatualizado" &&
+        p.status !== "arquivado",
+    )
     .slice(0, 3);
 
   const [home, projects, shared] = await Promise.all([
@@ -42,6 +54,14 @@ export default async function HomePage({ params }: LocalePageProps) {
     getTranslations({ locale, namespace: "shared" }),
   ]);
 
+  const facts = home.raw("facts") as {
+    period: string;
+    text: string;
+    href?: string;
+  }[];
+  const stackCards = (
+    home.raw("stackCards") as { icon: string; name: string; text: string }[]
+  ).filter((card): card is StackCard => isTechIconName(card.icon));
   const aboutTeaser = home.raw("aboutTeaser") as {
     title: string;
     body: string;
@@ -50,12 +70,12 @@ export default async function HomePage({ params }: LocalePageProps) {
 
   return (
     <>
-      <section className="relative flex min-h-[70svh] flex-col py-12 select-none md:min-h-[calc(100svh-var(--navbar-height,4rem))] md:py-16">
+      <section className="relative flex min-h-[70svh] flex-col py-12 md:min-h-[calc(100svh-var(--navbar-height,4rem))] md:py-16">
         <div className="bg-primary/15 pointer-events-none absolute inset-x-0 top-1/4 -z-10 h-64 blur-3xl" />
 
         <div className="grid w-full flex-1 content-center gap-12">
-          <div className="flex flex-col gap-6">
-            <FadeIn delay={0.05}>
+          <HeroSequence className="flex flex-col gap-6">
+            <HeroItem>
               <div className="border-border bg-secondary/50 inline-flex w-fit items-center gap-2 rounded-full border px-4 py-2">
                 <span className="relative flex h-2 w-2">
                   <span className="bg-primary absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 motion-reduce:animate-none" />
@@ -65,73 +85,76 @@ export default async function HomePage({ params }: LocalePageProps) {
                   {home("badge")}
                 </span>
               </div>
-            </FadeIn>
+            </HeroItem>
 
             <HeroTitle
               title={home("title")}
               className="font-heading text-foreground max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl md:text-7xl"
             />
-            <FadeIn delay={0.25}>
-              <p className="text-muted-foreground max-w-xl text-lg">
-                {home("description")}
-              </p>
-            </FadeIn>
-            <FadeIn delay={0.32}>
+            <HeroItem>
               <p className="text-muted-foreground max-w-xl text-base sm:text-lg">
                 {home("paragraph")}
               </p>
-            </FadeIn>
-            <HeroActions className="flex flex-row items-center gap-3 sm:flex-row sm:items-stretch">
-              <div className="hidden flex-row gap-3 sm:flex">
-                <SocialLinks size="4xl" className="hidden sm:flex" />
-                <Button asChild variant="outline" size="4xl">
-                  <Link href="/projetos">{home("secondaryAction")}</Link>
-                </Button>
-                <Button asChild size="4xl">
-                  <Link href="/sobre">{home("primaryAction")}</Link>
-                </Button>
-              </div>
-              <div className="flex flex-row gap-3 sm:hidden">
-                <Button asChild size="4xl">
-                  <Link href="/sobre">{home("primaryAction")}</Link>
-                </Button>
-                <Button asChild variant="outline" size="4xl">
-                  <Link href="/projetos">{home("secondaryAction")}</Link>
-                </Button>
-                <SocialLinks size="4xl" className="sm:hidden" />
-              </div>
-            </HeroActions>
-          </div>
+            </HeroItem>
+            <HeroItem className="flex flex-wrap items-center gap-3">
+              <Button asChild size="4xl" className="h-11 px-5 sm:h-14 sm:px-6">
+                <Link href="/sobre">{home("primaryAction")}</Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="4xl"
+                className="h-11 px-5 sm:h-14 sm:px-6"
+              >
+                <Link href="/projetos">{home("secondaryAction")}</Link>
+              </Button>
+              <SocialLinks size="4xl" />
+            </HeroItem>
+            <HeroItem className="-mt-2 flex flex-wrap justify-end gap-x-6 gap-y-2 sm:justify-start">
+              <a
+                href="/downloads/curriculo-yuri-machado.pdf"
+                download
+                className="text-foreground inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 hover:underline"
+              >
+                {home("cvAction")}
+              </a>
+              <Link
+                href="/contato"
+                className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm underline-offset-4 hover:underline"
+              >
+                {home("contactAction")}
+              </Link>
+            </HeroItem>
+          </HeroSequence>
         </div>
 
-        <FadeIn
-          delay={0.55}
-          className="mt-20 w-full shrink-0 pt-4 sm:mt-24 md:mt-28 lg:mt-32"
-        >
-          <TechStack />
+        <FadeIn className="mt-20 w-full shrink-0 pt-4 sm:mt-24 md:mt-28 lg:mt-32">
+          <TechStack
+            items={stackCards}
+            heading={home("stackHeading")}
+            pauseLabel={home("stackPause")}
+            playLabel={home("stackPlay")}
+          />
         </FadeIn>
       </section>
 
-      <MotionSection className="flex flex-col gap-6 pt-8 pb-4">
+      <section className="flex flex-col gap-6 pt-8 pb-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <h2 className="font-heading text-foreground text-3xl font-semibold md:text-4xl">
+            <SectionHeading className="font-heading text-foreground text-3xl font-semibold md:text-4xl">
               {home("featuredHeading")}
-            </h2>
-            <p className="text-muted-foreground mt-2 text-base md:text-lg">
-              {home("featuredDescription")}
-            </p>
+            </SectionHeading>
+            <FadeIn delay={0.08}>
+              <p className="text-muted-foreground mt-2 text-base md:text-lg">
+                {home("featuredDescription")}
+              </p>
+            </FadeIn>
           </div>
         </div>
-        <Link
-          href="/projetos"
-          className="text-muted-foreground hover:text-foreground text-sm underline-offset-4 transition-colors duration-300 ease-out hover:underline"
-        >
-          {home("viewAllFeatured")}
-        </Link>
-
         {featuredProjects.length === 0 ? (
-          <p className="text-muted-foreground">{projects("empty")}</p>
+          <p className="border-border text-muted-foreground rounded-xl border px-5 py-6">
+            {projects("empty")}
+          </p>
         ) : (
           <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {featuredProjects.map((project, index) => {
@@ -151,8 +174,12 @@ export default async function HomePage({ params }: LocalePageProps) {
                       status: statusKey
                         ? shared(`status.${statusKey}`)
                         : undefined,
+                      statusKey,
                       github: projects("github"),
                       live: projects("live"),
+                      githubDemo: projects("githubDemo"),
+                      liveDemo: projects("liveDemo"),
+                      confidential: shared("confidential"),
                     }}
                   />
                 </StaggerItem>
@@ -161,7 +188,16 @@ export default async function HomePage({ params }: LocalePageProps) {
           </ul>
         )}
 
-        {recentWriting.length > 0 ? (
+        <FadeIn delay={0.08}>
+          <Link
+            href="/projetos"
+            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center self-start text-sm underline-offset-4 transition-colors duration-300 ease-out hover:underline"
+          >
+            {home("viewAllFeatured")}
+          </Link>
+        </FadeIn>
+
+        {
           <RecentWritingList
             heading={home("recentWritingHeading")}
             viewAllLabel={home("viewAllPosts")}
@@ -173,18 +209,48 @@ export default async function HomePage({ params }: LocalePageProps) {
               pubDate: post.pubDate,
               featured: post.featured,
             }))}
+            locale={locale}
           />
-        ) : null}
-      </MotionSection>
+        }
+      </section>
 
-      <MotionSection className="flex flex-col items-center gap-5 py-16 text-center md:py-24">
-        <h2 className="font-heading text-foreground max-w-xl text-3xl font-semibold md:text-4xl">
+      <section className="flex flex-col gap-5 py-16 md:py-24">
+        <SectionHeading className="font-heading text-foreground max-w-xl text-3xl font-semibold md:text-4xl">
           {aboutTeaser.title}
-        </h2>
-        <Button asChild size="lg" className="min-w-42 tracking-wide">
-          <Link href="/sobre">{aboutTeaser.cta}</Link>
-        </Button>
-      </MotionSection>
+        </SectionHeading>
+        <FadeIn delay={0.08} className="flex flex-col gap-5">
+          <p className="text-muted-foreground max-w-xl text-base md:text-lg">
+            {aboutTeaser.body}
+          </p>
+          <ul className="border-border w-full max-w-xl divide-y border-y text-left">
+            {facts.map((fact) => (
+              <li
+                key={fact.period + fact.text}
+                className="flex gap-4 py-2 text-sm"
+              >
+                <span className="text-muted-foreground w-24 shrink-0 font-mono text-xs leading-5">
+                  {fact.period}
+                </span>
+                {fact.href ? (
+                  <Link
+                    href={fact.href}
+                    className="text-foreground underline-offset-4 hover:underline"
+                  >
+                    {fact.text}
+                  </Link>
+                ) : (
+                  <span className="text-foreground">{fact.text}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Button asChild size="lg" className="min-w-42 tracking-wide">
+              <Link href="/sobre">{aboutTeaser.cta}</Link>
+            </Button>
+          </div>
+        </FadeIn>
+      </section>
     </>
   );
 }

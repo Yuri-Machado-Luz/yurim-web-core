@@ -1,7 +1,9 @@
 {
   "title": "Projects",
-  "description": "A varied selection of projects — active, in development, and discontinued.",
+  "description": "Projects in use, archived, and discontinued.",
   "empty": "No projects listed at the moment.",
   "github": "GitHub",
-  "live": "Live"
+  "live": "Open site",
+  "githubDemo": "Demo code",
+  "liveDemo": "Demo"
 }

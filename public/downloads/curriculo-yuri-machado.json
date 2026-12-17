@@ -8,11 +8,11 @@
     "linkedin": "linkedin.com/in/yurimachadoluz",
     "github": "github.com/Yuri-Machado-Luz"
   },
-  "sobre": "Desenvolvedor full-stack focado em sistemas web, APIs e automações (React/Next.js, TypeScript, Node.js, Python). Busco atuar como júnior ou pleno em entregas técnicas com prova no portfolio. Background em Psicologia e consultoria de processos como capacidade secundária, não como pilar igual à engenharia.",
+  "sobre": "Desenvolvedor full-stack. Sistemas web, APIs e automações com React, Next.js, TypeScript, Node.js e Python. Passagens por IBM, Cielo e Santander. Background em Psicologia e consultoria de processos.",
   "habilidades": {
     "linguagens": "TypeScript, Python, Shell (Bash/Zsh), HTML5/CSS3",
-    "frontend": "React, Next.js, Tailwind CSS, Framer Motion, GSAP, Figma",
-    "backend": "Node.js, Express, FastAPI, Supabase, NoSQL",
+    "frontend": "React, Next.js, Tailwind CSS, Motion, Figma",
+    "backend": "Node.js, Express, FastAPI, Supabase (PostgreSQL), NoSQL",
     "dados_automacao": "Pandas, Selenium, Power Automate",
     "devops_infra": "Git, GitHub Actions (CI/CD), Vercel, Cloudflare"
   },
@@ -21,7 +21,7 @@
       "nome": "Portfólio Pessoal",
       "url": "yurimachado.dev.br",
       "bullets": [
-        "Stack atual: Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, GSAP, i18n (pt-BR/en). Deploy contínuo na Vercel. Código: github.com/Yuri-Machado-Luz/personal--portfolio"
+        "Stack atual: Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, i18n (pt-BR/en). Deploy contínuo na Vercel. Código: github.com/Yuri-Machado-Luz/yurim-web-core"
       ]
     },
     {
@@ -34,20 +34,21 @@
   ],
   "experiencias": [
     {
-      "cargo": "Freelancer",
-      "periodo": "Jan 2020 – Presente",
+      "cargo": "Desenvolvedor Full-Stack",
+      "empresa": "Autônomo",
+      "periodo": "Jul 2022 – Presente",
       "bullets": [
-        "Desenvolvimento full-stack: portfólios, sistemas internos, integrações e automações (performance, SEO, CI/CD; deploy adaptado ao cliente).",
-        "Quando o projeto pede: identidade visual / UI e revisão acadêmica sob encomenda (capacidades à parte da linha de engenharia)."
+        "Desenvolvimento full-stack: portfólios, sites institucionais, e-commerces, landing pages, sistemas internos, integrações e automações, incluindo refatoração de produtos.",
+        "Foco em performance, SEO, CI/CD, acessibilidade e LGPD, com React, Next.js, TypeScript, Node.js, Prisma, PostgreSQL e Docker."
       ]
     },
     {
-      "cargo": "Consultor de Processos & Atendimento",
-      "empresa": "Clínica Natuee (MEI)",
-      "periodo": "Dez 2025 – Abr 2026",
+      "cargo": "Design e Redação",
+      "empresa": "Autônomo",
+      "periodo": "Jan 2020 – Presente",
       "bullets": [
-        "Diagnóstico e roadmap: mapeamento de processos e sistemas de atendimento; priorização de projetos com escopo e impactos definidos.",
-        "Implementação tecnológica: melhorias em sistemas internos; bot de atendimento com árvore de decisões; migração de plataforma como ponto focal."
+        "Identidade visual, peças gráficas e materiais institucionais (Adobe Suite, Figma, Canva).",
+        "Revisão e coautoria acadêmica sob normas ABNT."
       ]
     },
     {
@@ -56,7 +57,7 @@
       "periodo": "Dez 2024 – Abr 2025",
       "bullets": [
         "Redesenho de processo: onboarding de funcionários de 7 para 3 dias de ciclo (−57%), abrangendo 1.200 processos/mês.",
-        "Automação Python: arquivamento em Microsoft 365 Cloud; SOPs do processo e dashboard integrado ao sistema de tickets."
+        "Automação em Python: extração de arquivos via scrape e arquivamento com validação de tipos de documentos; dashboard em Excel com VBA via Cloud; manual de SOPs."
       ]
     },
     {
@@ -71,7 +72,7 @@
     {
       "cargo": "Analista de Suporte Técnico",
       "empresa": "Santander (BPO Atma/Liq)",
-      "periodo": "Mai 2020 – Fev 2021",
+      "periodo": "Mai 2020 – Jan 2021",
       "bullets": [
         "Suporte N2: atendimento técnico a usuários internos; manutenção de base de dados e protocolos de segurança da informação em contexto bancário."
       ]
@@ -81,19 +82,31 @@
     {
       "curso": "ADS — Análise e Desenvolvimento de Sistemas",
       "instituicao": "UNICID",
-      "periodo": "Em andamento (prev. H2/2027)"
+      "periodo": "Ago 2025 – Ago 2027 (em andamento)"
     },
     {
       "curso": "Psicologia (8 semestres concluídos, não finalizado)",
       "instituicao": "UNINOVE",
-      "periodo": "2018 – 2022",
+      "periodo": "Jan 2020 – Dez 2023",
       "nota": "Transição motivada pelo desenvolvimento paralelo de projetos de software durante a graduação."
     }
   ],
   "idiomas": [
-    { "idioma": "Português", "nivel": "nativo" },
-    { "idioma": "Inglês", "nivel": "avançado" },
-    { "idioma": "Espanhol", "nivel": "básico" },
-    { "idioma": "Francês", "nivel": "básico" }
+    {
+      "idioma": "Português",
+      "nivel": "nativo"
+    },
+    {
+      "idioma": "Inglês",
+      "nivel": "avançado"
+    },
+    {
+      "idioma": "Espanhol",
+      "nivel": "básico"
+    },
+    {
+      "idioma": "Francês",
+      "nivel": "básico"
+    }
   ]
 }

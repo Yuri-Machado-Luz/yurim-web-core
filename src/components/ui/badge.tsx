@@ -7,22 +7,22 @@ import { cn } from "@/lib/utils";
 const badgeVariants = cva(
   [
     // #region Layout e Estrutura
-    "group/badge inline-flex h-5 w-fit shrink-0 items-center",
+    "group/badge inline-flex h-6 w-fit shrink-0 items-center",
     "justify-center gap-1 overflow-hidden rounded-3xl",
-    "border border-transparent px-2 py-3 text-center",
+    "border border-transparent px-2.5 py-0 text-center",
     // #endregion
     // #region Tipografia e Transições
-    "text-xs font-medium whitespace-nowrap transition-all",
+    "text-xs font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-300 ease-out motion-reduce:transition-none",
     // #endregion
     // #region Estados de Foco
-    "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
+    "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring",
     // #endregion
     // #region Ícones (inline-end/start)
     "has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5",
     // #endregion
     // #region Estados de Validação (aria-invalid)
-    "aria-invalid:border-destructive aria-invalid:ring-destructive/20",
-    "dark:aria-invalid:ring-destructive/40",
+    "aria-invalid:border-destructive aria-invalid:ring-destructive",
+    "dark:aria-invalid:ring-destructive",
     // #endregion
     // #region Estilos para SVG filhos
     "[&>svg]:pointer-events-none [&>svg]:size-3!",
@@ -43,8 +43,8 @@ const badgeVariants = cva(
 
         destructive: [
           "bg-destructive/10 text-destructive",
-          "focus-visible:ring-destructive/20",
-          "dark:bg-destructive/20 dark:focus-visible:ring-destructive/40",
+          "focus-visible:ring-destructive",
+          "dark:bg-destructive/20 dark:focus-visible:ring-destructive",
           "[a]:hover:bg-destructive/20",
         ].join(" "),
 
@@ -58,7 +58,9 @@ const badgeVariants = cva(
           "dark:hover:bg-muted/50",
         ].join(" "),
 
-        link: ["text-primary underline-offset-4", "hover:underline"].join(" "),
+        link: ["text-primary-text underline-offset-4", "hover:underline"].join(
+          " ",
+        ),
       },
     },
     defaultVariants: {

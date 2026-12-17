@@ -32,11 +32,6 @@ export function listPostMeta(): ContentMeta[] {
   return publishedPosts().map(toMeta);
 }
 
-/** @deprecated Prefer listPostMeta() for lists; kept as alias. */
-export function listAllPosts(): ContentMeta[] {
-  return listPostMeta();
-}
-
 export function listByFormat(format: Format): ContentMeta[] {
   return listPostMeta().filter((post) => post.format === format);
 }

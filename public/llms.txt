@@ -1,0 +1,29 @@
+# Yuri Machado Luz
+
+Desenvolvedor full-stack em São Paulo, Brasil. Trajetória em operações e tecnologia: processos e automação.
+Disponível para vaga em desenvolvimento full-stack ou em processos e automação, remoto ou híbrido. Também aceito projetos.
+Site: https://www.yurimachado.dev.br
+Agora: https://www.yurimachado.dev.br/agora
+E-mail: yurimachadoluz@gmail.com
+Currículo: https://www.yurimachado.dev.br/downloads/curriculo-yuri-machado.pdf
+GitHub: https://github.com/Yuri-Machado-Luz
+LinkedIn: https://www.linkedin.com/in/yurimachadoluz
+
+## Trajetória
+
+- 2022–hoje: desenvolvedor full-stack autônomo. Sites, e-commerces, sistemas internos e integrações.
+- 2024–2025: IBM, processos e automação. Onboarding de 7 para 3 dias, cerca de 1.200 processos por mês.
+- 2021–2022: Cielo, backoffice.
+- 2020–2021: Santander, suporte técnico N2.
+- 2020–hoje: design e redação. Identidade visual e revisão acadêmica (ABNT).
+
+## Stack
+
+Next.js 16, TypeScript, React 19, Supabase, Python, Vercel.
+
+## Projetos
+
+- Meu portfólio: este site. Portfólio, blog e projetos num app Next.js só.
+- Sistema de inventário e PDV: estoque e vendas de uma loja, em uso diário desde 2026.
+- Automação de onboarding: na IBM, integração de 7 para 3 dias.
+- Hotkey Combo Maker: atalhos extras no Windows com AutoHotkey v2, em uso diário.

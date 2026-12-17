@@ -1,6 +1,6 @@
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
     scrollbar-width: thin;
     scrollbar-color: var(--border) var(--background);
   }
@@ -28,7 +28,9 @@
   }
 
   html {
-    @apply scroll-smooth font-sans;
+    @apply font-sans motion-safe:scroll-smooth;
+    /* Âncoras e foco por teclado param abaixo do header sticky. */
+    scroll-padding-top: calc(var(--navbar-height) + 1rem);
     color-scheme: dark;
     background-color: var(--background);
     scrollbar-gutter: stable;
@@ -39,46 +41,14 @@
     position: relative;
     overflow-x: hidden;
     min-height: 100svh;
-    background:
-      radial-gradient(
-        ellipse at center,
-        color-mix(in srgb, var(--primary) 20%, transparent),
-        transparent 50%
-      ),
-      linear-gradient(180deg, var(--background) 0%, var(--background) 100%);
+    background-color: var(--background);
   }
 
-  /* Top atmosphere bloom */
-  body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 24rem;
-    height: 16rem;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--primary) 8%, transparent),
-      transparent
-    );
-    border-radius: 9999px;
-    filter: blur(64px);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* Subtle grid overlay */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background:
-      linear-gradient(to right, #8882 1px, transparent 1px),
-      linear-gradient(to bottom, #8882 1px, transparent 1px);
-    background-size: 16px 16px;
-    opacity: 0.15;
-    pointer-events: none;
-    z-index: 0;
+  /* Foco visível em links e alvos focáveis sem anel próprio. */
+  a:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
   }
 }

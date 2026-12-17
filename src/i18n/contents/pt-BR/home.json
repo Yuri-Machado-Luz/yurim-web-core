@@ -1,19 +1,103 @@
 {
   "metaTitle": "Portfólio",
   "title": "Yuri Machado Luz",
-  "badge": "Desenvolvedor full-stack",
-  "description": "Sistemas web, APIs e automações.",
-  "paragraph": "Consultor e desenvolvedor independente. Passagens por IBM, Cielo e Santander. Sistemas web, APIs e automações.",
+  "badge": "Desenvolvedor full-stack · Aberto a oportunidades",
+  "paragraph": "Venho de operações e trabalho com tecnologia: mapeio o processo e construo o sistema ou a automação.",
   "primaryAction": "Sobre",
   "secondaryAction": "Projetos",
   "featuredHeading": "Destaques",
-  "featuredDescription": "Projetos, contribuições e ferramentas que desenvolvi ou participei.",
+  "featuredDescription": "Três projetos com case: um produto próprio, um sistema interno em uso e uma automação de processo.",
   "viewAllFeatured": "Ver projetos",
   "recentWritingHeading": "Publicações recentes",
   "viewAllPosts": "Ver publicações",
   "aboutTeaser": {
-    "title": "A pessoa por trás do código",
-    "body": "Histórico, stack e formação: o que construí e onde atuei.",
-    "cta": "Sobre mim"
-  }
+    "title": "Sobre",
+    "body": "Histórico, formação e o que construí. Para falar comigo:",
+    "cta": "Ver trajetória"
+  },
+  "metaDescription": "Yuri Machado Luz — desenvolvedor full-stack em São Paulo, SP. Processos e automação; disponível para vaga, remoto ou híbrido.",
+  "facts": [
+    {
+      "period": "2022–hoje",
+      "text": "Desenvolvedor full-stack autônomo",
+      "href": "/projetos"
+    },
+    {
+      "period": "2024–2025",
+      "text": "IBM, processos e automação: onboarding de 7 para 3 dias, cerca de 1.200 processos por mês",
+      "href": "/blog/automacao-onboarding"
+    },
+    {
+      "period": "2021–2022",
+      "text": "Cielo, backoffice",
+      "href": "/sobre#experiencia"
+    },
+    {
+      "period": "2020–2021",
+      "text": "Santander, suporte técnico N2",
+      "href": "/sobre#experiencia"
+    },
+    {
+      "period": "2020–hoje",
+      "text": "Design e redação",
+      "href": "/sobre"
+    }
+  ],
+  "stackCards": [
+    {
+      "icon": "nextjs",
+      "name": "Next.js 16",
+      "text": "Aplicações com App Router, renderização no servidor e SEO técnico."
+    },
+    {
+      "icon": "react",
+      "name": "React 19",
+      "text": "Criação de interfaces com componentes reutilizáveis e estado bem organizado."
+    },
+    {
+      "icon": "typescript",
+      "name": "TypeScript",
+      "text": "Tipagem estrita do banco de dados até a interface para manter o código previsível."
+    },
+    {
+      "icon": "tailwind",
+      "name": "Tailwind CSS v4",
+      "text": "Estilização com tokens consistentes, espaçamento controlado e layout responsivo."
+    },
+    {
+      "icon": "nodejs",
+      "name": "Node.js",
+      "text": "Execução de APIs, rotinas em segundo plano e integrações com serviços externos."
+    },
+    {
+      "icon": "python",
+      "name": "Python",
+      "text": "Automação de processos, tratamento de planilhas e arquivamento em massa."
+    },
+    {
+      "icon": "supabase",
+      "name": "Supabase",
+      "text": "PostgreSQL com autenticação, armazenamento e regras de acesso por linha."
+    },
+    {
+      "icon": "postgresql",
+      "name": "PostgreSQL",
+      "text": "Banco relacional principal com modelagem limpa e índices voltados às consultas."
+    },
+    {
+      "icon": "vercel",
+      "name": "Vercel",
+      "text": "Deploy contínuo com ambientes de preview antes de ir para produção."
+    },
+    {
+      "icon": "git",
+      "name": "Git",
+      "text": "Versionamento diário com branches organizadas e integração contínua."
+    }
+  ],
+  "stackHeading": "Stack",
+  "stackPause": "Pausar a faixa de stack",
+  "stackPlay": "Retomar a faixa de stack",
+  "cvAction": "Currículo em PDF",
+  "contactAction": "Entrar em contato"
 }

@@ -3,13 +3,59 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
-import { easeOut, heroWordContainer, heroWordItem } from "@/lib/motion";
+import {
+  heroItem,
+  heroSequence,
+  heroWordContainer,
+  heroWordItem,
+} from "@/lib/motion";
+
+type HeroBlockProps = {
+  children: ReactNode;
+  className?: string;
+};
+
+// Sequência única do hero: os filhos (HeroItem/HeroTitle) entram em ordem,
+// sem delays soltos por peça.
+export function HeroSequence({ children, className }: HeroBlockProps) {
+  const reduceMotion = useReducedMotion();
+
+  if (reduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      className={className}
+      variants={heroSequence}
+      initial="hidden"
+      animate="visible"
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function HeroItem({ children, className }: HeroBlockProps) {
+  const reduceMotion = useReducedMotion();
+
+  if (reduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div className={className} variants={heroItem}>
+      {children}
+    </motion.div>
+  );
+}
 
 type HeroTitleProps = {
   title: string;
   className?: string;
 };
 
+// Palavra a palavra dentro da sequência do hero (herda o gatilho do pai).
 export function HeroTitle({ title, className }: HeroTitleProps) {
   const reduceMotion = useReducedMotion();
   const words = title.split(" ");
@@ -19,12 +65,7 @@ export function HeroTitle({ title, className }: HeroTitleProps) {
   }
 
   return (
-    <motion.h1
-      className={className}
-      variants={heroWordContainer}
-      initial="hidden"
-      animate="visible"
-    >
+    <motion.h1 className={className} variants={heroWordContainer}>
       {words.map((word, index) => (
         <motion.span
           key={`${word}-${index}`}
@@ -35,29 +76,5 @@ export function HeroTitle({ title, className }: HeroTitleProps) {
         </motion.span>
       ))}
     </motion.h1>
-  );
-}
-
-type HeroActionsProps = {
-  children: ReactNode;
-  className?: string;
-};
-
-export function HeroActions({ children, className }: HeroActionsProps) {
-  const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ ...easeOut, delay: 0.45 }}
-    >
-      {children}
-    </motion.div>
   );
 }
