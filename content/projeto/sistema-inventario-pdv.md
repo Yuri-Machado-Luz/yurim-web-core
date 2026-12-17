@@ -1,5 +1,5 @@
 ---
-title: Estoque e vendas da loja num sistema só
+title: Sistema de PDV e Estoque Unificado
 description: "Custo de brinde e custo pendente tratados à parte, para a margem não sair distorcida. Em uso todo dia desde 2026."
 draft: false
 status: ativo
@@ -28,6 +28,8 @@ Estoque e vendas sem sistema próprio. O custo nem sempre é conhecido na hora d
 - Relatório com faturamento, custo, lucro bruto, margem e ticket médio. Exportação em CSV.
 
 ## A demonstração
+
+![Tela de vendas da demonstração: grade de produtos com preço e estoque ao lado do carrinho com itens, forma de pagamento e total](/images/demo-inventario-pdv.webp)
 
 O sistema real é fechado, com login e dados da loja. Para conhecer a interface e as regras de cálculo, fiz uma versão de demonstração: [demo-inventario.yunilib.com](https://demo-inventario.yunilib.com). O código dela está no [GitHub](https://github.com/Yuri-Machado-Luz/demo-inventario).
 

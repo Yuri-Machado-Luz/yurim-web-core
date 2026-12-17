@@ -46,15 +46,15 @@ export function Footer() {
 
         <div className="flex flex-col items-center gap-1 sm:items-end">
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:justify-end">
+            <SocialLinks size="sm" className={cn(hideSocial && "hidden")} />
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:justify-end">
             <a
               href={`mailto:${SITE.social.email}`}
               className="text-foreground inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 transition-[color,transform] duration-300 ease-out hover:-translate-y-0.5 hover:underline motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               {SITE.social.email}
             </a>
-            <SocialLinks size="sm" className={cn(hideSocial && "hidden")} />
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:justify-end">
             <a
               href="/downloads/curriculo-yuri-machado.pdf"
               download

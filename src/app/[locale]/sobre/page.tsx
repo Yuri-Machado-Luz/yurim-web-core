@@ -87,11 +87,10 @@ export default async function AboutPage({ params }: LocalePageProps) {
     name: string;
     level: string;
   }>;
-  const quickFacts = [...new Set(resume.raw("quickFacts") as string[])];
 
   return (
     <div className="flex flex-col gap-14 md:gap-16">
-      <header className="grid items-start gap-8 pt-16 md:grid-cols-[1fr_auto] md:pt-20">
+      <header className="grid items-start gap-8 pt-16 md:pt-20">
         <FadeIn className="flex flex-col gap-4">
           <h1 className="font-heading text-foreground text-4xl font-semibold tracking-tight md:text-5xl">
             {copy("title")}
@@ -114,31 +113,6 @@ export default async function AboutPage({ params }: LocalePageProps) {
             />
           </div>
         </FadeIn>
-
-        <aside
-          className={cn(
-            "surface-glass shrink-0 rounded-xl px-5 py-5",
-            "border-border/60 shadow-[var(--shadow-card-subtle)]",
-          )}
-        >
-          <StaggerGroup as="ul" className="flex flex-col gap-2.5">
-            {quickFacts.map((fact, i) => (
-              <StaggerItem
-                key={fact}
-                nested
-                className="text-muted-foreground flex items-center gap-2 text-sm"
-              >
-                <span
-                  className="bg-primary size-1.5 shrink-0 rounded-full"
-                  aria-hidden="true"
-                />
-                <span className={cn(i === 0 && "text-foreground font-medium")}>
-                  {fact}
-                </span>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
-        </aside>
       </header>
 
       <section className="flex flex-col gap-6">
@@ -310,10 +284,7 @@ export default async function AboutPage({ params }: LocalePageProps) {
 
       <FadeIn>
         <section className="flex flex-col items-center justify-center gap-6 py-10 text-center md:py-12">
-          <h2 className="font-heading text-foreground text-3xl font-semibold md:text-4xl">
-            {copy("ctaTitle")}
-          </h2>
-          <Button asChild size="lg">
+          <Button asChild size="lg" className="min-h-14 px-10 text-base">
             <Link href="/contato">{copy("cta")}</Link>
           </Button>
         </section>
