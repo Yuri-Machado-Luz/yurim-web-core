@@ -15,26 +15,26 @@ Este site.
 
 Portfólio, blog e projetos em uma única aplicação.
 
-Ele evolui junto comigo. Cinco gerações até aqui:
+Ele evolui junto comigo. São cinco gerações até aqui:
 
 - **v1** — React puro.
 - **v2** — Quartz, a partir das minhas notas.
 - **v3** — Astro, portfólio e blog juntos.
 - **v4** — cisão: portfólio em Next.js, blog separado.
-- **v5** — unificação: tudo de volta num app Next.js só. É a atual.
+- **v5** — unificação: tudo de volta num app Next.js só.
 
 ## O que tem aqui
 
 - Portfólio em português e inglês. Português na raiz, inglês em `/en`.
-- Blog só em português.
+- Blog (apenas em pt-BR)
 - Projetos com case: problema, o que eu fiz, resultado.
 - Currículo para baixar em PDF, DOCX, JSON e YAML.
-- Formulário de contato próprio. A mensagem cai no meu e-mail.
+- Formulário de contato próprio. A mensagem vai direto para meu e-mail.
 
 ## Como roda
 
 - Next.js 16, React 19, TypeScript, Tailwind CSS v4, Vercel.
-- Conteúdo em Markdown no repositório, validado no build. Sem CMS: publicar é commitar.
+- Conteúdo em Markdown no repositório, validado no build. Sem CMS, posts via commit.
 - Imagem de compartilhamento gerada por seção, no servidor.
 - Medição de visitas anônima, sem cookies.
 - 38 testes, CI a cada mudança, versão com changelog. Decisões técnicas registradas em `docs/adr`.
