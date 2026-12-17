@@ -12,34 +12,15 @@ type ContactFormSectionProps = {
 };
 
 async function handleContactSubmit(values: ContactFormValues) {
-  if (values._hp) return;
-
-  const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-  const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-  const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
-
-  if (!serviceId || !templateId || !publicKey) {
-    if (process.env.NODE_ENV === "production") {
-      throw new Error("Email service is not configured");
-    }
-    console.info("[contact] EmailJS keys missing — dry-run", {
-      name: values.name,
-      email: values.email,
-    });
-    return;
-  }
-
-  const emailjs = await import("@emailjs/browser");
-  await emailjs.send(
-    serviceId,
-    templateId,
-    {
-      from_name: values.name,
-      from_email: values.email,
-      message: values.message,
-    },
-    { publicKey },
-  );
+  // O envio sai pelo endpoint próprio (src/app/api/contato), que
+  // chama o EmailJS do servidor. Assim as chaves não vão no bundle
+  // do browser e uma recusa do EmailJS fica registrada no log.
+  const response = await fetch("/api/contato", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...values, type: "other" }),
+  });
+  if (!response.ok) throw new Error("Contact request failed");
 }
 
 export function ContactFormSection({
