@@ -1,3 +1,10 @@
+# [5.2.0-alpha.21](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.20...v5.2.0-alpha.21) (2026-12-17)
+
+
+### Features
+
+* animações, blog e case da demonstração ([2b2a00e](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/2b2a00eecc8a212de3a06f17567287bd7060f0e7))
+
 # [5.2.0-alpha.20](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.19...v5.2.0-alpha.20) (2026-12-17)
 
 
