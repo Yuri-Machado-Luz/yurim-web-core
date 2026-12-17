@@ -1,3 +1,10 @@
+# [5.2.0-alpha.18](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.17...v5.2.0-alpha.18) (2026-12-17)
+
+
+### Features
+
+* cards de stack completos ([89ad844](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/89ad84498263f304c3cee92f1664a5d7e4320085))
+
 # [5.2.0-alpha.17](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.16...v5.2.0-alpha.17) (2026-12-17)
 
 
