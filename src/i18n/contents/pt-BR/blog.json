@@ -1,26 +1,7 @@
 {
   "title": "Blog",
-  "description": "Notas, registros e ensaios sobre processos e automação, React/Next, interface e a transição da operação para o desenvolvimento. Cada texto mostra quando foi revisado pela última vez.",
-  "languageNote": "",
-  "startHereTitle": "Comece por aqui",
-  "startHereDescription": "Os textos que melhor mostram como eu penso e trabalho hoje.",
-  "archiveTitle": "Arquivo",
-  "archiveDescription": "Tudo o que já publiquei, incluindo registros antigos mantidos como histórico.",
+  "description": "Devlogs, decisões de arquitetura e documentação de projetos: sistemas web, APIs e automações.",
   "empty": "Nenhuma publicação disponível ainda.",
   "viewAll": "Todos",
-  "filterLabel": "Filtrar:",
-  "categories": {
-    "processos-automacao": "Processos e automação",
-    "react-next": "React / Next",
-    "interface": "Interface",
-    "transicao": "Transição"
-  },
-  "maturity": {
-    "nota": "Nota",
-    "registro": "Registro",
-    "ensaio": "Ensaio"
-  },
-  "revisedOn": "Revisado em {date}",
-  "publishedOn": "Publicado em {date}",
-  "archived": "Arquivado"
+  "filterLabel": "Filtrar:"
 }

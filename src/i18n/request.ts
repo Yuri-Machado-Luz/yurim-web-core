@@ -18,7 +18,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
     resolvedLocale = routing.defaultLocale;
   }
 
-  const [shared, home, blog, post, projects, services, about, contact] =
+  const [shared, home, blog, post, projects, services, about, contact, resume] =
     await Promise.all([
       import(`./contents/${resolvedLocale}/shared.json`).then((m) => m.default),
       import(`./contents/${resolvedLocale}/home.json`).then((m) => m.default),
@@ -34,6 +34,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
       import(`./contents/${resolvedLocale}/contact.json`).then(
         (m) => m.default,
       ),
+      import(`./contents/${resolvedLocale}/resume.json`).then((m) => m.default),
     ]);
 
   return {
@@ -47,6 +48,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
       services,
       about,
       contact,
+      resume,
     },
   };
 });

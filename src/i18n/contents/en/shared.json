@@ -6,7 +6,7 @@
     "services": "Services",
     "projects": "Projects",
     "blog": "Blog",
-    "label": "Main navigation"
+    "skipToContent": "Skip to content"
   },
   "formats": {
     "nota": "Note",
@@ -35,13 +35,7 @@
   },
   "footer": {
     "rights": "All rights reserved.",
-    "changelog": "Changelog",
-    "availability": "Open to Junior/Mid-level roles and selected projects",
-    "location": "São Paulo, Brazil · remote or hybrid",
-    "emailLabel": "Email",
-    "socialLabel": "Social links",
-    "navLabel": "Footer navigation",
-    "blogNote": "Blog posts are in Portuguese for now."
+    "changelog": "Changelog"
   },
   "notFound": {
     "code": "404",
@@ -49,6 +43,5 @@
     "description": "The route you accessed is not available.",
     "backHome": "Back to the Home Page",
     "illustrationAlt": "404"
-  },
-  "blogNote": "Blog posts are in Portuguese for now; the rest of the site is available in English."
+  }
 }

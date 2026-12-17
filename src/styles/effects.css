@@ -14,6 +14,9 @@
   .surface-glass {
     background: color-mix(in srgb, var(--card) 72%, transparent);
     border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+    /* Hairline de luz no topo: separa a camada do fundo sem pesar. */
+    box-shadow: inset 0 1px 0
+      color-mix(in srgb, var(--foreground) 6%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
