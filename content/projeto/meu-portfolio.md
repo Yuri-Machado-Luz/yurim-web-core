@@ -33,7 +33,7 @@ Ele evolui junto comigo. São cinco gerações até aqui:
 
 ## Como roda
 
-- Next.js 16, React 19, TypeScript, Tailwind CSS v4, Vercel.
+- Publicado na Vercel, com preview a cada mudança.
 - Conteúdo em Markdown no repositório, validado no build. Sem CMS, posts via commit.
 - Imagem de compartilhamento gerada por seção, no servidor.
 - Medição de visitas anônima, sem cookies.

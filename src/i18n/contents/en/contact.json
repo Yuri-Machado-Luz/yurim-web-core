@@ -1,5 +1,5 @@
 {
-  "title": "Contact",
+  "title": "Let's talk?",
   "lead": "Looking for a junior or mid-level full-stack developer role, in São Paulo, remote or hybrid. Projects too.",
   "description": "Looking for a junior or mid-level full-stack developer role, in São Paulo, remote or hybrid. Projects too.",
   "infoTitle": "Details",
@@ -9,8 +9,8 @@
   "location": "São Paulo, Brazil",
   "socialTitle": "Social",
   "formTitle": "Send a message",
-  "whatsappMessage": "Hi! I found your portfolio and would like to chat.",
-  "success": "Message sent. I’ll get back to you soon.",
+  "whatsappMessage": "Hi! I found your portfolio (yurimachado.dev.br) and would like to talk about a role or project.",
+  "success": "Message sent. I will reply to the email you left.",
   "error": "Could not send. Please try again.",
   "emailFallback": "Or write to",
   "form": {
@@ -19,7 +19,7 @@
     "message": "Message",
     "namePlaceholder": "Your name",
     "emailPlaceholder": "you@email.com",
-    "messagePlaceholder": "Tell me a bit about the project.",
+    "messagePlaceholder": "Tell me a bit about the role or the project.",
     "submit": "Send",
     "privacy": "Your details are not stored. The form only sends your message and email so I can reply.",
     "type": "Subject",

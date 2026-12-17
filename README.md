@@ -66,7 +66,7 @@ A interface é bilíngue. Os posts são só em português.
 
 ## Decisões
 
-Registradas em [`docs/adr/`](docs/adr/): conteúdo versionado sem CMS, i18n `as-needed`, OG dinâmica sem foto, semantic-release com dois canais, Tailwind com shadcn/ui.
+Registradas em [`docs/adr/`](docs/adr/): conteúdo versionado sem CMS, i18n `as-needed`, OG dinâmica por seção, semantic-release com dois canais, Tailwind com shadcn/ui.
 
 ## Limitações
 

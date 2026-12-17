@@ -41,6 +41,25 @@ export function Footer() {
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-5 sm:justify-end">
+          <a
+            href={`mailto:${SITE.social.email}`}
+            className="text-foreground text-sm font-medium underline-offset-4 transition-colors duration-300 ease-out hover:underline"
+          >
+            {SITE.social.email}
+          </a>
+          <a
+            href="/downloads/curriculo-yuri-machado.pdf"
+            download
+            className="text-muted-foreground hover:text-foreground text-sm underline-offset-4 transition-colors duration-300 ease-out hover:underline"
+          >
+            {t("resume")}
+          </a>
+          <Link
+            href="/agora"
+            className="text-muted-foreground hover:text-foreground text-sm underline-offset-4 transition-colors duration-300 ease-out hover:underline"
+          >
+            {t("now")}
+          </Link>
           <Link
             href="/blog/changelog"
             className="text-muted-foreground hover:text-foreground text-sm underline-offset-4 transition-colors duration-300 ease-out hover:underline"

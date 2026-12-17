@@ -1,5 +1,5 @@
 {
-  "title": "Contato",
+  "title": "Vamos conversar?",
   "lead": "Procuro vaga de desenvolvedor full-stack júnior ou pleno, em São Paulo, remoto ou híbrido. Projetos também.",
   "description": "Procuro vaga de desenvolvedor full-stack júnior ou pleno, em São Paulo, remoto ou híbrido. Projetos também.",
   "infoTitle": "Informações",
@@ -9,8 +9,8 @@
   "location": "São Paulo, Brasil",
   "socialTitle": "Redes sociais",
   "formTitle": "Enviar mensagem",
-  "whatsappMessage": "Olá! Vim pelo portfólio e gostaria de conversar.",
-  "success": "Mensagem enviada. Retorno em breve.",
+  "whatsappMessage": "Olá! Vim pelo portfólio (yurimachado.dev.br) e quero conversar sobre uma vaga ou projeto.",
+  "success": "Mensagem enviada. Respondo pelo e-mail que você deixou.",
   "error": "Não foi possível enviar. Tente novamente.",
   "emailFallback": "Ou escreva para",
   "form": {
@@ -19,7 +19,7 @@
     "message": "Mensagem",
     "namePlaceholder": "Seu nome",
     "emailPlaceholder": "seu@email.com",
-    "messagePlaceholder": "Conte um pouco sobre o projeto.",
+    "messagePlaceholder": "Conte um pouco sobre a vaga ou o projeto.",
     "submit": "Enviar",
     "privacy": "Seus dados não são salvos. O formulário só envia a mensagem e o seu e-mail, para eu retornar o contato.",
     "type": "Assunto",

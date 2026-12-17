@@ -1,24 +1,28 @@
 ---
 title: Hotkey Combo Maker
-description: "Atalhos de teclado no Windows com AutoHotkey v2. Modificadores acumulam por gesto, sem ocupar combinações do sistema."
-status: desatualizado
+description: "Atalhos extras no Windows sem teclado macro: os modificadores acumulam por gesto e a letra sai numa tecla virtual livre."
+status: ativo
 draft: false
-order: 2
+order: 4
 featured: false
 role: ferramenta própria
 stack: ["AutoHotkey v2", "Windows"]
 github: "https://github.com/Yuri-Machado-Luz/tool-autohotkey-macros"
 pubDate: 2026-03-17
-updatedAt: 2026-03-23
+updatedAt: 2026-12-17
 ---
 
-Atalhos de teclado no Windows com AutoHotkey v2.
+Ferramenta própria, em uso diário no meu Windows.
+
+## O problema
+
+Atalho bom acaba rápido: as combinações com Ctrl, Alt e Shift já têm dono nos programas. Teclado com teclas macro resolve, mas eu não tinha um.
 
 ## Como funciona
 
-- Duplo clique em Shift ativa o modo de acumulação.
-- Modificadores acumulam por gesto: Space vira Shift, Ctrl e Alt entram como estão.
-- Letra ou número envia a combinação pelas teclas virtuais F13–F23.
-- Encerra por tempo limite ou triplo Shift.
+- Shift duas vezes abre o combo.
+- Space, Ctrl e Alt acumulam os modificadores, um gesto de cada vez.
+- A letra ou o número sai numa tecla virtual de F13 a F23, que o teclado comum não tem. Como nenhum programa usa essas teclas, o atalho fica livre para eu atribuir onde quiser.
+- O combo fecha por tempo limite ou com Shift três vezes.
 
-Manual completo no README do repositório.
+O repositório foi reorganizado em dez/2026: script de uso, versão comentada linha a linha e manual de personalização.

@@ -1,21 +1,23 @@
 {
   "title": "Yuri Machado Luz",
   "metaTitle": "Sobre",
-  "description": "Desenvolvedor Full-Stack · Analista de Sistemas · São Paulo, Brasil",
+  "description": "Desenvolvedor full-stack · Processos e automação · São Paulo, Brasil",
   "bio": [
-    "Desenvolvedor full-stack autônomo desde 2020. Construo sistemas web, APIs e automações para pequenas empresas e projetos próprios.",
-    "Em 2024–2025, na IBM, redesenhei o onboarding e reduzi o tempo de integração de 7 para 3 dias (−57%). Automatizei arquivamento em massa com Python e montei dashboard de KPIs em Excel/VBA.",
-    "Em paralelo: identidade visual, prototipagem UI/UX e documentação técnica para clientes sob NDA."
+    "Desenvolvedor full-stack autônomo desde jul/2022. Entrego sites institucionais, portfólios, e-commerces, landing pages, sistemas internos e integrações.",
+    "Minha trajetória junta operações e tecnologia. Antes do código: suporte técnico no Santander (2020–2021) e backoffice na Cielo (2021–2022). Na IBM (2024–2025), redesenhei o onboarding e reduzi o tempo de integração de 7 para 3 dias, com cerca de 1.200 processos por mês.",
+    "Design e redação desde 2020, em paralelo: identidade visual, peças gráficas e revisão acadêmica nas normas da ABNT."
   ],
   "sections": {
     "bio": "Bio",
     "skills": "Habilidades",
-    "skillsLead": "Stack e ferramentas que uso em produção.",
+    "skillsLead": "Ferramentas dos sistemas em uso e dos trabalhos recentes.",
     "experience": "Experiência",
     "education": "Formação",
-    "languages": "Idiomas"
+    "languages": "Idiomas",
+    "skillsAlso": "Já usei: Astro, Express, FastAPI, Pandas e Power Automate.",
+    "expanded": "Resumo"
   },
-  "ctaTitle": "Vamos conversar?",
+  "ctaTitle": "Contato",
   "cta": "Entrar em contato",
   "downloads": {
     "navLabel": "Baixar currículo",
@@ -24,5 +26,36 @@
     "json": "Baixar currículo em JSON",
     "heading": "Baixar currículo",
     "yaml": "Baixar currículo em YAML"
-  }
+  },
+  "expanded": [
+    {
+      "period": "2020–hoje",
+      "text": "Design e redação: identidade visual, peças gráficas e revisão acadêmica (ABNT)"
+    },
+    {
+      "period": "2020–2021",
+      "text": "Santander, suporte técnico N2 a usuários internos",
+      "href": "/sobre#experiencia"
+    },
+    {
+      "period": "2021–2022",
+      "text": "Cielo, backoffice: recebíveis, Ouvidoria e Jurídico",
+      "href": "/sobre#experiencia"
+    },
+    {
+      "period": "2022–hoje",
+      "text": "Desenvolvedor full-stack autônomo: sites, e-commerces, sistemas internos e integrações",
+      "href": "/projetos"
+    },
+    {
+      "period": "2024–2025",
+      "text": "IBM, processos e automação: onboarding de 7 para 3 dias",
+      "href": "/blog/automacao-onboarding"
+    },
+    {
+      "period": "2026–hoje",
+      "text": "Sistema de inventário e PDV em uso diário numa loja",
+      "href": "/blog/sistema-inventario-pdv"
+    }
+  ]
 }

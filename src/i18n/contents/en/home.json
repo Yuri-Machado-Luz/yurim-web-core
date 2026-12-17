@@ -1,41 +1,46 @@
 {
   "metaTitle": "Portfolio",
   "title": "Yuri Machado Luz",
-  "badge": "Full-stack developer",
-  "paragraph": "Independent consultant and developer. Stints at IBM, Cielo, and Santander. Web systems, APIs, and automations.",
+  "badge": "Full-stack developer · open to work",
+  "paragraph": "I come from operations and work with technology: I map the process and build the system or the automation.",
   "primaryAction": "About",
   "secondaryAction": "Projects",
   "featuredHeading": "Featured",
-  "featuredDescription": "Projects, contributions, and tools I built or took part in.",
+  "featuredDescription": "Three projects with a case study: my own product, an internal system in use, and a process automation.",
   "viewAllFeatured": "View all projects",
   "recentWritingHeading": "Recent publications",
   "viewAllPosts": "View publications",
   "aboutTeaser": {
     "title": "About",
-    "body": "Background, stack, and education: what I built and where I worked.",
+    "body": "Background, education, and what I built. To reach me:",
     "cta": "View background"
   },
-  "metaDescription": "Yuri Machado Luz — full-stack developer in São Paulo, Brazil. Web systems, APIs, and automations with React, Next.js, and TypeScript.",
+  "metaDescription": "Yuri Machado Luz — full-stack developer in São Paulo, Brazil. Processes and automation; open to remote or hybrid roles.",
   "facts": [
     {
       "period": "2022–now",
-      "text": "Independent full-stack developer"
+      "text": "Independent full-stack developer",
+      "href": "/projetos"
     },
     {
       "period": "2024–2025",
-      "text": "IBM, processes and automation: onboarding from 7 to 3 days, about 1,200 processes a month"
+      "text": "IBM, processes and automation: onboarding from 7 to 3 days, about 1,200 processes a month",
+      "href": "/blog/automacao-onboarding"
     },
     {
       "period": "2021–2022",
-      "text": "Cielo, back office"
+      "text": "Cielo, back office",
+      "href": "/sobre#experiencia"
     },
     {
       "period": "2020–2021",
-      "text": "Santander, N2 technical support"
+      "text": "Santander, N2 technical support",
+      "href": "/sobre#experiencia"
     },
     {
       "period": "2020–now",
-      "text": "Design and writing"
+      "text": "Design and writing",
+      "href": "/sobre"
     }
   ],
   "stackCards": [
@@ -89,5 +94,7 @@
       "name": "Git",
       "text": "Daily versioning with organized branches and continuous integration."
     }
-  ]
+  ],
+  "cvAction": "Resume (PDF)",
+  "contactAction": "Get in touch"
 }

@@ -35,14 +35,21 @@
   },
   "footer": {
     "rights": "All rights reserved.",
-    "changelog": "Changelog"
+    "changelog": "Changelog",
+    "resume": "Resume (PDF)",
+    "now": "Now"
   },
   "notFound": {
     "code": "404",
-    "title": "Page Not Found",
-    "description": "The route you accessed is not available.",
-    "backHome": "Back to the Home Page",
-    "illustrationAlt": "404"
+    "title": "Page not found",
+    "description": "This address does not exist or has moved.",
+    "backHome": "Back to home",
+    "illustrationAlt": ""
   },
-  "confidential": "confidential client"
+  "confidential": "confidential client",
+  "error": {
+    "title": "Something went wrong",
+    "description": "This page could not be loaded.",
+    "retry": "Try again"
+  }
 }

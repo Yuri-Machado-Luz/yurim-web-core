@@ -8,7 +8,7 @@ featured: true
 role: automação de processo
 stack: ["Python", "VBA", "Dados"]
 pubDate: 2025-04-30
-updatedAt: 2026-12-16
+updatedAt: 2026-12-17
 ---
 
 Automação do onboarding na IBM, onde atuei como Assistente Administrativo em Processos & Automação (dez/2024–abr/2025).
@@ -20,9 +20,9 @@ Integração de novos colaboradores em 7 dias, com etapas manuais e retrabalho e
 ## O que fiz
 
 - Mapeei o processo e os gargalos.
-- Automatizei as etapas repetitivas.
-- Documentei os procedimentos para a equipe.
+- Automatizei o arquivamento em massa com Python e montei dashboard em Excel/VBA integrado ao sistema de tickets.
+- Migrei sistemas com validação de dados e documentei os procedimentos (SOPs) para a equipe.
 
 ## Resultado
 
-Integração de 7 para 3 dias. Volume de cerca de 1.200 processos por mês na operação.
+Integração mais rápida, com as etapas documentadas para a equipe seguir o fluxo sem depender de mim.

@@ -35,14 +35,21 @@
   },
   "footer": {
     "rights": "Todos os direitos reservados.",
-    "changelog": "Changelog"
+    "changelog": "Changelog",
+    "resume": "Currículo (PDF)",
+    "now": "Agora"
   },
   "notFound": {
     "code": "404",
-    "title": "Página Não Encontrada",
-    "description": "A rota acessada não está disponível.",
-    "backHome": "Voltar para a Página Inicial",
-    "illustrationAlt": "404"
+    "title": "Página não encontrada",
+    "description": "Este endereço não existe ou mudou.",
+    "backHome": "Voltar ao início",
+    "illustrationAlt": ""
   },
-  "confidential": "cliente sigiloso"
+  "confidential": "cliente sigiloso",
+  "error": {
+    "title": "Algo deu errado",
+    "description": "Não foi possível carregar esta página.",
+    "retry": "Tentar de novo"
+  }
 }
