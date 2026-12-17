@@ -31,7 +31,7 @@ Ele evolui junto comigo. São cinco gerações até aqui:
 - Currículo para baixar em PDF, DOCX, JSON e YAML.
 - Formulário de contato próprio. A mensagem vai direto para meu e-mail.
 
-## Como roda
+## Como funciona
 
 - Publicado na Vercel, com preview a cada mudança.
 - Conteúdo em Markdown no repositório, validado no build. Sem CMS, posts via commit.

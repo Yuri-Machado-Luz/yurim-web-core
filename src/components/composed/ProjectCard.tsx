@@ -21,6 +21,8 @@ export type ProjectCardLabels = {
   statusKey?: string;
   github: string;
   live: string;
+  githubDemo?: string;
+  liveDemo?: string;
   confidential?: string;
 };
 
@@ -42,8 +44,8 @@ export function ProjectCard({
 
   return (
     <Card className={cn("relative flex h-full flex-col", className)}>
-      <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-2">
-        <div className="min-w-0 flex-1">
+      <CardHeader className="flex flex-col items-start gap-2.5">
+        <div className="w-full min-w-0">
           {index !== undefined ? (
             <p className="text-muted-foreground font-mono text-xs">
               {String(index + 1).padStart(2, "0")}
@@ -56,7 +58,7 @@ export function ProjectCard({
           >
             <CardTitle
               className={cn(
-                "text-xl font-semibold tracking-tight",
+                "text-xl font-semibold tracking-tight text-balance",
                 "text-foreground group-hover/card:text-primary-text transition-colors duration-300 ease-out",
               )}
             >
@@ -86,7 +88,7 @@ export function ProjectCard({
 
       <CardContent className="flex-1">
         {project.description ? (
-          <CardDescription className="text-muted-foreground line-clamp-3 text-sm">
+          <CardDescription className="text-muted-foreground line-clamp-3 text-left text-sm text-pretty">
             {project.description}
           </CardDescription>
         ) : null}
@@ -107,7 +109,9 @@ export function ProjectCard({
                 rel="noopener noreferrer"
               >
                 <Icon name="github" className="h-4 w-4" />
-                {labels.github}
+                {project.demoLinks && labels.githubDemo
+                  ? labels.githubDemo
+                  : labels.github}
               </a>
             </Button>
           ) : null}
@@ -118,7 +122,9 @@ export function ProjectCard({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {labels.live}
+                {project.demoLinks && labels.liveDemo
+                  ? labels.liveDemo
+                  : labels.live}
               </a>
             </Button>
           ) : null}

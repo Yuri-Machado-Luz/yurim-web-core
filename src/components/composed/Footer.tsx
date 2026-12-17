@@ -61,12 +61,6 @@ export function Footer() {
             {t("resume")}
           </a>
           <Link
-            href="/agora"
-            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm underline-offset-4 transition-[color,transform] duration-300 ease-out hover:-translate-y-0.5 hover:underline motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-          >
-            {t("now")}
-          </Link>
-          <Link
             href="/blog/changelog"
             className="text-muted-foreground/70 hover:text-foreground inline-flex min-h-11 items-center text-xs underline-offset-4 transition-[color,transform] duration-300 ease-out hover:-translate-y-0.5 hover:underline motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >

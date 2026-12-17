@@ -161,7 +161,9 @@ export default async function BlogPostPage({ params }: PageProps) {
               <Button asChild variant="outline" size="sm" className="gap-1.5">
                 <a href={post.github} target="_blank" rel="noopener noreferrer">
                   <Icon name="github" className="h-4 w-4" />
-                  {projectsCopy("github")}
+                  {post.demoLinks
+                    ? projectsCopy("githubDemo")
+                    : projectsCopy("github")}
                 </a>
               </Button>
             ) : null}
@@ -172,7 +174,9 @@ export default async function BlogPostPage({ params }: PageProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {projectsCopy("live")}
+                  {post.demoLinks
+                    ? projectsCopy("liveDemo")
+                    : projectsCopy("live")}
                 </a>
               </Button>
             ) : null}

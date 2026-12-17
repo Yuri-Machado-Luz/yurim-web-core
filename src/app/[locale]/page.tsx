@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { STATUS_KEY_MAP } from "@/i18n/types";
 import { listByFormat, listPostMeta } from "@/lib/content";
-import { createPageMetadata, SITE, type LocalePageProps } from "@/meta";
+import { createPageMetadata, type LocalePageProps } from "@/meta";
 import { getTranslations } from "next-intl/server";
 
 export async function generateMetadata({
@@ -113,7 +113,7 @@ export default async function HomePage({ params }: LocalePageProps) {
           </HeroSequence>
         </div>
 
-        <FadeIn className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+        <FadeIn className="mt-6 flex flex-wrap justify-end gap-x-6 gap-y-2 sm:justify-start">
           <a
             href="/downloads/curriculo-yuri-machado.pdf"
             download
@@ -178,6 +178,8 @@ export default async function HomePage({ params }: LocalePageProps) {
                       statusKey,
                       github: projects("github"),
                       live: projects("live"),
+                      githubDemo: projects("githubDemo"),
+                      liveDemo: projects("liveDemo"),
                       confidential: shared("confidential"),
                     }}
                   />
@@ -247,12 +249,6 @@ export default async function HomePage({ params }: LocalePageProps) {
             <Button asChild size="lg" className="min-w-42 tracking-wide">
               <Link href="/sobre">{aboutTeaser.cta}</Link>
             </Button>
-            <a
-              href={`mailto:${SITE.social.email}`}
-              className="text-foreground inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 hover:underline"
-            >
-              {SITE.social.email}
-            </a>
           </div>
         </FadeIn>
       </section>

@@ -70,6 +70,8 @@ export default async function ProjectsPage({ params }: LocalePageProps) {
                     statusKey,
                     github: copy("github"),
                     live: copy("live"),
+                    githubDemo: copy("githubDemo"),
+                    liveDemo: copy("liveDemo"),
                     confidential: shared("confidential"),
                   }}
                 />

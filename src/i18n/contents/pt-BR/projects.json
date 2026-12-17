@@ -3,5 +3,7 @@
   "description": "Projetos em uso, arquivados e descontinuados.",
   "empty": "Nenhum projeto listado no momento.",
   "github": "GitHub",
-  "live": "Abrir site"
+  "live": "Abrir site",
+  "githubDemo": "Código da demonstração",
+  "liveDemo": "Demonstração"
 }
