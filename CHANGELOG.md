@@ -1,3 +1,11 @@
+# [5.2.0-alpha.10](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.9...v5.2.0-alpha.10) (2026-12-17)
+
+
+### Bug Fixes
+
+* atualiza dados do Sobre ([f35ea44](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/f35ea44fe1dec0fc2a30d6262674b482eeadc76d))
+* registra o motivo da recusa do EmailJS no log do formulário ([59dca77](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/59dca77432373552b0fbd14af0c537413b189bfc))
+
 # [5.2.0-alpha.9](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.8...v5.2.0-alpha.9) (2026-12-17)
 
 
