@@ -21,8 +21,6 @@ export { PageShell } from "./PageShell";
 export { PostCard, type PostCardLabels } from "./PostCard";
 export { ProjectCard, type ProjectCardLabels } from "./ProjectCard";
 export { ResumeDownloads, type ResumeDownloadsLabels } from "./ResumeDownloads";
-export { ServiceModal } from "./ServiceModal";
-export { ServicesList } from "./ServicesList";
 export { SocialLinks } from "./SocialLinks";
 export { TechStack } from "./TechStack";
 export * from "./motion";

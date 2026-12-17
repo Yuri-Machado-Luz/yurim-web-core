@@ -5,12 +5,7 @@ export const NAV_ITEMS = [
   { translationKey: "contact", href: "/contato" },
 ] as const;
 
-export const NAV_ITEMS_MOBILE = [
-  { translationKey: "blog", href: "/blog" },
-  { translationKey: "about", href: "/sobre" },
-  { translationKey: "projects", href: "/projetos" },
-  { translationKey: "contact", href: "/contato" },
-] as const;
+export const NAV_ITEMS_MOBILE = NAV_ITEMS;
 
 export const CONTEXT_NAV_ITEMS = [
   { translationKey: "home", href: "/" },

@@ -10,7 +10,7 @@ export function Logo({ className }: LogoProps) {
     <Link
       href="/"
       className={cn(
-        "text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex shrink-0 items-center rounded-md transition-colors duration-300 outline-none focus-visible:ring-3",
+        "text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex min-h-11 shrink-0 items-center gap-3 rounded-md transition-colors duration-300 outline-none focus-visible:ring-3",
         className,
       )}
       aria-label="Yuri Machado Luz"
@@ -30,6 +30,9 @@ export function Logo({ className }: LogoProps) {
           strokeLinejoin="round"
         />
       </svg>
+      <span className="font-heading text-foreground hidden text-base font-semibold tracking-tight sm:inline">
+        Yuri Machado
+      </span>
     </Link>
   );
 }

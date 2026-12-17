@@ -43,8 +43,7 @@
     "code": "404",
     "title": "Página não encontrada",
     "description": "Este endereço não existe ou mudou.",
-    "backHome": "Voltar ao início",
-    "illustrationAlt": ""
+    "backHome": "Voltar ao início"
   },
   "confidential": "cliente sigiloso",
   "error": {

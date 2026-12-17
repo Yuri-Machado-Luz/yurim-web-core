@@ -38,5 +38,8 @@ Ele evolui junto comigo. São cinco gerações até aqui:
 - Imagem de compartilhamento gerada por seção, no servidor.
 - Medição de visitas anônima, sem cookies.
 - 38 testes, CI a cada mudança, versão com changelog. Decisões técnicas registradas em `docs/adr`.
+- Versão automática com semantic-release em dois canais: `main` estável e `development` em alpha.
+- Endpoint do formulário validado no servidor, com limite de tamanho e de envios por IP.
+- Animações respeitam `prefers-reduced-motion`: faixa de stack, timeline e entradas param.
 
 Código no GitHub.

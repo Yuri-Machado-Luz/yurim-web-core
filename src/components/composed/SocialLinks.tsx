@@ -25,7 +25,9 @@ export function SocialLinks({
         asChild
         variant="outline"
         size={size}
-        className={size === "sm" ? undefined : "px-5"}
+        className={
+          size === "sm" ? "min-h-11 min-w-11" : "h-11 px-4 sm:h-14 sm:px-5"
+        }
       >
         <a
           href={SITE.social.github}
@@ -41,7 +43,9 @@ export function SocialLinks({
         asChild
         variant="outline"
         size={size}
-        className={size === "sm" ? undefined : "px-5"}
+        className={
+          size === "sm" ? "min-h-11 min-w-11" : "h-11 px-4 sm:h-14 sm:px-5"
+        }
       >
         <a
           href={SITE.social.linkedin}
@@ -58,7 +62,9 @@ export function SocialLinks({
           asChild
           variant="outline"
           size={size}
-          className={size === "sm" ? undefined : "px-5"}
+          className={
+            size === "sm" ? "min-h-11 min-w-11" : "h-11 px-4 sm:h-14 sm:px-5"
+          }
         >
           <a href={`mailto:${SITE.social.email}`} aria-label="E-mail">
             <Icon name="gmail" className={iconClass} />

@@ -26,7 +26,7 @@ export default function Error({
       <p className="text-muted-foreground max-w-md text-sm">
         {t("description")}
       </p>
-      <Button type="button" onClick={reset}>
+      <Button type="button" onClick={reset} className="min-h-11">
         {t("retry")}
       </Button>
     </main>

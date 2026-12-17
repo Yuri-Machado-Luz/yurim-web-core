@@ -10,5 +10,9 @@ export function capitalize(str: string) {
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
-export const breakPoints: string =
-  "max-w-xl md:max-w-3xl lg:max-w-5xl xl:max-w-9xl";
+// Largura única do container; o respiro lateral vem dos tokens
+// --container-x-* (ver MainSurface, Navbar e Footer).
+export const breakPoints: string = "max-w-[var(--container-max)]";
+
+export const containerPadding: string =
+  "px-[var(--container-x-base)] sm:px-[var(--container-x-sm)] md:px-[var(--container-x-md)]";

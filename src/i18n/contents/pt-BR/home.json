@@ -95,6 +95,9 @@
       "text": "Versionamento diário com branches organizadas e integração contínua."
     }
   ],
+  "stackHeading": "Stack",
+  "stackPause": "Pausar a faixa de stack",
+  "stackPlay": "Retomar a faixa de stack",
   "cvAction": "Currículo em PDF",
   "contactAction": "Entrar em contato"
 }

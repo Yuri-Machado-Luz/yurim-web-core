@@ -24,6 +24,7 @@
     "pdf": "Baixar currículo em PDF",
     "docx": "Baixar currículo em DOCX",
     "json": "Baixar currículo em JSON",
+    "otherFormats": "Outros formatos",
     "heading": "Baixar currículo",
     "yaml": "Baixar currículo em YAML"
   },

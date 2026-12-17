@@ -1,9 +1,9 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { LoaderCircle } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -85,12 +85,10 @@ export function ContactForm({
     setFailed(false);
     try {
       await onSubmit(values);
-      toast.success(labels.success);
       setSent(true);
       form.reset({ ...values, name: "", email: "", message: "", _hp: "" });
     } catch {
       setFailed(true);
-      toast.error(labels.error);
     }
   }
 
@@ -113,6 +111,7 @@ export function ContactForm({
           compact ? "gap-2.5 p-4 sm:p-5" : "gap-4 p-6 sm:p-8",
         )}
         onSubmit={form.handleSubmit(handleSubmit, handleInvalid)}
+        aria-busy={form.formState.isSubmitting}
         noValidate
       >
         <FormField
@@ -133,9 +132,15 @@ export function ContactForm({
           name="type"
           render={({ field }) => (
             <FormItem className={itemClass}>
-              <FormLabel>{labels.type}</FormLabel>
+              <FormLabel>
+                {labels.type}
+                <span aria-hidden="true" className="text-primary-text">
+                  *
+                </span>
+              </FormLabel>
               <FormControl>
                 <select
+                  required
                   {...field}
                   className="bg-input/50 border-input focus-visible:border-ring focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-destructive h-11 w-full min-w-0 rounded-3xl border px-3 py-1 text-base transition-[color,box-shadow,background-color] outline-none focus-visible:ring-3 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-3 md:text-sm [&>option]:bg-neutral-900"
                 >
@@ -156,9 +161,15 @@ export function ContactForm({
           name="name"
           render={({ field }) => (
             <FormItem className={itemClass}>
-              <FormLabel>{labels.name}</FormLabel>
+              <FormLabel>
+                {labels.name}
+                <span aria-hidden="true" className="text-primary-text">
+                  *
+                </span>
+              </FormLabel>
               <FormControl>
                 <Input
+                  required
                   autoComplete="name"
                   maxLength={CONTACT_LIMITS.name.max}
                   className="h-11 w-full"
@@ -176,9 +187,15 @@ export function ContactForm({
           name="email"
           render={({ field }) => (
             <FormItem className={itemClass}>
-              <FormLabel>{labels.email}</FormLabel>
+              <FormLabel>
+                {labels.email}
+                <span aria-hidden="true" className="text-primary-text">
+                  *
+                </span>
+              </FormLabel>
               <FormControl>
                 <Input
+                  required
                   type="email"
                   autoComplete="email"
                   maxLength={CONTACT_LIMITS.email.max}
@@ -197,9 +214,15 @@ export function ContactForm({
           name="message"
           render={({ field }) => (
             <FormItem className={itemClass}>
-              <FormLabel>{labels.message}</FormLabel>
+              <FormLabel>
+                {labels.message}
+                <span aria-hidden="true" className="text-primary-text">
+                  *
+                </span>
+              </FormLabel>
               <FormControl>
                 <Textarea
+                  required
                   rows={compact ? 4 : 5}
                   maxLength={CONTACT_LIMITS.message.max}
                   className={cn("w-full", compact && "min-h-24")}
@@ -217,6 +240,12 @@ export function ContactForm({
           disabled={form.formState.isSubmitting}
           className="min-h-11 w-full self-center sm:w-auto"
         >
+          {form.formState.isSubmitting ? (
+            <LoaderCircle
+              className="size-4 animate-spin motion-reduce:animate-none"
+              aria-hidden
+            />
+          ) : null}
           {labels.submit}
         </Button>
 

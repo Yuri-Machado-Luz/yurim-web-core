@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { techIcons, type TechIconName } from "@/assets/icons/tech";
 import { ExperienceTimeline } from "@/components/composed/ExperienceTimeline";
 import { ResumeDownloads } from "@/components/composed/ResumeDownloads";
 import { SocialLinks } from "@/components/composed/SocialLinks";
@@ -14,6 +15,24 @@ import { Link } from "@/i18n/navigation";
 import { createPageMetadata, type LocalePageProps } from "@/meta";
 import { cn } from "@/lib/utils";
 import { getTranslations } from "next-intl/server";
+
+const SKILL_ICONS: Record<string, TechIconName> = {
+  React: "react",
+  "Next.js": "nextjs",
+  TypeScript: "typescript",
+  "HTML / CSS": "html5",
+  "Tailwind CSS": "tailwind",
+  Astro: "astro",
+  Figma: "figma",
+  "Node.js": "nodejs",
+  Python: "python",
+  FastAPI: "fastapi",
+  PostgreSQL: "postgresql",
+  Supabase: "supabase",
+  Git: "git",
+  Vercel: "vercel",
+  Cloudflare: "cloudflare",
+};
 
 export async function generateMetadata({
   params,
@@ -68,10 +87,10 @@ export default async function AboutPage({ params }: LocalePageProps) {
     name: string;
     level: string;
   }>;
-  const quickFacts = resume.raw("quickFacts") as string[];
+  const quickFacts = [...new Set(resume.raw("quickFacts") as string[])];
 
   return (
-    <div className="flex flex-col gap-16 md:gap-20">
+    <div className="flex flex-col gap-14 md:gap-16">
       <header className="grid items-start gap-8 pt-16 md:grid-cols-[1fr_auto] md:pt-20">
         <FadeIn className="flex flex-col gap-4">
           <h1 className="font-heading text-foreground text-4xl font-semibold tracking-tight md:text-5xl">
@@ -89,6 +108,7 @@ export default async function AboutPage({ params }: LocalePageProps) {
                 pdf: copy("downloads.pdf"),
                 docx: copy("downloads.docx"),
                 json: copy("downloads.json"),
+                otherFormats: copy("downloads.otherFormats"),
                 yaml: copy("downloads.yaml"),
               }}
             />
@@ -134,7 +154,7 @@ export default async function AboutPage({ params }: LocalePageProps) {
               key={paragraph}
               nested
               as="p"
-              className="text-muted-foreground max-w-4xl text-lg leading-[1.8]"
+              className="text-muted-foreground max-w-[72ch] text-lg leading-[1.8]"
             >
               {paragraph}
             </StaggerItem>
@@ -185,9 +205,9 @@ export default async function AboutPage({ params }: LocalePageProps) {
               as="article"
               className="surface-glass border-border/60 flex h-full flex-col gap-1 rounded-xl border p-5 shadow-[var(--shadow-card-subtle)]"
             >
-              <p className="text-foreground text-base font-semibold">
+              <h3 className="text-foreground text-base font-semibold">
                 {item.degree}
-              </p>
+              </h3>
               <p className="text-muted-foreground">{item.institution}</p>
               <p className="text-muted-foreground text-sm">{item.detail}</p>
               {item.description ? (
@@ -215,9 +235,9 @@ export default async function AboutPage({ params }: LocalePageProps) {
               as="article"
               className="surface-glass border-border/60 flex flex-col gap-1 rounded-xl border px-5 py-4 shadow-[var(--shadow-card-subtle)]"
             >
-              <span className="text-foreground text-base font-semibold">
+              <h3 className="text-foreground text-base font-semibold">
                 {item.name}
-              </span>
+              </h3>
               <span className="text-muted-foreground text-sm">
                 {item.level}
               </span>
@@ -253,11 +273,23 @@ export default async function AboutPage({ params }: LocalePageProps) {
                 {category.label}
               </h3>
               <div className="flex flex-wrap gap-1.5">
-                {category.skills.map((skill) => (
-                  <Badge key={skill} variant="outline" className="text-xs">
-                    {skill}
-                  </Badge>
-                ))}
+                {category.skills.map((skill) => {
+                  const Svg = SKILL_ICONS[skill]
+                    ? techIcons[SKILL_ICONS[skill]]
+                    : null;
+                  return (
+                    <Badge
+                      key={skill}
+                      variant="outline"
+                      className="gap-1.5 text-xs"
+                    >
+                      {Svg ? (
+                        <Svg className="size-3.5" aria-hidden="true" />
+                      ) : null}
+                      {skill}
+                    </Badge>
+                  );
+                })}
               </div>
             </StaggerItem>
           ))}
@@ -277,7 +309,7 @@ export default async function AboutPage({ params }: LocalePageProps) {
       <Separator />
 
       <FadeIn>
-        <section className="flex min-h-[40vh] flex-col items-center justify-center gap-6 py-16 text-center">
+        <section className="flex flex-col items-center justify-center gap-6 py-10 text-center md:py-12">
           <h2 className="font-heading text-foreground text-3xl font-semibold md:text-4xl">
             {copy("ctaTitle")}
           </h2>

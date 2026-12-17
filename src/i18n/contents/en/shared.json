@@ -43,8 +43,7 @@
     "code": "404",
     "title": "Page not found",
     "description": "This address does not exist or has moved.",
-    "backHome": "Back to home",
-    "illustrationAlt": ""
+    "backHome": "Back to home"
   },
   "confidential": "confidential client",
   "error": {

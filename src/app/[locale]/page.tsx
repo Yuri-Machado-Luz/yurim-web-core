@@ -11,7 +11,8 @@ import { RecentWritingList } from "@/components/composed/motion/RecentWritingLis
 import { StaggerItem } from "@/components/composed/motion/StaggerItem";
 import { ProjectCard } from "@/components/composed/ProjectCard";
 import { SocialLinks } from "@/components/composed/SocialLinks";
-import { TechStack } from "@/components/composed/TechStack";
+import { isTechIconName } from "@/assets/icons/tech";
+import { TechStack, type StackCard } from "@/components/composed/TechStack";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { STATUS_KEY_MAP } from "@/i18n/types";
@@ -58,11 +59,9 @@ export default async function HomePage({ params }: LocalePageProps) {
     text: string;
     href?: string;
   }[];
-  const stackCards = home.raw("stackCards") as {
-    icon: string;
-    name: string;
-    text: string;
-  }[];
+  const stackCards = (
+    home.raw("stackCards") as { icon: string; name: string; text: string }[]
+  ).filter((card): card is StackCard => isTechIconName(card.icon));
   const aboutTeaser = home.raw("aboutTeaser") as {
     title: string;
     body: string;
@@ -97,25 +96,19 @@ export default async function HomePage({ params }: LocalePageProps) {
                 {home("paragraph")}
               </p>
             </FadeIn>
-            <HeroActions className="flex flex-row items-center gap-3 sm:flex-row sm:items-stretch">
-              <div className="hidden flex-row gap-3 sm:flex">
-                <SocialLinks size="4xl" className="hidden sm:flex" />
-                <Button asChild variant="outline" size="4xl">
-                  <Link href="/projetos">{home("secondaryAction")}</Link>
-                </Button>
-                <Button asChild size="4xl">
-                  <Link href="/sobre">{home("primaryAction")}</Link>
-                </Button>
-              </div>
-              <div className="flex flex-row gap-3 sm:hidden">
-                <Button asChild size="4xl">
-                  <Link href="/sobre">{home("primaryAction")}</Link>
-                </Button>
-                <Button asChild variant="outline" size="4xl">
-                  <Link href="/projetos">{home("secondaryAction")}</Link>
-                </Button>
-                <SocialLinks size="4xl" className="sm:hidden" />
-              </div>
+            <HeroActions className="flex flex-wrap items-center gap-3">
+              <Button asChild size="4xl" className="h-11 px-5 sm:h-14 sm:px-6">
+                <Link href="/sobre">{home("primaryAction")}</Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="4xl"
+                className="h-11 px-5 sm:h-14 sm:px-6"
+              >
+                <Link href="/projetos">{home("secondaryAction")}</Link>
+              </Button>
+              <SocialLinks size="4xl" />
             </HeroActions>
           </div>
         </div>
@@ -124,13 +117,13 @@ export default async function HomePage({ params }: LocalePageProps) {
           <a
             href="/downloads/curriculo-yuri-machado.pdf"
             download
-            className="text-foreground text-sm font-medium underline-offset-4 hover:underline"
+            className="text-foreground inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 hover:underline"
           >
             {home("cvAction")}
           </a>
           <Link
             href="/contato"
-            className="text-muted-foreground hover:text-foreground text-sm underline-offset-4 hover:underline"
+            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm underline-offset-4 hover:underline"
           >
             {home("contactAction")}
           </Link>
@@ -140,7 +133,12 @@ export default async function HomePage({ params }: LocalePageProps) {
           delay={0.8}
           className="mt-20 w-full shrink-0 pt-4 sm:mt-24 md:mt-28 lg:mt-32"
         >
-          <TechStack items={stackCards} />
+          <TechStack
+            items={stackCards}
+            heading={home("stackHeading")}
+            pauseLabel={home("stackPause")}
+            playLabel={home("stackPlay")}
+          />
         </FadeIn>
       </section>
 
@@ -156,7 +154,9 @@ export default async function HomePage({ params }: LocalePageProps) {
           </div>
         </div>
         {featuredProjects.length === 0 ? (
-          <p className="text-muted-foreground">{projects("empty")}</p>
+          <p className="border-border text-muted-foreground rounded-xl border px-5 py-6">
+            {projects("empty")}
+          </p>
         ) : (
           <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {featuredProjects.map((project, index) => {
@@ -176,6 +176,7 @@ export default async function HomePage({ params }: LocalePageProps) {
                       status: statusKey
                         ? shared(`status.${statusKey}`)
                         : undefined,
+                      statusKey,
                       github: projects("github"),
                       live: projects("live"),
                       confidential: shared("confidential"),
@@ -189,7 +190,7 @@ export default async function HomePage({ params }: LocalePageProps) {
 
         <Link
           href="/projetos"
-          className="text-muted-foreground hover:text-foreground text-sm underline-offset-4 transition-colors duration-300 ease-out hover:underline"
+          className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center self-start text-sm underline-offset-4 transition-colors duration-300 ease-out hover:underline"
         >
           {home("viewAllFeatured")}
         </Link>
@@ -246,7 +247,7 @@ export default async function HomePage({ params }: LocalePageProps) {
           </Button>
           <a
             href={`mailto:${SITE.social.email}`}
-            className="text-foreground text-sm font-medium underline-offset-4 hover:underline"
+            className="text-foreground inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 hover:underline"
           >
             {SITE.social.email}
           </a>
