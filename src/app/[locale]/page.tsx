@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { STATUS_KEY_MAP } from "@/i18n/types";
 import { listByFormat, listPostMeta } from "@/lib/content";
-import { createPageMetadata, type LocalePageProps } from "@/meta";
+import { createPageMetadata, SITE, type LocalePageProps } from "@/meta";
 import { getTranslations } from "next-intl/server";
 
 export async function generateMetadata({
@@ -54,7 +54,11 @@ export default async function HomePage({ params }: LocalePageProps) {
     getTranslations({ locale, namespace: "shared" }),
   ]);
 
-  const facts = home.raw("facts") as { period: string; text: string }[];
+  const facts = home.raw("facts") as {
+    period: string;
+    text: string;
+    href?: string;
+  }[];
   const stackCards = (
     home.raw("stackCards") as { icon: string; name: string; text: string }[]
   ).filter((card): card is StackCard => isTechIconName(card.icon));
@@ -109,6 +113,22 @@ export default async function HomePage({ params }: LocalePageProps) {
           </div>
         </div>
 
+        <FadeIn delay={0.6} className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+          <a
+            href="/downloads/curriculo-yuri-machado.pdf"
+            download
+            className="text-foreground inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 hover:underline"
+          >
+            {home("cvAction")}
+          </a>
+          <Link
+            href="/contato"
+            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm underline-offset-4 hover:underline"
+          >
+            {home("contactAction")}
+          </Link>
+        </FadeIn>
+
         <FadeIn
           delay={0.8}
           className="mt-20 w-full shrink-0 pt-4 sm:mt-24 md:mt-28 lg:mt-32"
@@ -133,13 +153,6 @@ export default async function HomePage({ params }: LocalePageProps) {
             </p>
           </div>
         </div>
-        <Link
-          href="/projetos"
-          className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center self-start text-sm underline-offset-4 transition-colors duration-300 ease-out hover:underline"
-        >
-          {home("viewAllFeatured")}
-        </Link>
-
         {featuredProjects.length === 0 ? (
           <p className="border-border text-muted-foreground rounded-xl border px-5 py-6">
             {projects("empty")}
@@ -175,6 +188,13 @@ export default async function HomePage({ params }: LocalePageProps) {
           </ul>
         )}
 
+        <Link
+          href="/projetos"
+          className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center self-start text-sm underline-offset-4 transition-colors duration-300 ease-out hover:underline"
+        >
+          {home("viewAllFeatured")}
+        </Link>
+
         {
           <RecentWritingList
             heading={home("recentWritingHeading")}
@@ -208,17 +228,30 @@ export default async function HomePage({ params }: LocalePageProps) {
               <span className="text-muted-foreground w-24 shrink-0 font-mono text-xs leading-5">
                 {fact.period}
               </span>
-              <span className="text-foreground">{fact.text}</span>
+              {fact.href ? (
+                <Link
+                  href={fact.href}
+                  className="text-foreground underline-offset-4 hover:underline"
+                >
+                  {fact.text}
+                </Link>
+              ) : (
+                <span className="text-foreground">{fact.text}</span>
+              )}
             </li>
           ))}
         </ul>
-        <Button
-          asChild
-          size="lg"
-          className="mt-6 min-w-42 self-start tracking-wide"
-        >
-          <Link href="/sobre">{aboutTeaser.cta}</Link>
-        </Button>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Button asChild size="lg" className="min-w-42 tracking-wide">
+            <Link href="/sobre">{aboutTeaser.cta}</Link>
+          </Button>
+          <a
+            href={`mailto:${SITE.social.email}`}
+            className="text-foreground inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 hover:underline"
+          >
+            {SITE.social.email}
+          </a>
+        </div>
       </MotionSection>
     </>
   );
