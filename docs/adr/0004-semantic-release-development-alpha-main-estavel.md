@@ -1,6 +1,6 @@
 # 0004 — semantic-release com development alpha e main estável
 
-Status: aceita
+Status: substituída pela 0006
 
 ## Contexto
 
