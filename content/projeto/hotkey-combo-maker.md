@@ -1,9 +1,9 @@
 ---
-title: Hotkey Combo Maker
-description: "Atalhos extras no Windows sem teclado macro: os modificadores acumulam por gesto e a letra sai numa tecla virtual livre."
+title: Atalhos extras sem teclado macro
+description: "Os modificadores acumulam por gesto e a letra sai numa tecla virtual livre, sem ocupar combinações do sistema."
 status: ativo
 draft: false
-order: 4
+order: 5
 featured: false
 role: ferramenta própria
 stack: ["AutoHotkey v2", "Windows"]

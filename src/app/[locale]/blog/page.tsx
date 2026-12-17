@@ -8,7 +8,7 @@ import { listPostMeta } from "@/lib/content";
 import { createPageMetadata, type LocalePageProps } from "@/meta";
 import { getTranslations } from "next-intl/server";
 
-const FORMATS: Format[] = ["nota", "pensamento", "projeto", "planejamento"];
+const FORMATS: Format[] = ["projeto", "planejamento", "nota", "pensamento"];
 
 export async function generateMetadata({
   params,
@@ -37,29 +37,27 @@ export default async function BlogPage({ params }: LocalePageProps) {
         />
       </FadeIn>
 
-      <FadeIn delay={0.1}>
-        <BlogFeed
-          items={posts.map((post) => ({
-            post,
-            labels: {
-              locale,
-              readPost: shared("actions.readPost"),
-              format: shared(`formats.${post.format}`),
-              status: post.status
-                ? shared(`status.${STATUS_KEY_MAP[post.status]}`)
-                : undefined,
-              statusKey: post.status ? STATUS_KEY_MAP[post.status] : undefined,
-            },
-          }))}
-          emptyLabel={blog("empty")}
-          viewAllLabel={blog("viewAll")}
-          filterLabel={blog("filterLabel")}
-          tabs={FORMATS.map((format) => ({
-            value: format,
-            label: shared(`formatsPlural.${format}`),
-          }))}
-        />
-      </FadeIn>
+      <BlogFeed
+        items={posts.map((post) => ({
+          post,
+          labels: {
+            locale,
+            readPost: shared("actions.readPost"),
+            format: shared(`formats.${post.format}`),
+            status: post.status
+              ? shared(`status.${STATUS_KEY_MAP[post.status]}`)
+              : undefined,
+            statusKey: post.status ? STATUS_KEY_MAP[post.status] : undefined,
+          },
+        }))}
+        emptyLabel={blog("empty")}
+        viewAllLabel={blog("viewAll")}
+        filterLabel={blog("filterLabel")}
+        tabs={FORMATS.map((format) => ({
+          value: format,
+          label: shared(`formatsPlural.${format}`),
+        }))}
+      />
     </>
   );
 }

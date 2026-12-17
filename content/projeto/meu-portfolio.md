@@ -1,6 +1,6 @@
 ---
-title: Meu portfólio
-description: "Este site. Portfólio, blog e projetos em uma única aplicação."
+title: Portfólio, blog e projetos num site só
+description: "Cinco gerações até aqui, conteúdo em Markdown no repositório e deploy a cada merge."
 draft: false
 status: ativo
 order: 1

@@ -3,8 +3,7 @@
   "backToPortfolio": "Portfolio",
   "outdatedWarningTitle": "Notice",
   "outdatedProjectDisclaimer": [
-    "This content is outdated and will be revised soon.",
-    "Learn more about the portfolio refresh process and what is coming next in the post:"
+    "Outdated text. The current state of the site is in the changelog."
   ],
-  "outdatedProjectLink": "Taking a break — my self-development process."
+  "outdatedProjectLink": "Changelog"
 }

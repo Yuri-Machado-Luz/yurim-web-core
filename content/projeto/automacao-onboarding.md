@@ -1,6 +1,6 @@
 ---
-title: Automação de onboarding
-description: "Onboarding na IBM:  integração de 7 para 3 dias, com cerca de 1.200 processos por mês."
+title: Onboarding de 7 para 3 dias na IBM
+description: "Mapeamento do processo, automação das etapas repetitivas e documentação para a equipe. Cerca de 1.200 processos por mês na operação."
 draft: false
 status: arquivado
 order: 3
