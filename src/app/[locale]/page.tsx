@@ -110,24 +110,23 @@ export default async function HomePage({ params }: LocalePageProps) {
               </Button>
               <SocialLinks size="4xl" />
             </HeroItem>
+            <HeroItem className="-mt-2 flex flex-wrap justify-end gap-x-6 gap-y-2 sm:justify-start">
+              <a
+                href="/downloads/curriculo-yuri-machado.pdf"
+                download
+                className="text-foreground inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 hover:underline"
+              >
+                {home("cvAction")}
+              </a>
+              <Link
+                href="/contato"
+                className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm underline-offset-4 hover:underline"
+              >
+                {home("contactAction")}
+              </Link>
+            </HeroItem>
           </HeroSequence>
         </div>
-
-        <FadeIn className="mt-6 flex flex-wrap justify-end gap-x-6 gap-y-2 sm:justify-start">
-          <a
-            href="/downloads/curriculo-yuri-machado.pdf"
-            download
-            className="text-foreground inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 hover:underline"
-          >
-            {home("cvAction")}
-          </a>
-          <Link
-            href="/contato"
-            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm underline-offset-4 hover:underline"
-          >
-            {home("contactAction")}
-          </Link>
-        </FadeIn>
 
         <FadeIn className="mt-20 w-full shrink-0 pt-4 sm:mt-24 md:mt-28 lg:mt-32">
           <TechStack
@@ -223,7 +222,7 @@ export default async function HomePage({ params }: LocalePageProps) {
           <p className="text-muted-foreground max-w-xl text-base md:text-lg">
             {aboutTeaser.body}
           </p>
-          <ul className="border-border mx-auto w-full max-w-xl divide-y border-y text-left">
+          <ul className="border-border w-full max-w-xl divide-y border-y text-left">
             {facts.map((fact) => (
               <li
                 key={fact.period + fact.text}
@@ -245,7 +244,7 @@ export default async function HomePage({ params }: LocalePageProps) {
               </li>
             ))}
           </ul>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Button asChild size="lg" className="min-w-42 tracking-wide">
               <Link href="/sobre">{aboutTeaser.cta}</Link>
             </Button>

@@ -40,7 +40,6 @@ export function ProjectCard({
   index,
 }: ProjectCardProps) {
   const hasActions = Boolean(project.github || project.liveLink);
-  const hasFooter = hasActions || Boolean(project.stack?.length);
 
   return (
     <Card className={cn("relative flex h-full flex-col gap-3", className)}>
@@ -99,46 +98,44 @@ export function ProjectCard({
         ) : null}
       </CardContent>
 
-      {hasFooter ? (
-        <CardFooter className="border-border/60 relative z-10 mt-auto flex flex-col items-stretch gap-3 border-t pt-3">
-          {hasActions ? (
-            <div className="grid auto-cols-fr grid-flow-col gap-2">
-              {project.github ? (
-                <Button
-                  asChild
-                  variant="outline"
-                  size="sm"
-                  className="h-11 w-full min-w-0 gap-1.5 px-2"
+      <CardFooter className="border-border/60 relative z-10 mt-auto flex min-h-[calc(2.75rem+0.75rem+1px)] flex-col items-stretch gap-3 border-t pt-3">
+        {hasActions ? (
+          <div className="grid auto-cols-fr grid-flow-col gap-2">
+            {project.github ? (
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="h-11 w-full min-w-0 gap-1.5 px-2"
+              >
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Icon name="github" className="h-4 w-4" />
-                    {labels.github}
-                  </a>
-                </Button>
-              ) : null}
-              {project.liveLink ? (
-                <Button
-                  asChild
-                  size="sm"
-                  className="h-11 w-full min-w-0 gap-1.5 px-2"
+                  <Icon name="github" className="h-4 w-4" />
+                  {labels.github}
+                </a>
+              </Button>
+            ) : null}
+            {project.liveLink ? (
+              <Button
+                asChild
+                size="sm"
+                className="h-11 w-full min-w-0 gap-1.5 px-2"
+              >
+                <a
+                  href={project.liveLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  <a
-                    href={project.liveLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {labels.live}
-                  </a>
-                </Button>
-              ) : null}
-            </div>
-          ) : null}
-        </CardFooter>
-      ) : null}
+                  {labels.live}
+                </a>
+              </Button>
+            ) : null}
+          </div>
+        ) : null}
+      </CardFooter>
     </Card>
   );
 }
