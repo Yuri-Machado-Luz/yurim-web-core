@@ -1,3 +1,10 @@
+# [5.2.0-alpha.12](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.11...v5.2.0-alpha.12) (2026-12-17)
+
+
+### Features
+
+* copy dos projetos, stacks e animações ([036b0a1](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/036b0a13a0ad251d7d17bd28e05b144c26014208))
+
 # [5.2.0-alpha.11](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.10...v5.2.0-alpha.11) (2026-12-17)
 
 
