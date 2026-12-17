@@ -35,9 +35,7 @@ export default async function HomePage({ params }: LocalePageProps) {
     .filter((p) => p.featured)
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
     .slice(0, 6);
-  // Vitrine da home só com texto atual/representativo: fora o
-  // "Dando um tempo" e posts de stack abandonada (status desatualizado).
-  // Os posts continuam no arquivo do blog; aqui é só despromoção.
+  // Vitrine da home só com texto atual; os demais posts seguem no blog.
   const recentWriting = listPostMeta()
     .filter(
       (p) =>

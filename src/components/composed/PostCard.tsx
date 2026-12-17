@@ -26,10 +26,6 @@ type PostCardProps = {
   className?: string;
 };
 
-/**
- * Card único para todos os posts (featured ou não): mesma estrutura,
- * mesma affordance — título linkado + botão "Ver post" no rodapé.
- */
 export function PostCard({ post, labels, className }: PostCardProps) {
   return (
     <Card
