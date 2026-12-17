@@ -29,7 +29,7 @@ export function FadeIn({
     <motion.div
       initial={initial}
       whileInView={whileInView}
-      transition={{ ...transition, delay: Math.min(delay, 0.15) }}
+      transition={{ ...transition, delay: Math.min(delay, 0.9) }}
       viewport={viewport}
       {...props}
     >

@@ -2,7 +2,6 @@
   "metaTitle": "Portfólio",
   "title": "Yuri Machado Luz",
   "badge": "Desenvolvedor full-stack",
-  "description": "Sistemas web, APIs e automações.",
   "paragraph": "Consultor e desenvolvedor independente. Passagens por IBM, Cielo e Santander. Sistemas web, APIs e automações.",
   "primaryAction": "Sobre",
   "secondaryAction": "Projetos",
@@ -12,9 +11,63 @@
   "recentWritingHeading": "Publicações recentes",
   "viewAllPosts": "Ver publicações",
   "aboutTeaser": {
-    "title": "A pessoa por trás do código",
+    "title": "Sobre",
     "body": "Histórico, stack e formação: o que construí e onde atuei.",
     "cta": "Sobre mim"
   },
-  "metaDescription": "Yuri Machado Luz — desenvolvedor full-stack em São Paulo, SP. Sistemas web, APIs e automações com React, Next.js e TypeScript."
+  "metaDescription": "Yuri Machado Luz — desenvolvedor full-stack em São Paulo, SP. Sistemas web, APIs e automações com React, Next.js e TypeScript.",
+  "facts": [
+    {
+      "period": "2022–hoje",
+      "text": "Desenvolvedor full-stack autônomo"
+    },
+    {
+      "period": "2024–2025",
+      "text": "IBM, processos e automação: onboarding de 7 para 3 dias, cerca de 1.200 processos por mês"
+    },
+    {
+      "period": "2021–2022",
+      "text": "Cielo, backoffice"
+    },
+    {
+      "period": "2020–2021",
+      "text": "Santander, suporte técnico N2"
+    },
+    {
+      "period": "2020–hoje",
+      "text": "Design e redação"
+    }
+  ],
+  "stackCards": [
+    {
+      "icon": "nextjs",
+      "name": "Next.js 16",
+      "text": "App Router e Server Components neste site e nos sistemas em uso."
+    },
+    {
+      "icon": "typescript",
+      "name": "TypeScript",
+      "text": "Tipagem de ponta a ponta, do banco à interface."
+    },
+    {
+      "icon": "react",
+      "name": "React 19",
+      "text": "Interface dos sistemas e deste site."
+    },
+    {
+      "icon": "supabase",
+      "name": "Supabase",
+      "text": "PostgreSQL, Auth e RLS no sistema de inventário."
+    },
+    {
+      "icon": "python",
+      "name": "Python",
+      "text": "Automação de processo e arquivamento em massa."
+    },
+    {
+      "icon": "vercel",
+      "name": "Vercel",
+      "text": "Deploy e preview deste site e dos sistemas."
+    }
+  ]
 }

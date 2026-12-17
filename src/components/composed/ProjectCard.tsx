@@ -25,15 +25,31 @@ type ProjectCardProps = {
   project: ContentMeta;
   labels: ProjectCardLabels;
   className?: string;
+  index?: number;
 };
 
-export function ProjectCard({ project, labels, className }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  labels,
+  className,
+  index,
+}: ProjectCardProps) {
   const hasActions = Boolean(project.github || project.liveLink);
 
   return (
-    <Card className={cn("flex h-full flex-col", className)}>
+    <Card
+      className={cn(
+        "hover:border-primary/50 flex h-full flex-col transition duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+        className,
+      )}
+    >
       <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
+          {index !== undefined ? (
+            <p className="text-muted-foreground font-mono text-xs">
+              {String(index + 1).padStart(2, "0")}
+            </p>
+          ) : null}
           <Link href={project.href} className="group/title inline-block">
             <CardTitle
               className={cn(
@@ -47,7 +63,7 @@ export function ProjectCard({ project, labels, className }: ProjectCardProps) {
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
           <Badge variant="outline" className="text-xs">
-            {labels.format}
+            {project.role ?? labels.format}
           </Badge>
           {labels.status ? (
             <Badge variant="secondary" className="text-xs">
@@ -62,6 +78,11 @@ export function ProjectCard({ project, labels, className }: ProjectCardProps) {
           <CardDescription className="text-muted-foreground line-clamp-3 text-sm">
             {project.description}
           </CardDescription>
+        ) : null}
+        {project.stack?.length ? (
+          <p className="text-muted-foreground mt-3 font-mono text-xs">
+            {project.stack.join(" · ")}
+          </p>
         ) : null}
       </CardContent>
 

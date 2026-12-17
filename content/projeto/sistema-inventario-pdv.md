@@ -1,29 +1,28 @@
 ---
 title: Sistema de inventário e PDV
-description: "Sistema interno de estoque e vendas para uma loja. Em uso desde 2026."
+description: "Estoque e vendas de uma loja, com custo de brinde e custo pendente tratados à parte. Em uso desde 2026."
 draft: false
 status: ativo
 order: 2
 featured: true
+role: sistema interno
+stack: ["Next.js", "TypeScript", "Supabase", "Vercel"]
 pubDate: 2026-12-16
 updatedAt: 2026-12-16
 ---
 
-Sistema interno de inventário e ponto de venda. Nome e dados da loja omitidos.
+Sistema interno de inventário e ponto de venda para uma loja. Nome e dados omitidos. Em uso desde 2026, principalmente no celular.
 
 ## O problema
 
-Produtos, estoque e vendas eram controlados sem sistema próprio. O custo nem sempre é conhecido na hora da venda: item de brinde, custo que só aparece depois. Custo desconhecido tratado como zero distorce o relatório de margem.
+Estoque e vendas sem sistema próprio. O custo nem sempre é conhecido na hora da venda: item de brinde, custo que só aparece depois. Tratar custo desconhecido como zero distorce a margem.
 
-## Como funciona
+## Decisões
 
-- Cadastro de produtos com custo e preço de venda
-- Estados de custo: definido, brinde, pendente
-- Venda baixa o estoque e registra a movimentação
-- Cancelamento devolve o estoque
-- Relatório com faturamento, custo, lucro bruto, margem e ticket médio
-- Exportação em CSV
+- Custo em três estados: definido, brinde, pendente. O relatório separa o que ainda não tem custo.
+- Venda baixa o estoque; cancelamento devolve. Toda movimentação fica registrada.
+- Relatório com faturamento, custo, lucro bruto, margem e ticket médio. Exportação em CSV.
 
 ## Stack
 
-Next.js, TypeScript, Supabase (PostgreSQL, Auth, RLS), Vercel. Uso principal no celular.
+Next.js, TypeScript, Supabase (PostgreSQL, Auth, RLS), Vercel.

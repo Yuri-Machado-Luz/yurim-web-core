@@ -105,6 +105,11 @@ export default async function BlogPostPage({ params }: PageProps) {
         {statusKey ? (
           <Badge variant="destructive">{shared(`status.${statusKey}`)}</Badge>
         ) : null}
+        {post.stack?.length ? (
+          <p className="text-muted-foreground font-mono text-xs">
+            {post.stack.join(" · ")}
+          </p>
+        ) : null}
         {post.pubDate ? (
           <time
             className="text-muted-foreground text-sm"

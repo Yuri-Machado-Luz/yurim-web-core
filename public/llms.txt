@@ -1,0 +1,17 @@
+# Yuri Machado Luz
+
+Desenvolvedor full-stack em São Paulo, Brasil. Sistemas web, APIs e automações.
+Site: https://www.yurimachado.dev.br
+GitHub: https://github.com/Yuri-Machado-Luz
+LinkedIn: https://www.linkedin.com/in/yurimachadoluz
+
+## Stack
+
+Next.js 16, TypeScript, React 19, Supabase, Python, Vercel.
+
+## Projetos
+
+- Meu portfólio: este site. Portfólio, blog e projetos num app Next.js só.
+- Sistema de inventário e PDV: estoque e vendas de uma loja, em uso desde 2026.
+- Automação de onboarding: integração de 7 para 3 dias em operação de BPO.
+- Hotkey Combo Maker: atalhos de teclado no Windows com AutoHotkey v2.

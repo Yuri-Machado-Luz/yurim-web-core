@@ -52,6 +52,7 @@ export default async function ProjectsPage({ params }: LocalePageProps) {
             return (
               <StaggerItem key={project.slug} index={index} className="h-full">
                 <ProjectCard
+                  index={index}
                   project={project}
                   labels={{
                     format: shared("formats.projeto"),

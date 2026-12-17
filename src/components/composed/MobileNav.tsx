@@ -1,6 +1,7 @@
 "use client";
 
 import { MenuIcon } from "lucide-react";
+import { motion } from "motion/react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -44,17 +45,24 @@ export function MobileNav({ items, openLabel, closeLabel }: MobileNavProps) {
           <SheetTitle className="sr-only">{openLabel}</SheetTitle>
         </SheetHeader>
         <nav className="flex flex-col gap-1 px-4 py-5">
-          {items.map((item) => (
-            <SheetClose key={item.href} asChild>
-              <NavLink
-                item={item}
-                className={
-                  item.isContact
-                    ? "mt-3 min-h-11 w-full justify-center"
-                    : "hover:bg-muted/60 min-h-11 w-full justify-center rounded-lg px-3 py-2.5 text-base after:hidden"
-                }
-              />
-            </SheetClose>
+          {items.map((item, index) => (
+            <motion.div
+              key={item.href}
+              initial={{ x: 16 }}
+              animate={{ x: 0 }}
+              transition={{ delay: 0.05 + index * 0.04, duration: 0.25 }}
+            >
+              <SheetClose asChild>
+                <NavLink
+                  item={item}
+                  className={
+                    item.isContact
+                      ? "mt-3 min-h-11 w-full justify-center"
+                      : "hover:bg-muted/60 min-h-11 w-full justify-center rounded-lg px-3 py-2.5 text-base after:hidden"
+                  }
+                />
+              </SheetClose>
+            </motion.div>
           ))}
         </nav>
         <span className="sr-only">{closeLabel}</span>

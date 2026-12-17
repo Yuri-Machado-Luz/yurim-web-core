@@ -12,6 +12,7 @@ import {
   setRequestLocale,
 } from "next-intl/server";
 
+import { MotionProvider } from "@/components/composed/motion/MotionProvider";
 import { PageShell } from "@/components/composed/PageShell";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
@@ -110,7 +111,9 @@ export default async function LocaleLayout({
           >
             {shared("navigation.skipToContent")}
           </a>
-          <PageShell>{children}</PageShell>
+          <MotionProvider>
+            <PageShell>{children}</PageShell>
+          </MotionProvider>
         </NextIntlClientProvider>
         <Analytics />
         <SpeedInsights />
