@@ -13,7 +13,7 @@
   "aboutTeaser": {
     "title": "About",
     "body": "Background, stack, and education: what I built and where I worked.",
-    "cta": "About me"
+    "cta": "View background"
   },
   "metaDescription": "Yuri Machado Luz — full-stack developer in São Paulo, Brazil. Web systems, APIs, and automations with React, Next.js, and TypeScript.",
   "facts": [

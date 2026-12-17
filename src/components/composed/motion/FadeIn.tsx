@@ -3,7 +3,7 @@
 import { motion, useReducedMotion, type HTMLMotionProps } from "motion/react";
 import type { ComponentProps, ReactNode } from "react";
 
-import { easeOut, viewportOnce } from "@/lib/motion";
+import { springReveal, viewportOnce } from "@/lib/motion";
 
 type FadeInProps = HTMLMotionProps<"div"> & {
   children: ReactNode;
@@ -13,9 +13,9 @@ type FadeInProps = HTMLMotionProps<"div"> & {
 export function FadeIn({
   children,
   delay = 0,
-  initial = { y: 14 },
-  whileInView = { y: 0 },
-  transition = easeOut,
+  initial = { y: 20, opacity: 0 },
+  whileInView = { y: 0, opacity: 1 },
+  transition = springReveal,
   viewport = viewportOnce,
   ...props
 }: FadeInProps) {

@@ -12,6 +12,14 @@ export const springSoft: Transition = {
   mass: 0.6,
 };
 
+// Reveal único, sem retorno: spring macio, sem overshoot visível.
+export const springReveal: Transition = {
+  type: "spring",
+  stiffness: 160,
+  damping: 24,
+  mass: 0.8,
+};
+
 export const fadeUpVariants: Variants = {
   hidden: { y: 14 },
   visible: { y: 0 },
@@ -36,7 +44,7 @@ export const staggerContainer: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.04,
+      staggerChildren: 0.06,
       delayChildren: 0,
     },
   },
@@ -62,7 +70,7 @@ export const heroWordItem: Variants = {
 
 export const viewportOnce = {
   once: true,
-  margin: "-10%" as const,
+  margin: "-5%" as const,
 };
 
 export function staggerDelay(index: number, base = 0.04) {

@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
-import { easeOut, staggerDelay, viewportOnce } from "@/lib/motion";
+import { springReveal, staggerDelay, viewportOnce } from "@/lib/motion";
 
 type StaggerItemProps = {
   children: ReactNode;
@@ -48,8 +48,8 @@ export function StaggerItem({
       <Comp
         className={className}
         variants={{
-          hidden: { y: 12 },
-          visible: { y: 0, transition: easeOut },
+          hidden: { y: 20, opacity: 0 },
+          visible: { y: 0, opacity: 1, transition: springReveal },
         }}
       >
         {children}
@@ -60,10 +60,10 @@ export function StaggerItem({
   return (
     <Comp
       className={className}
-      initial={{ y: 12 }}
-      whileInView={{ y: 0 }}
+      initial={{ y: 20, opacity: 0 }}
+      whileInView={{ y: 0, opacity: 1 }}
       viewport={viewportOnce}
-      transition={{ ...easeOut, delay: staggerDelay(index) }}
+      transition={{ ...springReveal, delay: staggerDelay(index) }}
     >
       {children}
     </Comp>
