@@ -1,3 +1,15 @@
+# [5.2.0-alpha.23](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.22...v5.2.0-alpha.23) (2026-12-17)
+
+
+### Bug Fixes
+
+* cards, sobre e footer ([b62d825](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/b62d8254a631fd20941f8316470c1f533354a62b))
+
+
+### Features
+
+* imagem da demonstração no case ([184f220](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/184f220dc75ba1dbfaf3a6cecc5761aa31047039))
+
 # [5.2.0-alpha.22](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.21...v5.2.0-alpha.22) (2026-12-17)
 
 
