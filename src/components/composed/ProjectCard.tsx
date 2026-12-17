@@ -43,8 +43,8 @@ export function ProjectCard({
   const hasFooter = hasActions || Boolean(project.stack?.length);
 
   return (
-    <Card className={cn("relative flex h-full flex-col", className)}>
-      <CardHeader className="flex flex-col items-start gap-2.5">
+    <Card className={cn("relative flex h-full flex-col gap-3", className)}>
+      <CardHeader className="flex flex-col items-start gap-3">
         <div className="w-full min-w-0">
           {index !== undefined ? (
             <p className="text-muted-foreground font-mono text-xs">
@@ -84,6 +84,11 @@ export function ProjectCard({
             </Badge>
           ) : null}
         </div>
+        {project.stack?.length ? (
+          <p className="text-muted-foreground font-mono text-xs">
+            {project.stack.join(" · ")}
+          </p>
+        ) : null}
       </CardHeader>
 
       <CardContent className="flex-1">
@@ -95,7 +100,7 @@ export function ProjectCard({
       </CardContent>
 
       {hasFooter ? (
-        <CardFooter className="border-border/60 relative z-10 mt-auto flex flex-col items-stretch gap-3 border-t pt-4">
+        <CardFooter className="border-border/60 relative z-10 mt-auto flex flex-col items-stretch gap-3 border-t pt-3">
           {project.stack?.length ? (
             <p className="text-muted-foreground font-mono text-xs">
               {project.stack.join(" · ")}
@@ -116,9 +121,7 @@ export function ProjectCard({
                     rel="noopener noreferrer"
                   >
                     <Icon name="github" className="h-4 w-4" />
-                    {project.demoLinks && labels.githubDemo
-                      ? labels.githubDemo
-                      : labels.github}
+                    {labels.github}
                   </a>
                 </Button>
               ) : null}
@@ -129,9 +132,7 @@ export function ProjectCard({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {project.demoLinks && labels.liveDemo
-                      ? labels.liveDemo
-                      : labels.live}
+                    {labels.live}
                   </a>
                 </Button>
               ) : null}

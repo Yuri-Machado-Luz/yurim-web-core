@@ -223,7 +223,7 @@ export default async function HomePage({ params }: LocalePageProps) {
           <p className="text-muted-foreground max-w-xl text-base md:text-lg">
             {aboutTeaser.body}
           </p>
-          <ul className="border-border w-full max-w-xl divide-y border-y text-left">
+          <ul className="border-border mx-auto w-full max-w-xl divide-y border-y text-left">
             {facts.map((fact) => (
               <li
                 key={fact.period + fact.text}
@@ -245,7 +245,7 @@ export default async function HomePage({ params }: LocalePageProps) {
               </li>
             ))}
           </ul>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
             <Button asChild size="lg" className="min-w-42 tracking-wide">
               <Link href="/sobre">{aboutTeaser.cta}</Link>
             </Button>
