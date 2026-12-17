@@ -204,7 +204,10 @@ export default async function HomePage({ params }: LocalePageProps) {
         </p>
         <ul className="border-border w-full max-w-xl divide-y border-y text-left">
           {facts.map((fact) => (
-            <li key={fact.period + fact.text} className="flex gap-4 py-2 text-sm">
+            <li
+              key={fact.period + fact.text}
+              className="flex gap-4 py-2 text-sm"
+            >
               <span className="text-muted-foreground w-24 shrink-0 font-mono text-xs leading-5">
                 {fact.period}
               </span>

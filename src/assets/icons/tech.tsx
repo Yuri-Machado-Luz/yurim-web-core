@@ -265,10 +265,14 @@ export function NextjsIcon(props: IconProps) {
   );
 }
 
-
 export function SupabaseIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}
+    >
       <path d="M21.4 8.3c.1-.2 0-.4-.1-.6-.1-.1-.3-.2-.5-.2H12l4.9-6.1c.1-.2.1-.4 0-.6-.1-.2-.3-.3-.5-.3-.2 0-.4.1-.5.3L2.6 15.7c-.1.2-.1.4 0 .6.1.2.3.3.5.3H12l-4.9 6.1c-.1.2-.1.4 0 .6.1.2.3.3.5.3.2 0 .4-.1.5-.3L21.4 8.3z" />
     </svg>
   );
@@ -276,7 +280,12 @@ export function SupabaseIcon(props: IconProps) {
 
 export function VercelIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}
+    >
       <path d="M12 2.5 23 21H1L12 2.5z" />
     </svg>
   );

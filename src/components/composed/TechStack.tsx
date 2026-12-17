@@ -23,7 +23,7 @@ export function TechStack({
       ref={listRef}
       aria-label="Tech stack"
       className={cn(
-        "flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        "flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto pb-3 [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden",
         "cursor-grab active:cursor-grabbing",
         className,
       )}

@@ -51,7 +51,11 @@ export function ProjectCard({
               {String(index + 1).padStart(2, "0")}
             </p>
           ) : null}
-          <Link href={project.href} className="group/title inline-block after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-offset-2" aria-label={project.title}>
+          <Link
+            href={project.href}
+            className="group/title focus-visible:after:ring-ring inline-block after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-offset-2"
+            aria-label={project.title}
+          >
             <CardTitle
               className={cn(
                 "text-xl font-semibold tracking-tight",
