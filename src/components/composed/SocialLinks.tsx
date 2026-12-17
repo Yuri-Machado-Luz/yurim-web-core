@@ -17,7 +17,9 @@ export function SocialLinks({
   className,
   showLabels = false,
 }: SocialLinksProps) {
-  const iconClass = size === "sm" ? "size-3.5" : "h-6 w-6";
+  const iconClass =
+    (size === "sm" ? "size-3.5" : "h-6 w-6") +
+    " transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:scale-100";
 
   return (
     <nav className={cn("flex flex-wrap gap-3", className)} aria-label="Social">
@@ -26,7 +28,9 @@ export function SocialLinks({
         variant="outline"
         size={size}
         className={
-          size === "sm" ? "min-h-11 min-w-11" : "h-11 px-4 sm:h-14 sm:px-5"
+          size === "sm"
+            ? "group min-h-11 min-w-11"
+            : "group h-11 px-4 sm:h-14 sm:px-5"
         }
       >
         <a
@@ -44,7 +48,9 @@ export function SocialLinks({
         variant="outline"
         size={size}
         className={
-          size === "sm" ? "min-h-11 min-w-11" : "h-11 px-4 sm:h-14 sm:px-5"
+          size === "sm"
+            ? "group min-h-11 min-w-11"
+            : "group h-11 px-4 sm:h-14 sm:px-5"
         }
       >
         <a
@@ -63,7 +69,9 @@ export function SocialLinks({
           variant="outline"
           size={size}
           className={
-            size === "sm" ? "min-h-11 min-w-11" : "h-11 px-4 sm:h-14 sm:px-5"
+            size === "sm"
+              ? "group min-h-11 min-w-11"
+              : "group h-11 px-4 sm:h-14 sm:px-5"
           }
         >
           <a href={`mailto:${SITE.social.email}`} aria-label="E-mail">

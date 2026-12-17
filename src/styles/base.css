@@ -28,7 +28,7 @@
   }
 
   html {
-    @apply scroll-smooth font-sans;
+    @apply font-sans motion-safe:scroll-smooth;
     /* Âncoras e foco por teclado param abaixo do header sticky. */
     scroll-padding-top: calc(var(--navbar-height) + 1rem);
     color-scheme: dark;

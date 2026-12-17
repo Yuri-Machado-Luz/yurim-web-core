@@ -9,12 +9,15 @@ type StaggerGroupProps = {
   children: ReactNode;
   className?: string;
   as?: "div" | "ul" | "section";
+  /** Atraso extra além da cascata padrão de 0,08s. */
+  delay?: number;
 };
 
 export function StaggerGroup({
   children,
   className,
   as = "div",
+  delay = 0,
 }: StaggerGroupProps) {
   const reduceMotion = useReducedMotion();
   const Comp =
@@ -28,7 +31,19 @@ export function StaggerGroup({
   return (
     <Comp
       className={className}
-      variants={staggerContainer}
+      variants={
+        delay === 0
+          ? staggerContainer
+          : {
+              hidden: {},
+              visible: {
+                transition: {
+                  staggerChildren: 0.08,
+                  delayChildren: 0.08 + delay,
+                },
+              },
+            }
+      }
       initial="hidden"
       whileInView="visible"
       viewport={viewportOnce}

@@ -12,7 +12,7 @@ const badgeVariants = cva(
     "border border-transparent px-2.5 py-0 text-center",
     // #endregion
     // #region Tipografia e Transições
-    "text-xs font-medium whitespace-nowrap transition-all",
+    "text-xs font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-300 ease-out motion-reduce:transition-none",
     // #endregion
     // #region Estados de Foco
     "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring",

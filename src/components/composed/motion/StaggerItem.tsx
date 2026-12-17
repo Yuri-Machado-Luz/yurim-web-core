@@ -63,7 +63,7 @@ export function StaggerItem({
       initial={{ y: 36, opacity: 0 }}
       whileInView={{ y: 0, opacity: 1 }}
       viewport={viewportOnce}
-      transition={{ ...springReveal, delay: staggerDelay(index) }}
+      transition={{ ...springReveal, delay: 0.08 + staggerDelay(index) }}
     >
       {children}
     </Comp>

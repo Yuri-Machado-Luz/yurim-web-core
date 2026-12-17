@@ -1,6 +1,6 @@
 ---
-title: Sistema de inventário e PDV
-description: "Estoque e vendas de uma loja, com custo de brinde e custo pendente tratados à parte. Em uso desde 2026."
+title: Estoque e vendas da loja num sistema só
+description: "Custo de brinde e custo pendente tratados à parte, para a margem não sair distorcida. Em uso todo dia desde 2026."
 draft: false
 status: ativo
 order: 2

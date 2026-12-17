@@ -41,12 +41,7 @@ export function ProjectCard({
   const hasFooter = hasActions || Boolean(project.stack?.length);
 
   return (
-    <Card
-      className={cn(
-        "hover:border-primary/50 relative flex h-full flex-col transition duration-300 ease-out hover:-translate-y-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
-        className,
-      )}
-    >
+    <Card className={cn("relative flex h-full flex-col", className)}>
       <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
           {index !== undefined ? (
@@ -62,7 +57,7 @@ export function ProjectCard({
             <CardTitle
               className={cn(
                 "text-xl font-semibold tracking-tight",
-                "text-foreground group-hover/title:text-primary-text transition-colors duration-300 ease-out",
+                "text-foreground group-hover/card:text-primary-text transition-colors duration-300 ease-out",
               )}
             >
               {project.title}

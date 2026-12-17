@@ -1,7 +1,8 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { LoaderCircle } from "lucide-react";
+import { CheckCircle2, LoaderCircle, TriangleAlert } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -24,6 +25,7 @@ import {
   type ContactFormValues,
   type ContactType,
 } from "@/lib/contact-schema";
+import { easeOut, staggerDelay } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 export { CONTACT_TYPES };
@@ -58,6 +60,7 @@ export function ContactForm({
   compact = false,
   defaultType = "other",
 }: ContactFormProps) {
+  const reduceMotion = useReducedMotion();
   const [sent, setSent] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -103,6 +106,16 @@ export function ContactForm({
 
   const itemClass = compact ? "gap-1.5" : "pb-2";
 
+  // Entrada escalonada dos campos, uma vez só.
+  const fieldMotion = (index: number) =>
+    reduceMotion
+      ? {}
+      : {
+          initial: { y: 16, opacity: 0 },
+          animate: { y: 0, opacity: 1 },
+          transition: { ...easeOut, duration: 0.4, delay: staggerDelay(index) },
+        };
+
   return (
     <Form {...form}>
       <form
@@ -127,113 +140,121 @@ export function ContactForm({
           )}
         />
 
-        <FormField
-          control={form.control}
-          name="type"
-          render={({ field }) => (
-            <FormItem className={itemClass}>
-              <FormLabel>
-                {labels.type}
-                <span aria-hidden="true" className="text-primary-text">
-                  *
-                </span>
-              </FormLabel>
-              <FormControl>
-                <select
-                  required
-                  {...field}
-                  className="bg-input/50 border-input focus-visible:border-ring focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-destructive h-11 w-full min-w-0 rounded-3xl border px-3 py-1 text-base transition-[color,box-shadow,background-color] outline-none focus-visible:ring-3 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-3 md:text-sm [&>option]:bg-neutral-900"
-                >
-                  {CONTACT_TYPES.map((type) => (
-                    <option key={type} value={type}>
-                      {labels.typeOptions[type]}
-                    </option>
-                  ))}
-                </select>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <motion.div {...fieldMotion(0)}>
+          <FormField
+            control={form.control}
+            name="type"
+            render={({ field }) => (
+              <FormItem className={itemClass}>
+                <FormLabel>
+                  {labels.type}
+                  <span aria-hidden="true" className="text-primary-text">
+                    *
+                  </span>
+                </FormLabel>
+                <FormControl>
+                  <select
+                    required
+                    {...field}
+                    className="bg-input/50 border-input focus-visible:border-ring focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-destructive h-11 w-full min-w-0 rounded-3xl border px-3 py-1 text-base transition-[color,box-shadow,background-color] outline-none focus-visible:ring-3 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-3 md:text-sm [&>option]:bg-neutral-900"
+                  >
+                    {CONTACT_TYPES.map((type) => (
+                      <option key={type} value={type}>
+                        {labels.typeOptions[type]}
+                      </option>
+                    ))}
+                  </select>
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </motion.div>
 
-        <FormField
-          control={form.control}
-          name="name"
-          render={({ field }) => (
-            <FormItem className={itemClass}>
-              <FormLabel>
-                {labels.name}
-                <span aria-hidden="true" className="text-primary-text">
-                  *
-                </span>
-              </FormLabel>
-              <FormControl>
-                <Input
-                  required
-                  autoComplete="name"
-                  maxLength={CONTACT_LIMITS.name.max}
-                  className="h-11 w-full"
-                  placeholder={labels.namePlaceholder}
-                  {...field}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <motion.div {...fieldMotion(1)}>
+          <FormField
+            control={form.control}
+            name="name"
+            render={({ field }) => (
+              <FormItem className={itemClass}>
+                <FormLabel>
+                  {labels.name}
+                  <span aria-hidden="true" className="text-primary-text">
+                    *
+                  </span>
+                </FormLabel>
+                <FormControl>
+                  <Input
+                    required
+                    autoComplete="name"
+                    maxLength={CONTACT_LIMITS.name.max}
+                    className="h-11 w-full"
+                    placeholder={labels.namePlaceholder}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </motion.div>
 
-        <FormField
-          control={form.control}
-          name="email"
-          render={({ field }) => (
-            <FormItem className={itemClass}>
-              <FormLabel>
-                {labels.email}
-                <span aria-hidden="true" className="text-primary-text">
-                  *
-                </span>
-              </FormLabel>
-              <FormControl>
-                <Input
-                  required
-                  type="email"
-                  autoComplete="email"
-                  maxLength={CONTACT_LIMITS.email.max}
-                  className="h-11 w-full"
-                  placeholder={labels.emailPlaceholder}
-                  {...field}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <motion.div {...fieldMotion(2)}>
+          <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => (
+              <FormItem className={itemClass}>
+                <FormLabel>
+                  {labels.email}
+                  <span aria-hidden="true" className="text-primary-text">
+                    *
+                  </span>
+                </FormLabel>
+                <FormControl>
+                  <Input
+                    required
+                    type="email"
+                    autoComplete="email"
+                    maxLength={CONTACT_LIMITS.email.max}
+                    className="h-11 w-full"
+                    placeholder={labels.emailPlaceholder}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </motion.div>
 
-        <FormField
-          control={form.control}
-          name="message"
-          render={({ field }) => (
-            <FormItem className={itemClass}>
-              <FormLabel>
-                {labels.message}
-                <span aria-hidden="true" className="text-primary-text">
-                  *
-                </span>
-              </FormLabel>
-              <FormControl>
-                <Textarea
-                  required
-                  rows={compact ? 4 : 5}
-                  maxLength={CONTACT_LIMITS.message.max}
-                  className={cn("w-full", compact && "min-h-24")}
-                  placeholder={labels.messagePlaceholder}
-                  {...field}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <motion.div {...fieldMotion(3)}>
+          <FormField
+            control={form.control}
+            name="message"
+            render={({ field }) => (
+              <FormItem className={itemClass}>
+                <FormLabel>
+                  {labels.message}
+                  <span aria-hidden="true" className="text-primary-text">
+                    *
+                  </span>
+                </FormLabel>
+                <FormControl>
+                  <Textarea
+                    required
+                    rows={compact ? 4 : 5}
+                    maxLength={CONTACT_LIMITS.message.max}
+                    className={cn("w-full", compact && "min-h-24")}
+                    placeholder={labels.messagePlaceholder}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </motion.div>
 
         <Button
           type="submit"
@@ -249,23 +270,35 @@ export function ContactForm({
           {labels.submit}
         </Button>
 
-        {sent ? (
-          <p
-            role="status"
-            className="text-foreground text-center text-sm font-medium"
-          >
-            {labels.success}
-          </p>
-        ) : null}
-
-        {failed ? (
-          <p
-            role="alert"
-            className="text-destructive text-center text-sm font-medium"
-          >
-            {labels.error}
-          </p>
-        ) : null}
+        <AnimatePresence mode="wait">
+          {sent ? (
+            <motion.p
+              key="sent"
+              role="status"
+              className="text-foreground flex items-center justify-center gap-2 text-center text-sm font-medium"
+              initial={reduceMotion ? false : { y: 8, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: -8, opacity: 0 }}
+              transition={easeOut}
+            >
+              <CheckCircle2 className="text-primary-text size-4" aria-hidden />
+              {labels.success}
+            </motion.p>
+          ) : failed ? (
+            <motion.p
+              key="failed"
+              role="alert"
+              className="text-destructive flex items-center justify-center gap-2 text-center text-sm font-medium"
+              initial={reduceMotion ? false : { y: 8, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: -8, opacity: 0 }}
+              transition={easeOut}
+            >
+              <TriangleAlert className="size-4" aria-hidden />
+              {labels.error}
+            </motion.p>
+          ) : null}
+        </AnimatePresence>
 
         {labels.privacy ? (
           <p className="text-muted-foreground text-center text-xs leading-relaxed">

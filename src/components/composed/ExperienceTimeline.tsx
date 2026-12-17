@@ -1,12 +1,20 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
+import { useEffect, useRef, useState } from "react";
 
 import {
-  springReveal,
   fadeLeftVariants,
   fadeRightVariants,
+  springReveal,
+  springScroll,
 } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -20,14 +28,6 @@ export type ExperienceItem = {
 type ExperienceTimelineProps = {
   items: ExperienceItem[];
 };
-
-/** Viewport lock line — ball sits where this crosses the spine. */
-const LOCK_RATIO = 0.5;
-const LAST_LOCK_SLACK = 0.22;
-
-function clamp(n: number, min: number, max: number) {
-  return Math.min(max, Math.max(min, n));
-}
 
 function ExperienceCard({
   item,
@@ -77,84 +77,63 @@ function ExperienceCard({
 
 export function ExperienceTimeline({ items }: ExperienceTimelineProps) {
   const reduceMotion = useReducedMotion();
-  const spineRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
-  const frameRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [progress, setProgress] = useState(0);
 
-  const sampleScroll = useCallback(() => {
-    const count = items.length;
-    if (count === 0) return;
+  // Progresso da espinha preso ao meio da tela, suavizado com spring.
+  // Sem amostragem manual de scroll: a bolinha acompanha a linha,
+  // sem drift em relação a ela.
+  const { scrollYProgress } = useScroll({
+    target: rootRef,
+    offset: ["start center", "end center"],
+  });
+  const progress = useSpring(scrollYProgress, springScroll);
+  const ballTop = useTransform(progress, (value) => `${value * 100}%`);
 
-    const lockY = window.innerHeight * LOCK_RATIO;
-    const lastSlack = window.innerHeight * LAST_LOCK_SLACK;
+  useMotionValueEvent(progress, "change", (value) => {
+    if (items.length === 0) return;
+    const next = Math.min(items.length - 1, Math.floor(value * items.length));
+    setActiveIndex((prev) => (prev === next ? prev : next));
+  });
 
-    const spine = spineRef.current;
-    if (spine) {
-      const rect = spine.getBoundingClientRect();
-      if (rect.height > 0) {
-        setProgress(clamp((lockY - rect.top) / rect.height, 0, 1));
-      }
-    }
-
-    let nextActive = 0;
-    for (let i = 0; i < count; i++) {
-      const el = itemRefs.current[i];
-      if (!el) continue;
-      const top = el.getBoundingClientRect().top;
-      const slack = i === count - 1 ? lastSlack : 12;
-      if (top <= lockY + slack) nextActive = i;
-    }
-    setActiveIndex((prev) => (prev === nextActive ? prev : nextActive));
-  }, [items.length]);
-
+  // Último card ativa quando entra na tela, mesmo com a espinha
+  // ainda curta em relação ao fim da lista.
   useEffect(() => {
     if (reduceMotion) return;
-
-    const onScroll = () => {
-      if (frameRef.current) return;
-      frameRef.current = window.requestAnimationFrame(() => {
-        frameRef.current = 0;
-        sampleScroll();
-      });
-    };
-
-    sampleScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-
-    return () => {
-      if (frameRef.current) window.cancelAnimationFrame(frameRef.current);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [reduceMotion, sampleScroll]);
-
-  const lineScale = reduceMotion ? 1 : progress;
+    const last = itemRefs.current[items.length - 1];
+    if (!last) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setActiveIndex(items.length - 1);
+      },
+      { rootMargin: "-40% 0px -40% 0px" },
+    );
+    observer.observe(last);
+    return () => observer.disconnect();
+  }, [items.length, reduceMotion]);
 
   return (
-    <div className="relative flex flex-col gap-14 md:gap-20">
+    <div ref={rootRef} className="relative flex flex-col gap-14 md:gap-20">
       <div
-        ref={spineRef}
         className="pointer-events-none absolute top-4 bottom-4 left-[0.6875rem] w-3 -translate-x-[5px] md:left-1/2 md:-translate-x-1.5"
         aria-hidden
       >
         <div className="absolute inset-y-0 left-1/2 w-px -translate-x-px overflow-hidden">
-          <div
+          <motion.div
             className={cn(
               "bg-primary absolute inset-0 origin-top",
               "shadow-[0_0_14px_color-mix(in_srgb,var(--primary)_50%,transparent)]",
             )}
-            style={{ transform: `scaleY(${lineScale})` }}
+            style={{ scaleY: reduceMotion ? 1 : progress }}
           />
         </div>
-        <span
+        <motion.span
           className={cn(
             "bg-primary absolute left-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full",
             "shadow-[0_0_16px_color-mix(in_srgb,var(--primary)_60%,transparent)]",
           )}
-          style={{ top: `${lineScale * 100}%` }}
+          style={{ top: reduceMotion ? "100%" : ballTop }}
         />
       </div>
 

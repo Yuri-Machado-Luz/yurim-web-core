@@ -1,10 +1,9 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
 
 import { Link } from "@/i18n/navigation";
-import { springReveal } from "@/lib/motion";
+import { springReveal, staggerDelay } from "@/lib/motion";
 import { formatDate } from "@/lib/date";
 import { cn } from "@/lib/utils";
 
@@ -48,16 +47,16 @@ export function RecentWritingList({
         </Link>
       </div>
       <ul className="flex flex-col gap-2">
-        {posts.map((post) => {
+        {posts.map((post, index) => {
           const isFeatured = Boolean(post.featured);
           const body = (
             <Link
               href={post.href}
               className={cn(
-                "group flex transition-[border-color,background-color,color] duration-300 ease-out",
+                "group flex transition-[transform,border-color,background-color,color] duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
                 isFeatured
-                  ? "surface-glass card-glow-subtle border-primary/40 hover:border-primary/60 flex-col gap-3 rounded-2xl border px-5 py-5 sm:flex-row sm:items-end sm:justify-between"
-                  : "border-border/40 bg-card/30 hover:border-primary/35 items-baseline justify-between gap-4 rounded-xl border px-4 py-3 backdrop-blur-sm",
+                  ? "surface-glass card-glow-subtle border-primary/40 hover:border-primary/50 flex-col gap-3 rounded-2xl border px-5 py-5 sm:flex-row sm:items-end sm:justify-between"
+                  : "border-border/40 bg-card/30 hover:border-primary/50 items-baseline justify-between gap-4 rounded-xl border px-4 py-3 backdrop-blur-sm",
               )}
             >
               <div className="flex min-w-0 flex-col gap-2">
@@ -97,7 +96,10 @@ export function RecentWritingList({
               initial={{ y: 24, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={springReveal}
+              transition={{
+                ...springReveal,
+                delay: 0.08 + staggerDelay(index),
+              }}
             >
               {body}
             </motion.li>
@@ -105,30 +107,5 @@ export function RecentWritingList({
         })}
       </ul>
     </div>
-  );
-}
-
-type SectionShellProps = {
-  children: ReactNode;
-  className?: string;
-};
-
-export function MotionSection({ children, className }: SectionShellProps) {
-  const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    return <section className={className}>{children}</section>;
-  }
-
-  return (
-    <motion.section
-      className={className}
-      initial={{ y: 28, opacity: 0 }}
-      whileInView={{ y: 0, opacity: 1 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={springReveal}
-    >
-      {children}
-    </motion.section>
   );
 }
