@@ -1,3 +1,10 @@
+# [5.2.0-alpha.13](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.12...v5.2.0-alpha.13) (2026-12-17)
+
+
+### Bug Fixes
+
+* aviso de dados do formulário ([3974b79](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/3974b79d38d43b3bf51cebabc538877144eefeea))
+
 # [5.2.0-alpha.12](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.11...v5.2.0-alpha.12) (2026-12-17)
 
 
