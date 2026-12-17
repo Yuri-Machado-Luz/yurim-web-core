@@ -3,9 +3,10 @@
   "metaTitle": "Sobre",
   "description": "Desenvolvedor full-stack · Processos e automação · São Paulo, Brasil",
   "bio": [
-    "Desenvolvedor full-stack autônomo desde jul/2022. Entrego sites institucionais, portfólios, e-commerces, landing pages, sistemas internos e integrações.",
-    "Minha trajetória junta operações e tecnologia. Antes do código: suporte técnico no Santander (2020–2021) e backoffice na Cielo (2021–2022). Na IBM (2024–2025), redesenhei o onboarding e reduzi o tempo de integração de 7 para 3 dias, com cerca de 1.200 processos por mês.",
-    "Design e redação desde 2020, em paralelo: identidade visual, peças gráficas e revisão acadêmica nas normas da ABNT."
+    "Sou desenvolvedor full-stack em São Paulo. No dia a dia, construo sistemas web, APIs e automações com React, Next.js, TypeScript, Node.js e Python.",
+    "Antes de viver de código, passei por processos e operações na IBM, na Cielo e no Santander. Foi aí que aprendi a mapear o processo antes de automatizar qualquer coisa.",
+    "Desde 2022 trabalho por conta própria. Hoje estudo Análise e Desenvolvimento de Sistemas, depois de oito semestres de Psicologia.",
+    "Fora do trabalho, sou de filosofia e arte. No tempo livre, faço ilustrações e escrevo poesia."
   ],
   "sections": {
     "bio": "Bio",
@@ -14,8 +15,7 @@
     "experience": "Experiência",
     "education": "Formação",
     "languages": "Idiomas",
-    "skillsAlso": "Já usei: Astro, Express, FastAPI, Pandas e Power Automate.",
-    "expanded": "Resumo"
+    "skillsAlso": "Já usei: Astro, Express, FastAPI, Pandas e Power Automate."
   },
   "ctaTitle": "Contato",
   "cta": "Entrar em contato",
@@ -28,35 +28,126 @@
     "heading": "Baixar currículo",
     "yaml": "Baixar currículo em YAML"
   },
-  "expanded": [
+  "bioMore": "Saiba mais sobre mim",
+  "bioLess": "Mostrar menos",
+  "bioLong": [
     {
-      "period": "2020–hoje",
-      "text": "Design e redação: identidade visual, peças gráficas e revisão acadêmica (ABNT)"
+      "title": "2001",
+      "paragraphs": ["Nasci em Santo André, São Paulo."]
     },
     {
-      "period": "2020–2021",
-      "text": "Santander, suporte técnico N2 a usuários internos",
-      "href": "/sobre#experiencia"
+      "title": "2004",
+      "paragraphs": [
+        "Era uma criança criativa e introvertida. Desde cedo eu gostava de conceitos abstratos, arte e música."
+      ]
     },
     {
-      "period": "2021–2022",
-      "text": "Cielo, backoffice: recebíveis, Ouvidoria e Jurídico",
-      "href": "/sobre#experiencia"
+      "title": "2005",
+      "paragraphs": ["Adotei um companheiro para a vida: meu gato, o Stitch."]
     },
     {
-      "period": "2022–hoje",
-      "text": "Desenvolvedor full-stack autônomo: sites, e-commerces, sistemas internos e integrações",
-      "href": "/projetos"
+      "title": "2008",
+      "paragraphs": [
+        "Mudei para o centro da cidade.",
+        "De 2009 a 2011 estudei em período integral, com esporte todo dia: basquete, futsal, vôlei e karatê. Eu era extremamente ativo.",
+        "Foi nessa época que descobri que adorava inglês. E que também começou minha relação com computadores."
+      ]
     },
     {
-      "period": "2024–2025",
-      "text": "IBM, processos e automação: onboarding de 7 para 3 dias",
-      "href": "/blog/automacao-onboarding"
+      "title": "2012",
+      "paragraphs": [
+        "Mudei para Cristais, em Minas Gerais. Na época, passava a maior parte do tempo em casa, pensando, desenhando ou no computador."
+      ]
     },
     {
-      "period": "2026–hoje",
-      "text": "Sistema de inventário e PDV em uso diário numa loja",
-      "href": "/blog/sistema-inventario-pdv"
+      "title": "2015",
+      "paragraphs": [
+        "Voltei para Santo André. Entre o fundamental e o médio, foram onze escolas no total. Eu mudava bastante, então acabei aprendendo cedo a chegar num lugar novo e me virar.",
+        "Música e arte me acompanham desde pequeno. Hoje toco violão, ukulele, teclado, cajón, flauta doce e bongô, entre outros."
+      ]
+    },
+    {
+      "title": "2017",
+      "paragraphs": [
+        "Fiz o ensino médio em período integral.",
+        "Fiz aulas de sertanejo universitário com minha mãe, de presente de aniversário para ela. No fim das contas, só eu aprendi. E olha que nem gosto de sertanejo universitário.",
+        "De 2018 a 2019 fiz balé e aprontei muito. Foi nessa fase que fui percebendo que vejo o mundo de um jeito um pouco diferente do convencional.",
+        "Também foram meus primeiros trabalhos voluntários, traduzindo para a TriboGamer."
+      ]
+    },
+    {
+      "title": "2020",
+      "paragraphs": [
+        "Comecei no suporte técnico do Santander, atendendo gente com problema. Foi ali que entendi como sistema grande falha na prática.",
+        "No mesmo ano entrei em Psicologia, e foi lá que aprendi a escutar antes de agir.",
+        "Também comecei a trabalhar por conta própria com design e redação: identidade visual, peças gráficas e revisão acadêmica.",
+        "E descobri a fotografia como hobby, principalmente de pássaros."
+      ]
+    },
+    {
+      "title": "2021",
+      "paragraphs": [
+        "Depois fui para o backoffice da Cielo. Processo repetitivo, volume alto, pouco espaço para erro. Aprendi a organizar aquilo que ninguém vê.",
+        "Nessa época eu desenhava muito: sketchbook e rabisco em todo lugar."
+      ]
+    },
+    {
+      "title": "2022",
+      "paragraphs": [
+        "Fui morar sozinho pela primeira vez.",
+        "Comecei a trabalhar por conta própria com desenvolvimento: sites, portfólios, sistemas internos, integrações. A parte difícil nunca foi o código, e sim entender o que a pessoa precisava antes de construir.",
+        "Foi também o ano em que meu cachorro, que ficou comigo por 17 anos, faleceu.",
+        "Na época, também fazia consultoria para relatórios acadêmicos em várias áreas, além da Psicologia."
+      ]
+    },
+    {
+      "title": "2023",
+      "paragraphs": [
+        "Me aventurei a aprender marcenaria e escultura em gesso, entre outras empreitadas artísticas.",
+        "Acabei adoecendo, por vários problemas, e precisei dar um tempo nos trabalhos de desenvolvimento."
+      ]
+    },
+    {
+      "title": "2024",
+      "paragraphs": [
+        "Minha vida virou de ponta cabeça. Interrompi a Psicologia no oitavo semestre e voltei a dividir moradia com minha mãe. Desde então, estou num processo de me reencontrar.",
+        "Entrei na IBM, em processos e automação. Redesenhei os processos de um setor inteiro, automatizei com Python o que era repetitivo e escrevi a documentação que faltava. Aprendi tudo isso no meio do caos.",
+        "Depois, voltei a trabalhar por conta própria e a aceitar projetos externos."
+      ]
+    },
+    {
+      "title": "2025",
+      "paragraphs": [
+        "Comecei Análise e Desenvolvimento de Sistemas. Eu queria a base formal daquilo que já fazia na prática.",
+        "Foi quando coloquei a primeira versão do meu portfólio no ar.",
+        "E voltei a desenhar e escrever poesia com mais frequência."
+      ]
+    },
+    {
+      "title": "2026",
+      "paragraphs": [
+        "Construí o sistema de estoque e vendas de duas lojas, os dois em uso todo dia. É o projeto que mais me ensinou, porque erro ali aparece na hora, sem margem para gambiarra.",
+        "Meu portfólio chegou à quinta geração. Eu refaço sempre que aprendo algo que muda meu jeito de construir.",
+        "O Stitch ficou comigo por 22 anos, praticamente a vida toda, e faleceu em 08 dezembro de 2026. Será um amigo que permanecerá para sempre na memória."
+      ]
+    },
+    {
+      "title": "Fora do trabalho",
+      "paragraphs": [
+        "Gosto muito de filosofia, e ainda consumo bastante conteúdo de Psicologia.",
+        "Carl Jung me marcou bastante. Volto sempre à ideia de que nenhuma árvore chega ao céu se as raízes não forem profundas.",
+        "Escrevo poesia quando algo precisa sair. Publico quase nada, embora ache que deveria.",
+        "Faço ilustrações no tempo livre. Design foi meu primeiro trabalho criativo e continua sendo o que faço sem ninguém pedir. Alguns projetos de identidade visual se perderam com o tempo, mas a experiência ficou.",
+        "Também já trabalhei com cozinha e como bartender. Gosto de cozinhar.",
+        "Falo português, inglês avançado e um pouco de espanhol e francês."
+      ]
+    },
+    {
+      "title": "Agora",
+      "paragraphs": [
+        "Estou aberto a oportunidades: tecnologia, trabalho voluntário, qualquer coisa que prenda minha atenção.",
+        "Se quiser conversar, o formulário e o e-mail estão no fim da página."
+      ]
     }
   ]
 }
