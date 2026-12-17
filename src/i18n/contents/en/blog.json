@@ -1,6 +1,6 @@
 {
   "title": "Blog",
-  "description": "Devlogs, architecture decisions, and project documentation: web systems, APIs, and automations.",
+  "description": "Notes on this site and the projects. Older texts are marked as outdated.",
   "empty": "No posts available yet.",
   "viewAll": "All",
   "filterLabel": "Filter:"

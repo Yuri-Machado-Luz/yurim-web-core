@@ -1,6 +1,6 @@
 {
   "title": "Blog",
-  "description": "Devlogs, decisões de arquitetura e documentação de projetos: sistemas web, APIs e automações.",
+  "description": "Notas sobre este site e os projetos. Textos antigos ficam marcados como desatualizados.",
   "empty": "Nenhuma publicação disponível ainda.",
   "viewAll": "Todos",
   "filterLabel": "Filtrar:"

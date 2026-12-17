@@ -18,24 +18,29 @@ export default getRequestConfig(async ({ requestLocale }) => {
     resolvedLocale = routing.defaultLocale;
   }
 
-  const [shared, home, blog, post, projects, services, about, contact, resume] =
-    await Promise.all([
-      import(`./contents/${resolvedLocale}/shared.json`).then((m) => m.default),
-      import(`./contents/${resolvedLocale}/home.json`).then((m) => m.default),
-      import(`./contents/${resolvedLocale}/blog.json`).then((m) => m.default),
-      import(`./contents/${resolvedLocale}/post.json`).then((m) => m.default),
-      import(`./contents/${resolvedLocale}/projects.json`).then(
-        (m) => m.default,
-      ),
-      import(`./contents/${resolvedLocale}/services.json`).then(
-        (m) => m.default,
-      ),
-      import(`./contents/${resolvedLocale}/about.json`).then((m) => m.default),
-      import(`./contents/${resolvedLocale}/contact.json`).then(
-        (m) => m.default,
-      ),
-      import(`./contents/${resolvedLocale}/resume.json`).then((m) => m.default),
-    ]);
+  const [
+    shared,
+    home,
+    blog,
+    post,
+    projects,
+    services,
+    about,
+    contact,
+    resume,
+    agora,
+  ] = await Promise.all([
+    import(`./contents/${resolvedLocale}/shared.json`).then((m) => m.default),
+    import(`./contents/${resolvedLocale}/home.json`).then((m) => m.default),
+    import(`./contents/${resolvedLocale}/blog.json`).then((m) => m.default),
+    import(`./contents/${resolvedLocale}/post.json`).then((m) => m.default),
+    import(`./contents/${resolvedLocale}/projects.json`).then((m) => m.default),
+    import(`./contents/${resolvedLocale}/services.json`).then((m) => m.default),
+    import(`./contents/${resolvedLocale}/about.json`).then((m) => m.default),
+    import(`./contents/${resolvedLocale}/contact.json`).then((m) => m.default),
+    import(`./contents/${resolvedLocale}/resume.json`).then((m) => m.default),
+    import(`./contents/${resolvedLocale}/agora.json`).then((m) => m.default),
+  ]);
 
   return {
     locale: resolvedLocale,
@@ -49,6 +54,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
       about,
       contact,
       resume,
+      agora,
     },
   };
 });

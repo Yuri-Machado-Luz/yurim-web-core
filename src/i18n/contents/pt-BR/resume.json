@@ -1,34 +1,36 @@
 {
   "quickFacts": [
-    "Open to Work",
+    "Procurando vaga",
     "São Paulo, Brasil",
-    "Dev independente desde 2020",
-    "Sistemas web · APIs · Automações"
+    "Autônomo desde 2022",
+    "Inglês avançado"
   ],
   "experience": [
     {
-      "role": "Freelancer",
+      "role": "Desenvolvedor full-stack",
       "company": "Autônomo",
-      "period": "Jan 2020 – Presente",
+      "period": "Jul 2022 – Presente",
       "bullets": [
-        "Desenvolvimento full-stack: portfólios, sistemas internos, integrações e automações."
+        "Sites institucionais, portfólios, e-commerces e landing pages.",
+        "Sistemas internos e integrações, incluindo inventário e PDV em uso diário numa loja."
       ]
     },
     {
-      "role": "Consultor de Processos & Atendimento",
+      "role": "Consultor de Processos",
       "company": "Clínica Natuee (MEI)",
       "period": "Dez 2025 – Abr 2026",
       "bullets": [
-        "Diagnóstico & Roadmap: mapeamento de processos e sistemas de atendimento; priorização de projetos estratégicos com escopo e impactos definidos."
+        "Mapeamento dos processos e sistemas de atendimento; migração de plataforma como ponto focal."
       ]
     },
     {
-      "role": "Assistente Administrativo Pleno",
+      "role": "Assistente Administrativo",
       "company": "IBM | BPO Decision",
       "period": "Dez 2024 – Abr 2025",
       "bullets": [
-        "Redesenho do fluxo de onboarding: tempo de integração reduzido de 7 para 3 dias (−57%), abrangendo 1.200 processos/mês.",
-        "Automação de arquivamento em massa com Python e documentação de SOPs; dashboard integrado ao sistema de gestão de tickets."
+        "Redesenho do fluxo de onboarding: tempo de integração de 7 para 3 dias (−57%), cerca de 1.200 processos por mês.",
+        "Automação de arquivamento em massa com Python; dashboard em Excel/VBA integrado ao sistema de tickets.",
+        "Migração de sistemas com validação de dados; manual de procedimentos (SOPs) da equipe."
       ]
     },
     {
@@ -37,15 +39,15 @@
       "period": "Jul 2021 – Abr 2022",
       "bullets": [
         "Processamento de recebíveis; ponto focal de Ouvidoria e Jurídico.",
-        "Automação de triagem e roteamento de e-mails com Power Automate, reduzindo SLA de tratativa."
+        "Automação da triagem e do roteamento de e-mails com Power Automate."
       ]
     },
     {
-      "role": "Analista de Suporte Técnico",
+      "role": "Analista de Suporte Técnico N2",
       "company": "Santander | BPO Atma/Liq",
-      "period": "Mai 2020 – Fev 2021",
+      "period": "Mai 2020 – Jan 2021",
       "bullets": [
-        "Suporte N2 a usuários internos; manutenção de base de dados e aplicação de protocolos de segurança da informação em contexto bancário."
+        "Suporte a usuários internos do banco; manutenção de base de dados e protocolos de segurança da informação."
       ]
     }
   ],
@@ -53,13 +55,12 @@
     {
       "degree": "Análise e Desenvolvimento de Sistemas",
       "institution": "Universidade Cidade de São Paulo",
-      "detail": "Em andamento (prev. H2/2027)"
+      "detail": "Em andamento, conclusão prevista para ago/2027"
     },
     {
       "degree": "Psicologia",
       "institution": "Universidade Nove de Julho",
-      "detail": "8 semestres concluídos, não finalizado.",
-      "description": "Transição motivada pelo desenvolvimento paralelo de projetos de software durante a graduação."
+      "detail": "8 semestres concluídos, não finalizado."
     }
   ],
   "skillCategories": [
@@ -71,29 +72,19 @@
         "TypeScript",
         "HTML / CSS",
         "Tailwind CSS",
-        "Astro",
-        "Framer Motion",
+        "Motion",
         "Figma"
       ]
     },
     {
       "label": "Backend & Dados",
-      "skills": [
-        "Node.js",
-        "Python",
-        "Express",
-        "FastAPI",
-        "PostgreSQL",
-        "Supabase",
-        "Pandas"
-      ]
+      "skills": ["Node.js", "Python", "PostgreSQL", "Supabase"]
     },
     {
       "label": "Ferramentas",
       "skills": [
         "Git",
         "CI/CD",
-        "Power Automate",
         "Linux / CLI",
         "Shell (Bash/Zsh)",
         "Vercel",

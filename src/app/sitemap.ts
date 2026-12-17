@@ -7,7 +7,13 @@ import { SITE } from "@/meta";
 // Páginas com tradução real nos dois idiomas. O blog é só em
 // português: fora do sitemap em inglês até ser traduzido, para o
 // hreflang não prometer uma tradução que não existe.
-const LOCALIZED_PATHS = ["/", "/projetos", "/sobre", "/contato"] as const;
+const LOCALIZED_PATHS = [
+  "/",
+  "/projetos",
+  "/sobre",
+  "/contato",
+  "/agora",
+] as const;
 const PT_ONLY_PATHS = ["/blog"] as const;
 
 function localizedUrl(locale: string, path: string) {

@@ -54,12 +54,19 @@ export default async function AboutPage({ params }: LocalePageProps) {
   const bio = copy.raw("bio") as string[];
   const sections = copy.raw("sections") as {
     bio: string;
+    expanded: string;
     skills: string;
     skillsLead: string;
+    skillsAlso: string;
     experience: string;
     education: string;
     languages: string;
   };
+  const expanded = copy.raw("expanded") as Array<{
+    period: string;
+    text: string;
+    href?: string;
+  }>;
   const experience = resume.raw("experience") as Array<{
     role: string;
     company: string;
@@ -156,60 +163,31 @@ export default async function AboutPage({ params }: LocalePageProps) {
       </section>
 
       <section className="flex flex-col gap-6">
-        <div>
-          <SectionHeading
-            className="font-heading text-foreground text-2xl font-semibold md:text-3xl"
-            barClassName="h-7"
-          >
-            {sections.skills}
-          </SectionHeading>
-          <FadeIn delay={0.15}>
-            <p className="text-muted-foreground mt-2">{sections.skillsLead}</p>
-          </FadeIn>
-        </div>
-        <StaggerGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {skillCategories.map((category) => (
-            <StaggerItem
-              key={category.label}
-              nested
-              as="div"
-              className="surface-glass border-border/60 flex h-full flex-col gap-4 rounded-2xl border p-6 shadow-[var(--shadow-card-subtle)]"
-            >
-              <h3 className="text-muted-foreground text-sm font-semibold tracking-wider uppercase">
-                {category.label}
-              </h3>
-              <div className="flex flex-wrap gap-1.5">
-                {category.skills.map((skill) => {
-                  const Svg = SKILL_ICONS[skill]
-                    ? techIcons[SKILL_ICONS[skill]]
-                    : null;
-                  return (
-                    <Badge
-                      key={skill}
-                      variant="outline"
-                      className="gap-1.5 text-xs"
-                    >
-                      {Svg ? (
-                        <Svg className="size-3.5" aria-hidden="true" />
-                      ) : null}
-                      {skill}
-                    </Badge>
-                  );
-                })}
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      </section>
-
-      <section className="flex flex-col gap-8">
         <SectionHeading
           className="font-heading text-foreground text-2xl font-semibold md:text-3xl"
           barClassName="h-7"
         >
-          {sections.experience}
+          {sections.expanded}
         </SectionHeading>
-        <ExperienceTimeline items={experience} />
+        <ul className="border-border w-full max-w-3xl divide-y border-y">
+          {expanded.map((fact) => (
+            <li key={fact.period + fact.text} className="flex gap-4 py-3">
+              <span className="text-muted-foreground w-24 shrink-0 font-mono text-xs leading-6">
+                {fact.period}
+              </span>
+              {fact.href ? (
+                <Link
+                  href={fact.href}
+                  className="text-foreground underline-offset-4 hover:underline"
+                >
+                  {fact.text}
+                </Link>
+              ) : (
+                <span className="text-foreground">{fact.text}</span>
+              )}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="flex flex-col gap-6">
@@ -266,6 +244,66 @@ export default async function AboutPage({ params }: LocalePageProps) {
             </StaggerItem>
           ))}
         </StaggerGroup>
+      </section>
+
+      <section className="flex flex-col gap-6">
+        <div>
+          <SectionHeading
+            className="font-heading text-foreground text-2xl font-semibold md:text-3xl"
+            barClassName="h-7"
+          >
+            {sections.skills}
+          </SectionHeading>
+          <FadeIn delay={0.15}>
+            <p className="text-muted-foreground mt-2">{sections.skillsLead}</p>
+            <p className="text-muted-foreground mt-1 text-sm">
+              {sections.skillsAlso}
+            </p>
+          </FadeIn>
+        </div>
+        <StaggerGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {skillCategories.map((category) => (
+            <StaggerItem
+              key={category.label}
+              nested
+              as="div"
+              className="surface-glass border-border/60 flex h-full flex-col gap-4 rounded-2xl border p-6 shadow-[var(--shadow-card-subtle)]"
+            >
+              <h3 className="text-muted-foreground text-sm font-semibold tracking-wider uppercase">
+                {category.label}
+              </h3>
+              <div className="flex flex-wrap gap-1.5">
+                {category.skills.map((skill) => {
+                  const Svg = SKILL_ICONS[skill]
+                    ? techIcons[SKILL_ICONS[skill]]
+                    : null;
+                  return (
+                    <Badge
+                      key={skill}
+                      variant="outline"
+                      className="gap-1.5 text-xs"
+                    >
+                      {Svg ? (
+                        <Svg className="size-3.5" aria-hidden="true" />
+                      ) : null}
+                      {skill}
+                    </Badge>
+                  );
+                })}
+              </div>
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
+      </section>
+
+      <section id="experiencia" className="flex scroll-mt-24 flex-col gap-8">
+        <SectionHeading
+          className="font-heading text-foreground text-2xl font-semibold md:text-3xl"
+          barClassName="h-7"
+        >
+          {sections.experience}
+        </SectionHeading>
+        <ExperienceTimeline items={experience} />
       </section>
 
       <Separator />

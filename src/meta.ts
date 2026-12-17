@@ -9,7 +9,7 @@ export const SITE = {
   titleDefault: "Yuri Machado Luz",
   titleTemplate: "%s · Yuri Machado Luz",
   description:
-    "Yuri Machado Luz — desenvolvedor full-stack em São Paulo, SP. Sistemas web, APIs e automações com React, Next.js e TypeScript.",
+    "Yuri Machado Luz — desenvolvedor full-stack em São Paulo, SP. Processos e automação; disponível para vaga, remoto ou híbrido.",
   locale: "pt-BR",
   localeOg: "pt_BR",
   siteUrl: "https://www.yurimachado.dev.br",
@@ -91,7 +91,7 @@ function absoluteUrl(path: string): string {
 }
 
 const DESCRIPTION_EN =
-  "Yuri Machado Luz — full-stack developer in São Paulo, Brazil. Web systems, APIs, and automation with React, Next.js, and TypeScript.";
+  "Yuri Machado Luz — full-stack developer in São Paulo, Brazil. Processes and automation; open to remote or hybrid roles.";
 
 const KEYWORDS_EN = [
   "Yuri Machado",

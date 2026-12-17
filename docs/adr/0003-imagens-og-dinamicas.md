@@ -1,10 +1,10 @@
-# 0003 — Imagens OG dinâmicas sem foto
+# 0003 — Imagens OG dinâmicas por seção
 
 Status: aceita
 
 ## Contexto
 
-Cada seção precisa de imagem Open Graph. Sem PNG mantido à mão e sem foto pessoal.
+Cada seção precisa de imagem Open Graph, gerada no servidor, sem PNG mantido à mão.
 
 ## Decisão
 
