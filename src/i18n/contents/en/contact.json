@@ -21,7 +21,7 @@
     "emailPlaceholder": "you@email.com",
     "messagePlaceholder": "Tell me a bit about the project.",
     "submit": "Send",
-    "privacy": "Your details (name, email, and message) are used only to reply to this contact and are sent via EmailJS. No sign-up and no sharing for marketing.",
+    "privacy": "Your details are not stored. The form only sends your message and email so I can reply.",
     "type": "Subject",
     "typeOptions": {
       "job": "A role",

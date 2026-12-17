@@ -21,7 +21,7 @@
     "emailPlaceholder": "seu@email.com",
     "messagePlaceholder": "Conte um pouco sobre o projeto.",
     "submit": "Enviar",
-    "privacy": "Seus dados (nome, e-mail e mensagem) são usados só para responder a este contato e são enviados via EmailJS. Sem cadastro e sem compartilhamento para marketing.",
+    "privacy": "Seus dados não são salvos. O formulário só envia a mensagem e o seu e-mail, para eu retornar o contato.",
     "type": "Assunto",
     "typeOptions": {
       "job": "Uma vaga",
