@@ -105,6 +105,9 @@ export default async function BlogPostPage({ params }: PageProps) {
         {statusKey ? (
           <Badge variant="destructive">{shared(`status.${statusKey}`)}</Badge>
         ) : null}
+        {post.confidential ? (
+          <Badge variant="outline">{shared("confidential")}</Badge>
+        ) : null}
         {post.stack?.length ? (
           <p className="text-muted-foreground font-mono text-xs">
             {post.stack.join(" · ")}

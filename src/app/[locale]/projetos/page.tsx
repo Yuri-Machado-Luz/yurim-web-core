@@ -61,6 +61,7 @@ export default async function ProjectsPage({ params }: LocalePageProps) {
                       : undefined,
                     github: copy("github"),
                     live: copy("live"),
+                    confidential: shared("confidential"),
                   }}
                 />
               </StaggerItem>

@@ -19,6 +19,7 @@ export type ProjectCardLabels = {
   status?: string;
   github: string;
   live: string;
+  confidential?: string;
 };
 
 type ProjectCardProps = {
@@ -39,7 +40,7 @@ export function ProjectCard({
   return (
     <Card
       className={cn(
-        "hover:border-primary/50 flex h-full flex-col transition duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+        "hover:border-primary/50 relative flex h-full flex-col transition duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
         className,
       )}
     >
@@ -50,7 +51,7 @@ export function ProjectCard({
               {String(index + 1).padStart(2, "0")}
             </p>
           ) : null}
-          <Link href={project.href} className="group/title inline-block">
+          <Link href={project.href} className="group/title inline-block after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-offset-2" aria-label={project.title}>
             <CardTitle
               className={cn(
                 "text-xl font-semibold tracking-tight",
@@ -65,6 +66,11 @@ export function ProjectCard({
           <Badge variant="outline" className="text-xs">
             {project.role ?? labels.format}
           </Badge>
+          {project.confidential ? (
+            <Badge variant="outline" className="text-xs">
+              {labels.confidential}
+            </Badge>
+          ) : null}
           {labels.status ? (
             <Badge variant="secondary" className="text-xs">
               {labels.status}
@@ -87,7 +93,7 @@ export function ProjectCard({
       </CardContent>
 
       {hasActions ? (
-        <CardFooter className="flex flex-wrap items-center gap-2 pt-2">
+        <CardFooter className="relative z-10 flex flex-wrap items-center gap-2 pt-2">
           {project.github ? (
             <Button asChild variant="outline" size="sm" className="gap-1.5">
               <a

@@ -42,6 +42,7 @@ const posts = defineCollection({
     updatedAt: z.string().optional(),
     liveLink: z.string().optional(),
     role: z.string().optional(),
+    confidential: z.boolean().optional(),
     stack: z.array(z.string()).optional(),
     content: z.string(),
   }),

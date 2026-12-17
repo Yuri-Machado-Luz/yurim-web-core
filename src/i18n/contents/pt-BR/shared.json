@@ -43,5 +43,6 @@
     "description": "A rota acessada não está disponível.",
     "backHome": "Voltar para a Página Inicial",
     "illustrationAlt": "404"
-  }
+  },
+  "confidential": "cliente sigiloso"
 }
