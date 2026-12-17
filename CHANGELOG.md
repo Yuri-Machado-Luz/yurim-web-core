@@ -1,3 +1,10 @@
+# [5.2.0-alpha.8](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.7...v5.2.0-alpha.8) (2026-12-17)
+
+
+### Features
+
+* cards de inventário/PDV e automação de onboarding ([b4d53f7](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/b4d53f707dd5ac8e9dbb2211d1fa39b2af526a60))
+
 # [5.2.0-alpha.7](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.6...v5.2.0-alpha.7) (2026-12-17)
 
 
