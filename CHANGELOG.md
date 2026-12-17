@@ -1,3 +1,11 @@
+## [5.3.1](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.3.0...v5.3.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* restaura contato e sobre da development ([ebb30c4](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/ebb30c43b227905b6e1ebc7ee2648abcd401a543))
+* restaura contato e sobre da development ([98fc6e6](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/98fc6e6ef747c0d50f8254e5cd2a28fa3cb4bf2f))
+
 # [5.3.0](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.1...v5.3.0) (2026-12-17)
 
 
