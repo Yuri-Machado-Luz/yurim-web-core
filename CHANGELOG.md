@@ -1,3 +1,10 @@
+# [5.2.0-alpha.24](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.23...v5.2.0-alpha.24) (2026-12-17)
+
+
+### Features
+
+* bio em duas camadas no sobre ([#46](https://github.com/Yuri-Machado-Luz/yurim-web-core/issues/46)) ([150cfd7](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/150cfd750789423a1e40f78d8377f6197f28cfe4))
+
 # [5.2.0-alpha.23](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.22...v5.2.0-alpha.23) (2026-12-17)
 
 
