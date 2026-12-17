@@ -1,3 +1,10 @@
+# [5.2.0-alpha.16](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.15...v5.2.0-alpha.16) (2026-12-17)
+
+
+### Bug Fixes
+
+* ajuste no texto do case ([baff8c4](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/baff8c4436598e4538f253e82bfcc535f2b36c00))
+
 # [5.2.0-alpha.15](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.14...v5.2.0-alpha.15) (2026-12-17)
 
 
