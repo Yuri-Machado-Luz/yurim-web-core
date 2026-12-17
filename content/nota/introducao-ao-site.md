@@ -1,8 +1,8 @@
 ---
 title: Introdução ao site
 description: "Decisões de arquitetura que guiam o desenvolvimento do site: layouts, routing, content collections e o porquê de cada escolha."
-draft: false
-status: desatualizado
+draft: true
+status: arquivado
 pubDate: 2026-06-07
 updatedAt: 2026-07-12
 ---

@@ -7,7 +7,7 @@ order: 3
 featured: true
 role: automação de processo
 stack: ["Python", "VBA", "Dados"]
-pubDate: 2026-12-16
+pubDate: 2025-04-30
 updatedAt: 2026-12-16
 ---
 

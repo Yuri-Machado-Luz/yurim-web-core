@@ -191,7 +191,7 @@ export default async function HomePage({ params }: LocalePageProps) {
         }
       </MotionSection>
 
-      <MotionSection className="flex flex-col items-center gap-5 py-16 text-center md:py-24">
+      <MotionSection className="flex flex-col gap-5 py-16 md:py-24">
         <SectionHeading className="font-heading text-foreground max-w-xl text-3xl font-semibold md:text-4xl">
           {aboutTeaser.title}
         </SectionHeading>
@@ -211,7 +211,11 @@ export default async function HomePage({ params }: LocalePageProps) {
             </li>
           ))}
         </ul>
-        <Button asChild size="lg" className="min-w-42 tracking-wide">
+        <Button
+          asChild
+          size="lg"
+          className="mt-6 min-w-42 self-start tracking-wide"
+        >
           <Link href="/sobre">{aboutTeaser.cta}</Link>
         </Button>
       </MotionSection>
