@@ -3,9 +3,10 @@
   "metaTitle": "About",
   "description": "Full-stack developer · Processes and automation · São Paulo, Brazil",
   "bio": [
-    "Independent full-stack developer since Jul 2022. I deliver institutional sites, portfolios, e-commerce stores, landing pages, internal systems, and integrations.",
-    "My background combines operations and technology. Before code: technical support at Santander (2020–2021) and back office at Cielo (2021–2022). At IBM (2024–2025), I redesigned onboarding and cut integration time from 7 to 3 days, across about 1,200 processes a month.",
-    "Design and writing since 2020, alongside development: visual identity, graphic pieces, and academic review under ABNT standards."
+    "I'm a full-stack developer in São Paulo. Day to day, I build web systems, APIs, and automations with React, Next.js, TypeScript, Node.js, and Python.",
+    "Before living from code, I worked in processes and operations at IBM, Cielo, and Santander. That's where I learned to map the process before automating anything.",
+    "I've worked independently since 2022. Today I study Systems Analysis and Development, after eight semesters of Psychology.",
+    "Outside work, I'm into philosophy and art. In my free time, I draw illustrations and write poetry."
   ],
   "sections": {
     "bio": "Bio",
@@ -14,8 +15,7 @@
     "experience": "Experience",
     "education": "Education",
     "languages": "Languages",
-    "skillsAlso": "I have also used: Astro, Express, FastAPI, Pandas, and Power Automate.",
-    "expanded": "In short"
+    "skillsAlso": "I have also used: Astro, Express, FastAPI, Pandas, and Power Automate."
   },
   "ctaTitle": "Contact",
   "cta": "Contact me",
@@ -28,35 +28,130 @@
     "heading": "Download resume",
     "yaml": "Download resume as YAML"
   },
-  "expanded": [
+  "bioMore": "More about me",
+  "bioLess": "Show less",
+  "bioLong": [
     {
-      "period": "2020–now",
-      "text": "Design and writing: visual identity, graphic pieces, and academic review (ABNT)"
+      "title": "2001",
+      "paragraphs": ["I was born in Santo André, São Paulo."]
     },
     {
-      "period": "2020–2021",
-      "text": "Santander, N2 technical support for internal users",
-      "href": "/sobre#experiencia"
+      "title": "2004",
+      "paragraphs": [
+        "I was a creative, introverted kid. From early on, I liked abstract concepts, art, and music."
+      ]
     },
     {
-      "period": "2021–2022",
-      "text": "Cielo, back office: receivables, ombudsman, and legal",
-      "href": "/sobre#experiencia"
+      "title": "2005",
+      "paragraphs": ["I adopted a companion for life: my cat, Stitch."]
     },
     {
-      "period": "2022–now",
-      "text": "Independent full-stack developer: sites, e-commerce, internal systems, and integrations",
-      "href": "/projetos"
+      "title": "2008",
+      "paragraphs": [
+        "I moved to the city center.",
+        "From 2009 to 2011 I studied full-time, with sports every day: basketball, futsal, volleyball, and karate. I was extremely active.",
+        "That was when I found out I loved English. And when my relationship with computers began."
+      ]
     },
     {
-      "period": "2024–2025",
-      "text": "IBM, processes and automation: onboarding from 7 to 3 days",
-      "href": "/blog/automacao-onboarding"
+      "title": "2012",
+      "paragraphs": [
+        "I moved to Cristais, in Minas Gerais. Back then, I spent most of my time at home, thinking, drawing, or on the computer."
+      ]
     },
     {
-      "period": "2026–now",
-      "text": "Inventory and POS system in daily use at a store",
-      "href": "/blog/sistema-inventario-pdv"
+      "title": "2015",
+      "paragraphs": [
+        "I came back to Santo André. Between elementary and high school, it was eleven schools in total. I moved around a lot, so I learned early how to arrive somewhere new and get by.",
+        "Music and art have been with me since I was little. Today I play guitar, ukulele, keyboard, cajón, recorder, and bongo, among others."
+      ]
+    },
+    {
+      "title": "2017",
+      "paragraphs": [
+        "I went to high school full-time.",
+        "I took sertanejo universitário dance classes with my mother, as a birthday present for her. In the end, I was the only one who learned. And I don't even like sertanejo universitário.",
+        "From 2018 to 2019 I did ballet and got into plenty of mischief. That was when I started noticing I see the world a little differently from the conventional way.",
+        "That was also when I did my first volunteer work, translating for TriboGamer."
+      ]
+    },
+    {
+      "title": "2019",
+      "paragraphs": ["I moved out on my own for the first time."]
+    },
+    {
+      "title": "2020",
+      "paragraphs": [
+        "I started in technical support at Santander, helping people with problems. That's where I understood how big systems fail in practice.",
+        "That same year I started Psychology, and that's where I learned to listen before acting.",
+        "I also started working independently with design and writing: visual identity, graphic pieces, and academic review.",
+        "And I discovered photography as a hobby, mostly birds."
+      ]
+    },
+    {
+      "title": "2021",
+      "paragraphs": [
+        "Then I moved to back office at Cielo. Repetitive process, high volume, little room for error. I learned to organize what nobody sees.",
+        "Back then I drew a lot: sketchbooks and scribbles everywhere."
+      ]
+    },
+    {
+      "title": "2022",
+      "paragraphs": [
+        "I started working independently with development: sites, portfolios, internal systems, integrations. The hard part was never the code; it was understanding what the person needed before building.",
+        "That was also the year my dog, who was with me for 17 years, passed away.",
+        "At the time, I also consulted on academic reports in several areas, beyond Psychology."
+      ]
+    },
+    {
+      "title": "2023",
+      "paragraphs": [
+        "I left Psychology in the eighth semester.",
+        "I ventured into woodworking and plaster sculpture, among other artistic undertakings.",
+        "I ended up getting sick, from several problems, and had to take a break from development work."
+      ]
+    },
+    {
+      "title": "2024",
+      "paragraphs": [
+        "My life turned upside down. I went back to sharing a home with my mother. Since then, I've been in a process of finding myself again.",
+        "I joined IBM, in processes and automation. I redesigned the processes of a whole department, automated the repetitive parts with Python, and wrote the missing documentation. I learned all of that in the middle of chaos.",
+        "After that, I went back to working independently and taking on outside projects."
+      ]
+    },
+    {
+      "title": "2025",
+      "paragraphs": [
+        "I started Systems Analysis and Development. I wanted the formal foundation for what I already did in practice.",
+        "That was when I put the first version of my portfolio online.",
+        "And I went back to drawing and writing poetry more often."
+      ]
+    },
+    {
+      "title": "2026",
+      "paragraphs": [
+        "I built the inventory and sales systems for two stores, both in use every day. It's the project that taught me the most, because mistakes there show up right away, with no room for workarounds.",
+        "My portfolio reached its fifth generation. I redo it whenever I learn something that changes how I build.",
+        "Stitch was with me for 22 years, practically my whole life, and passed away on December 8, 2026. He'll remain a friend in my memory forever."
+      ]
+    },
+    {
+      "title": "Outside work",
+      "paragraphs": [
+        "I really like philosophy, and I still consume a lot of Psychology content.",
+        "Carl Jung marked me deeply. I always come back to the idea that no tree can reach the sky if its roots aren't deep.",
+        "I write poetry when something needs to come out. I publish almost nothing, though I think I should.",
+        "I draw illustrations in my free time. Design was my first creative job and is still what I do without anyone asking. Some visual identity projects got lost over time, but the experience stayed.",
+        "I've also worked in kitchens and as a bartender. I like cooking.",
+        "I speak Portuguese, advanced English, and a little Spanish and French."
+      ]
+    },
+    {
+      "title": "Now",
+      "paragraphs": [
+        "I'm open to opportunities: technology, volunteer work, anything that catches my attention.",
+        "If you'd like to talk, the form and my email are at the bottom of the page."
+      ]
     }
   ]
 }

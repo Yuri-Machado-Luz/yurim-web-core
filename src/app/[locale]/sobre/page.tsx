@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { techIcons, type TechIconName } from "@/assets/icons/tech";
+import { BioExpand } from "@/components/composed/BioExpand";
 import { ExperienceTimeline } from "@/components/composed/ExperienceTimeline";
 import { ResumeDownloads } from "@/components/composed/ResumeDownloads";
 import { SocialLinks } from "@/components/composed/SocialLinks";
@@ -13,7 +14,6 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Link } from "@/i18n/navigation";
 import { createPageMetadata, type LocalePageProps } from "@/meta";
-import { cn } from "@/lib/utils";
 import { getTranslations } from "next-intl/server";
 
 const SKILL_ICONS: Record<string, TechIconName> = {
@@ -54,7 +54,6 @@ export default async function AboutPage({ params }: LocalePageProps) {
   const bio = copy.raw("bio") as string[];
   const sections = copy.raw("sections") as {
     bio: string;
-    expanded: string;
     skills: string;
     skillsLead: string;
     skillsAlso: string;
@@ -62,10 +61,9 @@ export default async function AboutPage({ params }: LocalePageProps) {
     education: string;
     languages: string;
   };
-  const expanded = copy.raw("expanded") as Array<{
-    period: string;
-    text: string;
-    href?: string;
+  const bioLong = copy.raw("bioLong") as Array<{
+    title: string;
+    paragraphs: string[];
   }>;
   const experience = resume.raw("experience") as Array<{
     role: string;
@@ -134,34 +132,11 @@ export default async function AboutPage({ params }: LocalePageProps) {
             </StaggerItem>
           ))}
         </StaggerGroup>
-      </section>
-
-      <section className="flex flex-col gap-6">
-        <SectionHeading
-          className="font-heading text-foreground text-2xl font-semibold md:text-3xl"
-          barClassName="h-7"
-        >
-          {sections.expanded}
-        </SectionHeading>
-        <ul className="border-border w-full max-w-3xl divide-y border-y">
-          {expanded.map((fact) => (
-            <li key={fact.period + fact.text} className="flex gap-4 py-3">
-              <span className="text-muted-foreground w-24 shrink-0 font-mono text-xs leading-6">
-                {fact.period}
-              </span>
-              {fact.href ? (
-                <Link
-                  href={fact.href}
-                  className="text-foreground underline-offset-4 hover:underline"
-                >
-                  {fact.text}
-                </Link>
-              ) : (
-                <span className="text-foreground">{fact.text}</span>
-              )}
-            </li>
-          ))}
-        </ul>
+        <BioExpand
+          eras={bioLong}
+          moreLabel={copy("bioMore")}
+          lessLabel={copy("bioLess")}
+        />
       </section>
 
       <section className="flex flex-col gap-6">

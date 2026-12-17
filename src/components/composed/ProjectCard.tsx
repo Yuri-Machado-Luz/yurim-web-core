@@ -101,19 +101,14 @@ export function ProjectCard({
 
       {hasFooter ? (
         <CardFooter className="border-border/60 relative z-10 mt-auto flex flex-col items-stretch gap-3 border-t pt-3">
-          {project.stack?.length ? (
-            <p className="text-muted-foreground font-mono text-xs">
-              {project.stack.join(" · ")}
-            </p>
-          ) : null}
           {hasActions ? (
-            <div className="flex gap-2">
+            <div className="grid auto-cols-fr grid-flow-col gap-2">
               {project.github ? (
                 <Button
                   asChild
                   variant="outline"
                   size="sm"
-                  className="min-h-11 flex-1 gap-1.5"
+                  className="h-11 w-full min-w-0 gap-1.5 px-2"
                 >
                   <a
                     href={project.github}
@@ -126,7 +121,11 @@ export function ProjectCard({
                 </Button>
               ) : null}
               {project.liveLink ? (
-                <Button asChild size="sm" className="min-h-11 flex-1 gap-1.5">
+                <Button
+                  asChild
+                  size="sm"
+                  className="h-11 w-full min-w-0 gap-1.5 px-2"
+                >
                   <a
                     href={project.liveLink}
                     target="_blank"
