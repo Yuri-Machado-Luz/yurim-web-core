@@ -11,8 +11,7 @@
       "company": "Autônomo",
       "period": "Jan 2020 – Presente",
       "bullets": [
-        "Desenvolvimento full-stack: portfólios, sistemas internos, integrações e automações (performance, SEO, CI/CD; deploy adaptado ao cliente).",
-        "Quando o projeto pede: identidade visual / UI e revisão acadêmica sob encomenda (capacidades à parte da linha de engenharia)."
+        "Desenvolvimento full-stack: portfólios, sistemas internos, integrações e automações."
       ]
     },
     {
@@ -20,8 +19,7 @@
       "company": "Clínica Natuee (MEI)",
       "period": "Dez 2025 – Abr 2026",
       "bullets": [
-        "Diagnóstico & Roadmap: mapeamento de processos e sistemas de atendimento; priorização de projetos estratégicos com escopo e impactos definidos.",
-        "Implementação tecnológica: melhorias em sistemas internos; bot de atendimento com árvore de decisões; migração de plataforma como ponto focal."
+        "Diagnóstico & Roadmap: mapeamento de processos e sistemas de atendimento; priorização de projetos estratégicos com escopo e impactos definidos."
       ]
     },
     {
@@ -69,6 +67,7 @@
       "label": "Frontend & UI",
       "skills": [
         "React",
+        "Next.js",
         "TypeScript",
         "HTML / CSS",
         "Tailwind CSS",

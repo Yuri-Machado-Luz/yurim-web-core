@@ -11,8 +11,7 @@
       "company": "Independent",
       "period": "Jan 2020 – Present",
       "bullets": [
-        "Full-stack development: portfolios, internal systems, integrations, and automations (performance, SEO, CI/CD; deployment tailored to the client).",
-        "When the project requires it: visual identity / UI and academic review on demand (skills outside the engineering track)."
+        "Full-stack development: portfolios, internal systems, integrations, and automations (performance, SEO, CI/CD; deployment tailored to the client)."
       ]
     },
     {
@@ -21,7 +20,7 @@
       "period": "Dec 2025 – Apr 2026",
       "bullets": [
         "Diagnosis & roadmap: mapping service processes and systems; prioritizing strategic initiatives with clear scope and impact.",
-        "Technical implementation: improvements in internal systems; decision-tree support bot; platform migration as a key point of contact."
+        "Technical implementation: improvements in internal systems; platform migration as a key point of contact."
       ]
     },
     {
@@ -69,6 +68,7 @@
       "label": "Frontend & UI",
       "skills": [
         "React",
+        "Next.js",
         "TypeScript",
         "HTML / CSS",
         "Tailwind CSS",
