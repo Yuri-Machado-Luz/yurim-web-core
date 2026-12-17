@@ -43,7 +43,7 @@ export function Footer() {
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:justify-end">
           <a
             href={`mailto:${SITE.social.email}`}
-            className="text-foreground inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 transition-colors duration-300 ease-out hover:underline"
+            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm underline-offset-4 transition-colors duration-300 ease-out hover:underline"
           >
             {SITE.social.email}
           </a>
@@ -52,14 +52,8 @@ export function Footer() {
             download
             className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm underline-offset-4 transition-colors duration-300 ease-out hover:underline"
           >
-            {t("resume")}
+            {t("cv")}
           </a>
-          <Link
-            href="/agora"
-            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm underline-offset-4 transition-colors duration-300 ease-out hover:underline"
-          >
-            {t("now")}
-          </Link>
           <Link
             href="/blog/changelog"
             className="text-muted-foreground/70 hover:text-foreground inline-flex min-h-11 items-center text-xs underline-offset-4 transition-colors duration-300 ease-out hover:underline"

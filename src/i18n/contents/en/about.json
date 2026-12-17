@@ -1,62 +1,29 @@
 {
   "title": "Yuri Machado Luz",
   "metaTitle": "About",
-  "description": "Full-stack developer · Processes and automation · São Paulo, Brazil",
+  "description": "Full-Stack Developer · Systems Analyst · São Paulo, Brazil",
   "bio": [
-    "Independent full-stack developer since Jul 2022. I deliver institutional sites, portfolios, e-commerce stores, landing pages, internal systems, and integrations.",
-    "My background combines operations and technology. Before code: technical support at Santander (2020–2021) and back office at Cielo (2021–2022). At IBM (2024–2025), I redesigned onboarding and cut integration time from 7 to 3 days, across about 1,200 processes a month.",
-    "Design and writing since 2020, alongside development: visual identity, graphic pieces, and academic review under ABNT standards."
+    "Independent full-stack developer since 2020. I build web systems, APIs, and automations for small businesses and my own products.",
+    "In 2024–2025 at IBM, I redesigned onboarding and cut integration time from 7 to 3 days (−57%). I automated bulk archiving with Python and built a KPI dashboard in Excel/VBA.",
+    "Alongside engineering: visual identity, UI/UX prototyping, and technical documentation for NDA clients."
   ],
   "sections": {
     "bio": "Bio",
     "skills": "Skills",
-    "skillsLead": "Tools behind the systems in use and recent work.",
+    "skillsLead": "Stack and tools I use in production.",
     "experience": "Experience",
     "education": "Education",
-    "languages": "Languages",
-    "skillsAlso": "I have also used: Astro, Express, FastAPI, Pandas, and Power Automate.",
-    "expanded": "In short"
+    "languages": "Languages"
   },
-  "ctaTitle": "Contact",
+  "ctaTitle": "Want to talk?",
   "cta": "Contact me",
   "downloads": {
     "navLabel": "Download resume",
     "pdf": "Download resume as PDF",
     "docx": "Download resume as DOCX",
     "json": "Download resume as JSON",
-    "otherFormats": "Other formats",
     "heading": "Download resume",
-    "yaml": "Download resume as YAML"
-  },
-  "expanded": [
-    {
-      "period": "2020–now",
-      "text": "Design and writing: visual identity, graphic pieces, and academic review (ABNT)"
-    },
-    {
-      "period": "2020–2021",
-      "text": "Santander, N2 technical support for internal users",
-      "href": "/sobre#experiencia"
-    },
-    {
-      "period": "2021–2022",
-      "text": "Cielo, back office: receivables, ombudsman, and legal",
-      "href": "/sobre#experiencia"
-    },
-    {
-      "period": "2022–now",
-      "text": "Independent full-stack developer: sites, e-commerce, internal systems, and integrations",
-      "href": "/projetos"
-    },
-    {
-      "period": "2024–2025",
-      "text": "IBM, processes and automation: onboarding from 7 to 3 days",
-      "href": "/blog/automacao-onboarding"
-    },
-    {
-      "period": "2026–now",
-      "text": "Inventory and POS system in daily use at a store",
-      "href": "/blog/sistema-inventario-pdv"
-    }
-  ]
+    "yaml": "Download resume as YAML",
+    "otherFormats": "Other formats"
+  }
 }
