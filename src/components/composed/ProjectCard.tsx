@@ -95,38 +95,47 @@ export function ProjectCard({
       </CardContent>
 
       {hasFooter ? (
-        <CardFooter className="border-border/60 relative z-10 mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 border-t pt-4">
+        <CardFooter className="border-border/60 relative z-10 mt-auto flex flex-col items-stretch gap-3 border-t pt-4">
           {project.stack?.length ? (
-            <p className="text-muted-foreground mr-auto font-mono text-xs">
+            <p className="text-muted-foreground font-mono text-xs">
               {project.stack.join(" · ")}
             </p>
           ) : null}
-          {project.github ? (
-            <Button asChild variant="outline" size="sm" className="gap-1.5">
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Icon name="github" className="h-4 w-4" />
-                {project.demoLinks && labels.githubDemo
-                  ? labels.githubDemo
-                  : labels.github}
-              </a>
-            </Button>
-          ) : null}
-          {project.liveLink ? (
-            <Button asChild size="sm" className="gap-1.5">
-              <a
-                href={project.liveLink}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {project.demoLinks && labels.liveDemo
-                  ? labels.liveDemo
-                  : labels.live}
-              </a>
-            </Button>
+          {hasActions ? (
+            <div className="flex gap-2">
+              {project.github ? (
+                <Button
+                  asChild
+                  variant="outline"
+                  size="sm"
+                  className="min-h-11 flex-1 gap-1.5"
+                >
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Icon name="github" className="h-4 w-4" />
+                    {project.demoLinks && labels.githubDemo
+                      ? labels.githubDemo
+                      : labels.github}
+                  </a>
+                </Button>
+              ) : null}
+              {project.liveLink ? (
+                <Button asChild size="sm" className="min-h-11 flex-1 gap-1.5">
+                  <a
+                    href={project.liveLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {project.demoLinks && labels.liveDemo
+                      ? labels.liveDemo
+                      : labels.live}
+                  </a>
+                </Button>
+              ) : null}
+            </div>
           ) : null}
         </CardFooter>
       ) : null}

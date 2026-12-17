@@ -30,9 +30,6 @@ export function Logo({ className }: LogoProps) {
           strokeLinejoin="round"
         />
       </svg>
-      <span className="font-heading text-foreground hidden text-base font-semibold tracking-tight sm:inline">
-        Yuri Machado
-      </span>
     </Link>
   );
 }
