@@ -1,8 +1,8 @@
 ---
 title: Sistema de inventário e PDV — demonstração
 description: "Dados só no navegador, produtos de exemplo já cadastrados. Dá para testar caixa, relatório e glossário sem cadastro."
-draft: false
-status: ativo
+draft: true
+status: arquivado
 order: 4
 featured: false
 role: demonstração
@@ -25,7 +25,7 @@ Os dados ficam no navegador de quem visita. Nada é enviado para servidor, nada 
 - Exportar em CSV.
 - Consultar o glossário: CMV, margem, ticket médio e os outros termos do relatório, com exemplo numérico.
 
-## Como roda
+## Como funciona
 
 - Next.js, TypeScript, Tailwind CSS. Dados em localStorage.
 - Identidade visual deste portfólio.

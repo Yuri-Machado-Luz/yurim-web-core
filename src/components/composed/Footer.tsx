@@ -38,41 +38,37 @@ export function Footer() {
         )}
       >
         <p className="text-muted-foreground text-center text-sm sm:text-left">
-          <span className="text-foreground/90 pr-1 font-medium">
-            {SITE.author}
+          <span className="text-foreground/90 block font-medium">
+            {SITE.author} © {year}
           </span>
-          <span>
-            © {year}. {t("rights")}
-          </span>
+          <span className="block text-xs">{t("rights")}</span>
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:justify-end">
-          <a
-            href={`mailto:${SITE.social.email}`}
-            className="text-foreground inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 transition-[color,transform] duration-300 ease-out hover:-translate-y-0.5 hover:underline motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-          >
-            {SITE.social.email}
-          </a>
-          <a
-            href="/downloads/curriculo-yuri-machado.pdf"
-            download
-            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm underline-offset-4 transition-[color,transform] duration-300 ease-out hover:-translate-y-0.5 hover:underline motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-          >
-            {t("resume")}
-          </a>
-          <Link
-            href="/agora"
-            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm underline-offset-4 transition-[color,transform] duration-300 ease-out hover:-translate-y-0.5 hover:underline motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-          >
-            {t("now")}
-          </Link>
-          <Link
-            href="/blog/changelog"
-            className="text-muted-foreground/70 hover:text-foreground inline-flex min-h-11 items-center text-xs underline-offset-4 transition-[color,transform] duration-300 ease-out hover:-translate-y-0.5 hover:underline motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-          >
-            {t("changelog")}
-          </Link>
-          <SocialLinks size="sm" className={cn(hideSocial && "hidden")} />
+        <div className="flex flex-col items-center gap-1 sm:items-end">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:justify-end">
+            <a
+              href={`mailto:${SITE.social.email}`}
+              className="text-foreground inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 transition-[color,transform] duration-300 ease-out hover:-translate-y-0.5 hover:underline motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            >
+              {SITE.social.email}
+            </a>
+            <SocialLinks size="sm" className={cn(hideSocial && "hidden")} />
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:justify-end">
+            <a
+              href="/downloads/curriculo-yuri-machado.pdf"
+              download
+              className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm underline-offset-4 transition-[color,transform] duration-300 ease-out hover:-translate-y-0.5 hover:underline motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            >
+              {t("resume")}
+            </a>
+            <Link
+              href="/blog/changelog"
+              className="text-muted-foreground/70 hover:text-foreground inline-flex min-h-11 items-center text-xs underline-offset-4 transition-[color,transform] duration-300 ease-out hover:-translate-y-0.5 hover:underline motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            >
+              {t("changelog")}
+            </Link>
+          </div>
         </div>
       </motion.div>
     </footer>

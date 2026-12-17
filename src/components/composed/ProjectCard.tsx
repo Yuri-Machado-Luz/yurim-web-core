@@ -21,6 +21,8 @@ export type ProjectCardLabels = {
   statusKey?: string;
   github: string;
   live: string;
+  githubDemo?: string;
+  liveDemo?: string;
   confidential?: string;
 };
 
@@ -42,8 +44,8 @@ export function ProjectCard({
 
   return (
     <Card className={cn("relative flex h-full flex-col", className)}>
-      <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-2">
-        <div className="min-w-0 flex-1">
+      <CardHeader className="flex flex-col items-start gap-2.5">
+        <div className="w-full min-w-0">
           {index !== undefined ? (
             <p className="text-muted-foreground font-mono text-xs">
               {String(index + 1).padStart(2, "0")}
@@ -56,7 +58,7 @@ export function ProjectCard({
           >
             <CardTitle
               className={cn(
-                "text-xl font-semibold tracking-tight",
+                "text-xl font-semibold tracking-tight text-balance",
                 "text-foreground group-hover/card:text-primary-text transition-colors duration-300 ease-out",
               )}
             >
@@ -86,41 +88,54 @@ export function ProjectCard({
 
       <CardContent className="flex-1">
         {project.description ? (
-          <CardDescription className="text-muted-foreground line-clamp-3 text-sm">
+          <CardDescription className="text-muted-foreground line-clamp-3 text-left text-sm text-pretty">
             {project.description}
           </CardDescription>
         ) : null}
       </CardContent>
 
       {hasFooter ? (
-        <CardFooter className="border-border/60 relative z-10 mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 border-t pt-4">
+        <CardFooter className="border-border/60 relative z-10 mt-auto flex flex-col items-stretch gap-3 border-t pt-4">
           {project.stack?.length ? (
-            <p className="text-muted-foreground mr-auto font-mono text-xs">
+            <p className="text-muted-foreground font-mono text-xs">
               {project.stack.join(" · ")}
             </p>
           ) : null}
-          {project.github ? (
-            <Button asChild variant="outline" size="sm" className="gap-1.5">
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Icon name="github" className="h-4 w-4" />
-                {labels.github}
-              </a>
-            </Button>
-          ) : null}
-          {project.liveLink ? (
-            <Button asChild size="sm" className="gap-1.5">
-              <a
-                href={project.liveLink}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {labels.live}
-              </a>
-            </Button>
+          {hasActions ? (
+            <div className="flex gap-2">
+              {project.github ? (
+                <Button
+                  asChild
+                  variant="outline"
+                  size="sm"
+                  className="min-h-11 flex-1 gap-1.5"
+                >
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Icon name="github" className="h-4 w-4" />
+                    {project.demoLinks && labels.githubDemo
+                      ? labels.githubDemo
+                      : labels.github}
+                  </a>
+                </Button>
+              ) : null}
+              {project.liveLink ? (
+                <Button asChild size="sm" className="min-h-11 flex-1 gap-1.5">
+                  <a
+                    href={project.liveLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {project.demoLinks && labels.liveDemo
+                      ? labels.liveDemo
+                      : labels.live}
+                  </a>
+                </Button>
+              ) : null}
+            </div>
           ) : null}
         </CardFooter>
       ) : null}
