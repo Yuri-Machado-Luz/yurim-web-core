@@ -1,3 +1,10 @@
+# [5.2.0-alpha.26](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.25...v5.2.0-alpha.26) (2026-12-17)
+
+
+### Features
+
+* post planos para a v6 ([#48](https://github.com/Yuri-Machado-Luz/yurim-web-core/issues/48)) ([6891df9](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/6891df96910eac4ac458d24f69648a273e5d2fb3))
+
 # [5.2.0-alpha.25](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.24...v5.2.0-alpha.25) (2026-12-17)
 
 
