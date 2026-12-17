@@ -1,3 +1,10 @@
+# [5.2.0-alpha.17](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.16...v5.2.0-alpha.17) (2026-12-17)
+
+
+### Features
+
+* animações mais fluidas e stacks em movimento contínuo ([#38](https://github.com/Yuri-Machado-Luz/yurim-web-core/issues/38)) ([e5d4e47](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/e5d4e47f3f81af31294d25d2876ae4f2d9ae4461))
+
 # [5.2.0-alpha.16](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.15...v5.2.0-alpha.16) (2026-12-17)
 
 
