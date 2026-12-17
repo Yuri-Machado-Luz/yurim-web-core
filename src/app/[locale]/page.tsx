@@ -5,6 +5,7 @@ import {
   HeroActions,
   HeroTitle,
   MotionSection,
+  SectionHeading,
 } from "@/components/composed/motion";
 import { RecentWritingList } from "@/components/composed/motion/RecentWritingList";
 import { StaggerItem } from "@/components/composed/motion/StaggerItem";
@@ -87,7 +88,7 @@ export default async function HomePage({ params }: LocalePageProps) {
               title={home("title")}
               className="font-heading text-foreground max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl md:text-7xl"
             />
-            <FadeIn delay={0.3}>
+            <FadeIn delay={0.45}>
               <p className="text-muted-foreground max-w-xl text-base sm:text-lg">
                 {home("paragraph")}
               </p>
@@ -116,7 +117,7 @@ export default async function HomePage({ params }: LocalePageProps) {
         </div>
 
         <FadeIn
-          delay={0.6}
+          delay={0.8}
           className="mt-20 w-full shrink-0 pt-4 sm:mt-24 md:mt-28 lg:mt-32"
         >
           <TechStack items={stackCards} />
@@ -126,13 +127,9 @@ export default async function HomePage({ params }: LocalePageProps) {
       <MotionSection className="flex flex-col gap-6 pt-8 pb-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <h2 className="font-heading text-foreground flex items-center gap-3 text-3xl font-semibold md:text-4xl">
-              <span
-                aria-hidden="true"
-                className="bg-primary h-8 w-1 shrink-0"
-              />
+            <SectionHeading className="font-heading text-foreground text-3xl font-semibold md:text-4xl">
               {home("featuredHeading")}
-            </h2>
+            </SectionHeading>
             <p className="text-muted-foreground mt-2 text-base md:text-lg">
               {home("featuredDescription")}
             </p>
@@ -195,10 +192,9 @@ export default async function HomePage({ params }: LocalePageProps) {
       </MotionSection>
 
       <MotionSection className="flex flex-col items-center gap-5 py-16 text-center md:py-24">
-        <h2 className="font-heading text-foreground flex max-w-xl items-center gap-3 text-3xl font-semibold md:text-4xl">
-          <span aria-hidden="true" className="bg-primary h-8 w-1 shrink-0" />
+        <SectionHeading className="font-heading text-foreground max-w-xl text-3xl font-semibold md:text-4xl">
           {aboutTeaser.title}
-        </h2>
+        </SectionHeading>
         <p className="text-muted-foreground max-w-xl text-base md:text-lg">
           {aboutTeaser.body}
         </p>

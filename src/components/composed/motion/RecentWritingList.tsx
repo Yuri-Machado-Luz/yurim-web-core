@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
 import { Link } from "@/i18n/navigation";
-import { easeOut } from "@/lib/motion";
+import { springReveal } from "@/lib/motion";
 import { formatDate } from "@/lib/date";
 import { cn } from "@/lib/utils";
 
@@ -93,10 +93,10 @@ export function RecentWritingList({
               <motion.li
                 key={post.slug}
                 layout
-                initial={{ y: 10 }}
-                whileInView={{ y: 0 }}
-                viewport={{ once: true, margin: "-10%" }}
-                transition={easeOut}
+                initial={{ y: 24, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={springReveal}
               >
                 {body}
               </motion.li>
@@ -123,10 +123,10 @@ export function MotionSection({ children, className }: SectionShellProps) {
   return (
     <motion.section
       className={className}
-      initial={{ y: 14 }}
-      whileInView={{ y: 0 }}
-      viewport={{ once: true, margin: "-12%" }}
-      transition={easeOut}
+      initial={{ y: 28, opacity: 0 }}
+      whileInView={{ y: 0, opacity: 1 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={springReveal}
     >
       {children}
     </motion.section>

@@ -48,7 +48,7 @@ export function StaggerItem({
       <Comp
         className={className}
         variants={{
-          hidden: { y: 20, opacity: 0 },
+          hidden: { y: 36, opacity: 0 },
           visible: { y: 0, opacity: 1, transition: springReveal },
         }}
       >
@@ -60,7 +60,7 @@ export function StaggerItem({
   return (
     <Comp
       className={className}
-      initial={{ y: 20, opacity: 0 }}
+      initial={{ y: 36, opacity: 0 }}
       whileInView={{ y: 0, opacity: 1 }}
       viewport={viewportOnce}
       transition={{ ...springReveal, delay: staggerDelay(index) }}

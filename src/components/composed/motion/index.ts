@@ -7,3 +7,4 @@ export {
 } from "./RecentWritingList";
 export { StaggerGroup } from "./StaggerGroup";
 export { StaggerItem } from "./StaggerItem";
+export { SectionHeading } from "./SectionHeading";

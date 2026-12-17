@@ -48,9 +48,13 @@ export function MobileNav({ items, openLabel, closeLabel }: MobileNavProps) {
           {items.map((item, index) => (
             <motion.div
               key={item.href}
-              initial={{ x: 16 }}
-              animate={{ x: 0 }}
-              transition={{ delay: 0.05 + index * 0.04, duration: 0.25 }}
+              initial={{ x: -32, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{
+                delay: 0.08 * index,
+                duration: 0.4,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
               <SheetClose asChild>
                 <NavLink
