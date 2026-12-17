@@ -1,3 +1,10 @@
+# [5.2.0-alpha.25](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.24...v5.2.0-alpha.25) (2026-12-17)
+
+
+### Features
+
+* cases reescritos ([#47](https://github.com/Yuri-Machado-Luz/yurim-web-core/issues/47)) ([9816788](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/9816788dbdaed81081f77e9258fed0910cf340f9))
+
 # [5.2.0-alpha.24](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.23...v5.2.0-alpha.24) (2026-12-17)
 
 
