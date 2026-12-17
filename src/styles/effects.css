@@ -21,21 +21,7 @@
   }
 
   .card-glow-subtle {
-    animation: ambientGlowSubtle var(--glow-duration-subtle) ease-in-out
-      infinite;
-  }
-
-  /* Tech stack marquee (CSS-only; prefers-reduced-motion pauses below) */
-  .tech-marquee-track {
-    display: flex;
-    width: max-content;
-    animation: tech-marquee-scroll 45s linear infinite;
-  }
-
-  .tech-marquee-group {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
+    box-shadow: var(--shadow-card-subtle);
   }
 
   .field-label {
@@ -70,15 +56,6 @@
   }
 }
 
-@keyframes tech-marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @keyframes stack-drift {
   0%,
   100% {
@@ -96,8 +73,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .card-glow-subtle,
-  [data-slot="button"][data-variant="default"],
-  .tech-marquee-track {
+  [data-slot="button"][data-variant="default"] {
     animation: none !important;
   }
 
@@ -107,17 +83,6 @@
 
   .card-glow-subtle {
     box-shadow: var(--shadow-card-subtle);
-  }
-
-  .tech-marquee-track {
-    flex-wrap: wrap;
-    width: 100%;
-    justify-content: center;
-    gap: 0.5rem;
-  }
-
-  .tech-marquee-group[aria-hidden="true"] {
-    display: none;
   }
 
   /* Kill hover scale / lift micro-interactions */

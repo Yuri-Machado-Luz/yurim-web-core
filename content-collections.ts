@@ -41,6 +41,8 @@ const posts = defineCollection({
     pubDate: z.string().optional(),
     updatedAt: z.string().optional(),
     liveLink: z.string().optional(),
+    role: z.string().optional(),
+    stack: z.array(z.string()).optional(),
     content: z.string(),
   }),
   transform: async (post, context) => {

@@ -52,6 +52,12 @@ export default async function HomePage({ params }: LocalePageProps) {
     getTranslations({ locale, namespace: "shared" }),
   ]);
 
+  const facts = home.raw("facts") as { period: string; text: string }[];
+  const stackCards = home.raw("stackCards") as {
+    icon: string;
+    name: string;
+    text: string;
+  }[];
   const aboutTeaser = home.raw("aboutTeaser") as {
     title: string;
     body: string;
@@ -65,7 +71,7 @@ export default async function HomePage({ params }: LocalePageProps) {
 
         <div className="grid w-full flex-1 content-center gap-12">
           <div className="flex flex-col gap-6">
-            <FadeIn delay={0.05}>
+            <FadeIn delay={0}>
               <div className="border-border bg-secondary/50 inline-flex w-fit items-center gap-2 rounded-full border px-4 py-2">
                 <span className="relative flex h-2 w-2">
                   <span className="bg-primary absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 motion-reduce:animate-none" />
@@ -81,12 +87,7 @@ export default async function HomePage({ params }: LocalePageProps) {
               title={home("title")}
               className="font-heading text-foreground max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl md:text-7xl"
             />
-            <FadeIn delay={0.25}>
-              <p className="text-muted-foreground max-w-xl text-lg">
-                {home("description")}
-              </p>
-            </FadeIn>
-            <FadeIn delay={0.32}>
+            <FadeIn delay={0.3}>
               <p className="text-muted-foreground max-w-xl text-base sm:text-lg">
                 {home("paragraph")}
               </p>
@@ -111,21 +112,40 @@ export default async function HomePage({ params }: LocalePageProps) {
                 <SocialLinks size="4xl" className="sm:hidden" />
               </div>
             </HeroActions>
+            <FadeIn delay={0.45}>
+              <ul className="border-border max-w-xl divide-y border-y">
+                {facts.map((fact) => (
+                  <li
+                    key={fact.period + fact.text}
+                    className="flex gap-4 py-2 text-sm"
+                  >
+                    <span className="text-muted-foreground w-24 shrink-0 font-mono text-xs leading-5">
+                      {fact.period}
+                    </span>
+                    <span className="text-foreground">{fact.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </FadeIn>
           </div>
         </div>
 
         <FadeIn
-          delay={0.55}
+          delay={0.6}
           className="mt-20 w-full shrink-0 pt-4 sm:mt-24 md:mt-28 lg:mt-32"
         >
-          <TechStack />
+          <TechStack items={stackCards} />
         </FadeIn>
       </section>
 
       <MotionSection className="flex flex-col gap-6 pt-8 pb-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <h2 className="font-heading text-foreground text-3xl font-semibold md:text-4xl">
+            <h2 className="font-heading text-foreground flex items-center gap-3 text-3xl font-semibold md:text-4xl">
+              <span
+                aria-hidden="true"
+                className="bg-primary h-8 w-1 shrink-0"
+              />
               {home("featuredHeading")}
             </h2>
             <p className="text-muted-foreground mt-2 text-base md:text-lg">
@@ -189,7 +209,8 @@ export default async function HomePage({ params }: LocalePageProps) {
       </MotionSection>
 
       <MotionSection className="flex flex-col items-center gap-5 py-16 text-center md:py-24">
-        <h2 className="font-heading text-foreground max-w-xl text-3xl font-semibold md:text-4xl">
+        <h2 className="font-heading text-foreground flex max-w-xl items-center gap-3 text-3xl font-semibold md:text-4xl">
+          <span aria-hidden="true" className="bg-primary h-8 w-1 shrink-0" />
           {aboutTeaser.title}
         </h2>
         <Button asChild size="lg" className="min-w-42 tracking-wide">

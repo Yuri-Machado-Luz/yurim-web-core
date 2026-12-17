@@ -2,7 +2,6 @@
   "metaTitle": "Portfolio",
   "title": "Yuri Machado Luz",
   "badge": "Full-stack developer",
-  "description": "Web systems, APIs, and automations.",
   "paragraph": "Independent consultant and developer. Stints at IBM, Cielo, and Santander. Web systems, APIs, and automations.",
   "primaryAction": "About",
   "secondaryAction": "Projects",
@@ -12,9 +11,63 @@
   "recentWritingHeading": "Recent publications",
   "viewAllPosts": "View publications",
   "aboutTeaser": {
-    "title": "The person behind the code",
+    "title": "About",
     "body": "Background, stack, and education: what I built and where I worked.",
     "cta": "About me"
   },
-  "metaDescription": "Yuri Machado Luz — full-stack developer in São Paulo, Brazil. Web systems, APIs, and automations with React, Next.js, and TypeScript."
+  "metaDescription": "Yuri Machado Luz — full-stack developer in São Paulo, Brazil. Web systems, APIs, and automations with React, Next.js, and TypeScript.",
+  "facts": [
+    {
+      "period": "2022–now",
+      "text": "Independent full-stack developer"
+    },
+    {
+      "period": "2024–2025",
+      "text": "IBM, processes and automation: onboarding from 7 to 3 days, about 1,200 processes a month"
+    },
+    {
+      "period": "2021–2022",
+      "text": "Cielo, back office"
+    },
+    {
+      "period": "2020–2021",
+      "text": "Santander, N2 technical support"
+    },
+    {
+      "period": "2020–now",
+      "text": "Design and writing"
+    }
+  ],
+  "stackCards": [
+    {
+      "icon": "nextjs",
+      "name": "Next.js 16",
+      "text": "App Router and Server Components on this site and in the systems in use."
+    },
+    {
+      "icon": "typescript",
+      "name": "TypeScript",
+      "text": "End-to-end typing, from database to interface."
+    },
+    {
+      "icon": "react",
+      "name": "React 19",
+      "text": "Interface of the systems and of this site."
+    },
+    {
+      "icon": "supabase",
+      "name": "Supabase",
+      "text": "PostgreSQL, Auth, and RLS in the inventory system."
+    },
+    {
+      "icon": "python",
+      "name": "Python",
+      "text": "Process automation and bulk archiving."
+    },
+    {
+      "icon": "vercel",
+      "name": "Vercel",
+      "text": "Deploy and previews for this site and the systems."
+    }
+  ]
 }
