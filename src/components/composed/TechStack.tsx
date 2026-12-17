@@ -42,7 +42,7 @@ function StackList({
         return (
           <li
             key={item.name}
-            className="border-border bg-secondary/50 hover:border-primary/60 flex w-64 shrink-0 items-start gap-3 rounded-lg border px-4 py-4 transition duration-300 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-72"
+            className="border-border bg-secondary/50 flex w-64 shrink-0 items-start gap-3 rounded-lg border px-4 py-4 sm:w-72"
           >
             <span className="flex size-6 shrink-0 items-center justify-center">
               <Svg className="size-6" aria-hidden="true" />

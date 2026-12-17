@@ -85,63 +85,69 @@ export default async function ContactPage({ params }: LocalePageProps) {
             />
           </Suspense>
         </FadeIn>
-        <FadeIn className="flex flex-col gap-4 md:gap-5">
+        <FadeIn delay={0.18} className="flex flex-col gap-4 md:gap-5">
           <section className="flex flex-col gap-2.5">
             <h2 className="text-foreground text-lg font-semibold">
               {contact("infoTitle")}
             </h2>
             <ul className="flex flex-col gap-2">
               <li>
-                <a
-                  href={`mailto:${SITE.social.email}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="surface-glass surface-row card-glow-subtle !p-3"
-                >
-                  <Mail className="text-muted-foreground size-4 shrink-0" />
-                  <span className="min-w-0 flex-1">
-                    <span className="field-label block text-xs">
-                      {contact("emailLabel")}
+                <FadeIn delay={0.26}>
+                  <a
+                    href={`mailto:${SITE.social.email}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="surface-glass surface-row card-glow-subtle group !p-3 transition-[transform,background-color] duration-300 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  >
+                    <Mail className="text-muted-foreground group-hover:text-foreground size-4 shrink-0 transition-[transform,color] duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:scale-100" />
+                    <span className="min-w-0 flex-1">
+                      <span className="field-label block text-xs">
+                        {contact("emailLabel")}
+                      </span>
+                      <span className="text-foreground block text-sm font-medium">
+                        {SITE.social.email}
+                      </span>
                     </span>
-                    <span className="text-foreground block text-sm font-medium">
-                      {SITE.social.email}
-                    </span>
-                  </span>
-                </a>
+                  </a>
+                </FadeIn>
               </li>
               <li>
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="surface-glass surface-row card-glow-subtle !p-3"
-                >
-                  <Icon
-                    name="whatsapp"
-                    className="text-muted-foreground size-4"
-                  />
-                  <span className="min-w-0 flex-1">
-                    <span className="field-label block text-xs">
-                      {contact("whatsappLabel")}
+                <FadeIn delay={0.34}>
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="surface-glass surface-row card-glow-subtle group !p-3 transition-[transform,background-color] duration-300 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  >
+                    <Icon
+                      name="whatsapp"
+                      className="text-muted-foreground group-hover:text-foreground size-4 transition-[transform,color] duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:scale-100"
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className="field-label block text-xs">
+                        {contact("whatsappLabel")}
+                      </span>
+                      <span className="text-foreground block text-sm font-medium">
+                        {SITE.social.phone}
+                      </span>
                     </span>
-                    <span className="text-foreground block text-sm font-medium">
-                      {SITE.social.phone}
-                    </span>
-                  </span>
-                </a>
+                  </a>
+                </FadeIn>
               </li>
               <li>
-                <address className="border-border/60 flex items-center gap-3 rounded-xl border border-dashed p-3 not-italic">
-                  <MapPin className="text-muted-foreground size-4 shrink-0" />
-                  <span>
-                    <span className="field-label block text-xs">
-                      {contact("locationLabel")}
+                <FadeIn delay={0.42}>
+                  <address className="border-border/60 flex items-center gap-3 rounded-xl border border-dashed p-3 not-italic">
+                    <MapPin className="text-muted-foreground size-4 shrink-0" />
+                    <span>
+                      <span className="field-label block text-xs">
+                        {contact("locationLabel")}
+                      </span>
+                      <span className="text-foreground block text-sm font-medium">
+                        {contact("location")}
+                      </span>
                     </span>
-                    <span className="text-foreground block text-sm font-medium">
-                      {contact("location")}
-                    </span>
-                  </span>
-                </address>
+                  </address>
+                </FadeIn>
               </li>
             </ul>
           </section>

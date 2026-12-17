@@ -22,7 +22,7 @@ export function useNavbarScroll(): NavbarScrollState {
 
   useEffect(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let lastY = window.scrollY;
+    let anchorY = window.scrollY;
     let hidden = false;
     let frame = 0;
 
@@ -38,25 +38,29 @@ export function useNavbarScroll(): NavbarScrollState {
 
     const update = () => {
       const y = Math.max(0, window.scrollY);
-      const delta = y - lastY;
+      const delta = y - anchorY;
       const scrolled = y > TOP_OFFSET;
 
       if (motionQuery.matches) {
         apply({ hidden: false, scrolled });
-        lastY = y;
+        anchorY = y;
         return;
       }
 
       if (y <= TOP_OFFSET) {
         hidden = false;
+        anchorY = y;
       } else if (delta > DELTA_THRESHOLD) {
         hidden = true;
+        anchorY = y;
       } else if (delta < -DELTA_THRESHOLD) {
         hidden = false;
+        anchorY = y;
       }
+      // Sem cruzar o limiar, a âncora fica: scroll lento acumula
+      // até disparar, em vez de zerar a cada frame.
 
       apply({ hidden, scrolled });
-      lastY = y;
     };
 
     const onScroll = () => {

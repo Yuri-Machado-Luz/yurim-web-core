@@ -1,18 +1,21 @@
 import type { Transition, Variants } from "motion/react";
 
-// Curva e durações do Reveal da referência: entrada longa, desaceleração suave.
+// Sistema de movimento: uma curva para entradas/saídas e um spring por papel.
+// Reveal sempre uma vez só (viewportOnce); reduced-motion corta tudo.
+
 export const easeOut: Transition = {
   duration: 0.55,
   ease: [0.22, 1, 0.36, 1],
 };
 
+// Indicador de aba e gestos curtos: spring firme, sem overshoot visível.
 export const springSoft: Transition = {
   type: "spring",
   stiffness: 260,
   damping: 24,
 };
 
-// Cards: spring da referência (160/18), um pouco mais contido.
+// Cards e blocos: spring da referência (160/18), um pouco mais contido.
 export const springReveal: Transition = {
   type: "spring",
   stiffness: 160,
@@ -33,9 +36,12 @@ export const springHero: Transition = {
   damping: 16,
 };
 
-export const fadeUpVariants: Variants = {
-  hidden: { y: 32, opacity: 0 },
-  visible: { y: 0, opacity: 1 },
+// Progresso ligado ao scroll (timeline, leitura): suaviza sem atrasar.
+export const springScroll: Transition = {
+  type: "spring",
+  stiffness: 120,
+  damping: 30,
+  restDelta: 0.001,
 };
 
 export const fadeLeftVariants: Variants = {
@@ -48,18 +54,34 @@ export const fadeRightVariants: Variants = {
   visible: { x: 0, opacity: 1 },
 };
 
-export const scaleInVariants: Variants = {
-  hidden: { scale: 0.96, opacity: 0 },
-  visible: { scale: 1, opacity: 1 },
-};
-
+// Conteúdo entra 0,08s depois do título da seção (cascata, sem dupla entrada).
 export const staggerContainer: Variants = {
   hidden: {},
   visible: {
     transition: {
       staggerChildren: 0.08,
+      delayChildren: 0.08,
+    },
+  },
+};
+
+// Coreografia única do hero: badge, título, parágrafo e ações em sequência.
+export const heroSequence: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.14,
       delayChildren: 0,
     },
+  },
+};
+
+export const heroItem: Variants = {
+  hidden: { y: 24, opacity: 0 },
+  visible: {
+    y: 0,
+    opacity: 1,
+    transition: springHero,
   },
 };
 
@@ -68,7 +90,7 @@ export const heroWordContainer: Variants = {
   visible: {
     transition: {
       staggerChildren: 0.09,
-      delayChildren: 0.15,
+      delayChildren: 0,
     },
   },
 };

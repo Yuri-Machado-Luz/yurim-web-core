@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Icon } from "@/components/composed/Icons";
+import { FadeIn } from "@/components/composed/motion/FadeIn";
+import { ReadingProgress } from "@/components/composed/motion/ReadingProgress";
 import { PageHeader } from "@/components/composed/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -87,31 +89,37 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   return (
     <>
-      <Breadcrumb className="pt-10">
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href={isCase ? "/projetos" : "/blog"}>
-                {isCase
-                  ? shared("navigation.projects")
-                  : shared("navigation.blog")}
-              </Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{post.title}</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <ReadingProgress />
+      <FadeIn>
+        <Breadcrumb className="pt-10">
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link href={isCase ? "/projetos" : "/blog"}>
+                  {isCase
+                    ? shared("navigation.projects")
+                    : shared("navigation.blog")}
+                </Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>{post.title}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </FadeIn>
 
-      <PageHeader
-        title={post.title}
-        description={post.description}
-        className="gap-2 pt-4 md:pt-6"
-      />
+      <FadeIn delay={0.08}>
+        <PageHeader
+          title={post.title}
+          description={post.description}
+          className="gap-2 pt-4 md:pt-6"
+        />
+      </FadeIn>
 
-      <section
+      <FadeIn
+        delay={0.16}
         className={cn(
           "mt-2 flex flex-wrap items-center gap-2",
           isCase &&
@@ -170,7 +178,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             ) : null}
           </div>
         ) : null}
-      </section>
+      </FadeIn>
 
       <Separator className="my-1" />
 
@@ -191,7 +199,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             ))}
             <p className="mb-0!">
               <Link
-                href="/blog/dando-um-tempo"
+                href="/blog/changelog"
                 className="font-semibold text-white/80 underline-offset-4 hover:underline"
               >
                 {postCopy("outdatedProjectLink")}
