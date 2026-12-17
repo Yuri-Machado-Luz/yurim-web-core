@@ -1,6 +1,6 @@
 ---
 title: Meu portfólio
-description: "Este site. Portfólio, blog e projetos num app Next.js só."
+description: "Este site. Portfólio, blog e projetos em uma única aplicação."
 draft: false
 status: ativo
 order: 1
@@ -11,16 +11,32 @@ github: "https://github.com/Yuri-Machado-Luz/yurim-web-core"
 liveLink: "https://www.yurimachado.dev.br"
 ---
 
-Este site, em produção. Portfólio, blog e projetos no mesmo app Next.js.
+Este site.
 
-## Decisões
+Portfólio, blog e projetos em uma única aplicação.
 
-- Imagens de compartilhamento geradas no servidor, sem foto.
-- Formulário com endpoint próprio. As chaves do serviço de e-mail ficam no servidor.
-- Português sem prefixo, inglês em `/en`. Blog só em português.
+Ele evolui junto comigo. Cinco gerações até aqui:
 
-## Stack
+- **v1** — React puro.
+- **v2** — Quartz, a partir das minhas notas.
+- **v3** — Astro, portfólio e blog juntos.
+- **v4** — cisão: portfólio em Next.js, blog separado.
+- **v5** — unificação: tudo de volta num app Next.js só. É a atual.
 
-Next.js 16, React 19, TypeScript, Tailwind CSS v4, Vercel.
+## O que tem aqui
 
-Código aberto para estudo no GitHub.
+- Portfólio em português e inglês. Português na raiz, inglês em `/en`.
+- Blog só em português.
+- Projetos com case: problema, o que eu fiz, resultado.
+- Currículo para baixar em PDF, DOCX, JSON e YAML.
+- Formulário de contato próprio. A mensagem cai no meu e-mail.
+
+## Como roda
+
+- Next.js 16, React 19, TypeScript, Tailwind CSS v4, Vercel.
+- Conteúdo em Markdown no repositório, validado no build. Sem CMS: publicar é commitar.
+- Imagem de compartilhamento gerada por seção, no servidor.
+- Medição de visitas anônima, sem cookies.
+- 38 testes, CI a cada mudança, versão com changelog. Decisões técnicas registradas em `docs/adr`.
+
+Código no GitHub.
