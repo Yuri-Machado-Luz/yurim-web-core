@@ -1,7 +1,7 @@
 ---
 title: Automação de onboarding
-description: "Onboarding de 7 para 3 dias. Python, SOPs e Excel/VBA."
-draft: true
+description: "Automação do processo de onboarding em operação de BPO. Tempo de integração de 7 para 3 dias."
+draft: false
 status: arquivado
 order: 3
 featured: true
@@ -9,25 +9,18 @@ pubDate: 2026-12-16
 updatedAt: 2026-12-16
 ---
 
-**Período:** dez/2024 a abr/2025 · **Papel:** processos e automação, função administrativa
+Automação do processo de onboarding em operação de BPO. Cliente omitido.
 
-Trabalho anterior, em operação administrativa. Empresa e cliente ficam fora daqui. A operação tratava cerca de 1.200 processos por mês.
+## O problema
 
-## Problema
+A integração de novos colaboradores levava 7 dias, com etapas manuais e retrabalho entre áreas.
 
-Integrar uma pessoa nova levava 7 dias. O processo tinha validação de documentos por tipo, arquivo organizado por data, nome e tipo, e acompanhamento até o fechamento. Boa parte era manual.
+## O que foi feito
 
-## Decisões
-
-- Escrevi scripts em Python para extrair e arquivar documentos, com validação do tipo de cada um.
-- Documentei as exceções em SOPs. O caminho comum ficou automatizado. O resto seguiu um passo a passo escrito.
-- Montei um dashboard em Excel/VBA ligado ao sistema de tickets. A equipe acompanhava o andamento sem perguntar um a um.
-- Na migração de sistemas, validei e reconciliei os dados antes da virada.
+- Mapeamento do processo e dos gargalos
+- Automação das etapas repetitivas
+- Procedimentos documentados para a equipe
 
 ## Resultado
 
-Onboarding de 7 para 3 dias, redução de 57%. Processo documentado e andamento visível para a equipe.
-
-## Stack
-
-Python · Excel/VBA · SOPs · mapeamento de processos
+Tempo de onboarding de 7 para 3 dias. Volume de cerca de 1.200 processos por mês na operação.

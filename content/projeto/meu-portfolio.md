@@ -1,8 +1,8 @@
 ---
 title: Meu portfólio
-description: Veja o processo de desenvolvimento deste site.
+description: "Documentação do processo de desenvolvimento deste site. Next.js, blog e projetos no mesmo app."
 draft: false
-status: desatualizado
+status: ativo
 order: 1
 featured: true
 github: "https://github.com/Yuri-Machado-Luz/yurim-web-core"
@@ -27,3 +27,5 @@ Documentação do **portfólio** em `www.yurimachado.dev.br`. O blog agora vive 
 - `/projetos`, `/sobre`, `/servicos`, `/contato`
 - `/blog`, `/blog/{format}/{slug}`, `/blog/tags/{tag}`
 - Prefixo `/en/*` para inglês
+- Imagens OG geradas no servidor, sem foto
+- Formulário de contato com endpoint próprio
