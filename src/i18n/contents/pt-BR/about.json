@@ -33,7 +33,9 @@
   "bioLong": [
     {
       "title": "2001",
-      "paragraphs": ["Nasci em Santo André, São Paulo."]
+      "paragraphs": [
+        "Nasci em Santo André, São Paulo."
+      ]
     },
     {
       "title": "2004",
@@ -43,7 +45,9 @@
     },
     {
       "title": "2005",
-      "paragraphs": ["Adotei um companheiro para a vida: meu gato, o Stitch."]
+      "paragraphs": [
+        "Adotei um companheiro para a vida: meu gato, o Stitch."
+      ]
     },
     {
       "title": "2008",
@@ -76,6 +80,12 @@
       ]
     },
     {
+      "title": "2019",
+      "paragraphs": [
+        "Fui morar sozinho pela primeira vez."
+      ]
+    },
+    {
       "title": "2020",
       "paragraphs": [
         "Comecei no suporte técnico do Santander, atendendo gente com problema. Foi ali que entendi como sistema grande falha na prática.",
@@ -94,7 +104,6 @@
     {
       "title": "2022",
       "paragraphs": [
-        "Fui morar sozinho pela primeira vez.",
         "Comecei a trabalhar por conta própria com desenvolvimento: sites, portfólios, sistemas internos, integrações. A parte difícil nunca foi o código, e sim entender o que a pessoa precisava antes de construir.",
         "Foi também o ano em que meu cachorro, que ficou comigo por 17 anos, faleceu.",
         "Na época, também fazia consultoria para relatórios acadêmicos em várias áreas, além da Psicologia."
@@ -103,6 +112,7 @@
     {
       "title": "2023",
       "paragraphs": [
+        "Interrompi a Psicologia no oitavo semestre.",
         "Me aventurei a aprender marcenaria e escultura em gesso, entre outras empreitadas artísticas.",
         "Acabei adoecendo, por vários problemas, e precisei dar um tempo nos trabalhos de desenvolvimento."
       ]
@@ -110,7 +120,7 @@
     {
       "title": "2024",
       "paragraphs": [
-        "Minha vida virou de ponta cabeça. Interrompi a Psicologia no oitavo semestre e voltei a dividir moradia com minha mãe. Desde então, estou num processo de me reencontrar.",
+        "Minha vida virou de ponta cabeça. Voltei a dividir moradia com minha mãe. Desde então, estou num processo de me reencontrar.",
         "Entrei na IBM, em processos e automação. Redesenhei os processos de um setor inteiro, automatizei com Python o que era repetitivo e escrevi a documentação que faltava. Aprendi tudo isso no meio do caos.",
         "Depois, voltei a trabalhar por conta própria e a aceitar projetos externos."
       ]
@@ -128,7 +138,7 @@
       "paragraphs": [
         "Construí o sistema de estoque e vendas de duas lojas, os dois em uso todo dia. É o projeto que mais me ensinou, porque erro ali aparece na hora, sem margem para gambiarra.",
         "Meu portfólio chegou à quinta geração. Eu refaço sempre que aprendo algo que muda meu jeito de construir.",
-        "O Stitch ficou comigo por 22 anos, praticamente a vida toda, e faleceu em 08 dezembro de 2026. Será um amigo que permanecerá para sempre na memória."
+        "O Stitch ficou comigo por 22 anos, praticamente a vida toda, e faleceu em 08 de dezembro de 2026. Será um amigo que permanecerá para sempre na memória."
       ]
     },
     {

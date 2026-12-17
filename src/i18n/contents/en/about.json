@@ -33,7 +33,9 @@
   "bioLong": [
     {
       "title": "2001",
-      "paragraphs": ["I was born in Santo André, São Paulo."]
+      "paragraphs": [
+        "I was born in Santo André, São Paulo."
+      ]
     },
     {
       "title": "2004",
@@ -43,7 +45,9 @@
     },
     {
       "title": "2005",
-      "paragraphs": ["I adopted a companion for life: my cat, Stitch."]
+      "paragraphs": [
+        "I adopted a companion for life: my cat, Stitch."
+      ]
     },
     {
       "title": "2008",
@@ -76,6 +80,12 @@
       ]
     },
     {
+      "title": "2019",
+      "paragraphs": [
+        "I moved out on my own for the first time."
+      ]
+    },
+    {
       "title": "2020",
       "paragraphs": [
         "I started in technical support at Santander, helping people with problems. That's where I understood how big systems fail in practice.",
@@ -94,7 +104,6 @@
     {
       "title": "2022",
       "paragraphs": [
-        "I moved out on my own for the first time.",
         "I started working independently with development: sites, portfolios, internal systems, integrations. The hard part was never the code; it was understanding what the person needed before building.",
         "That was also the year my dog, who was with me for 17 years, passed away.",
         "At the time, I also consulted on academic reports in several areas, beyond Psychology."
@@ -103,6 +112,7 @@
     {
       "title": "2023",
       "paragraphs": [
+        "I left Psychology in the eighth semester.",
         "I ventured into woodworking and plaster sculpture, among other artistic undertakings.",
         "I ended up getting sick, from several problems, and had to take a break from development work."
       ]
@@ -110,7 +120,7 @@
     {
       "title": "2024",
       "paragraphs": [
-        "My life turned upside down. I left Psychology in the eighth semester and went back to sharing a home with my mother. Since then, I've been in a process of finding myself again.",
+        "My life turned upside down. I went back to sharing a home with my mother. Since then, I've been in a process of finding myself again.",
         "I joined IBM, in processes and automation. I redesigned the processes of a whole department, automated the repetitive parts with Python, and wrote the missing documentation. I learned all of that in the middle of chaos.",
         "After that, I went back to working independently and taking on outside projects."
       ]
