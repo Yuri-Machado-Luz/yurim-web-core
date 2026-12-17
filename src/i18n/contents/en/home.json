@@ -42,32 +42,52 @@
     {
       "icon": "nextjs",
       "name": "Next.js 16",
-      "text": "App Router and Server Components on this site and in the systems in use."
-    },
-    {
-      "icon": "typescript",
-      "name": "TypeScript",
-      "text": "End-to-end typing, from database to interface."
+      "text": "Applications with App Router, server rendering, and technical SEO."
     },
     {
       "icon": "react",
       "name": "React 19",
-      "text": "Interface of the systems and of this site."
+      "text": "Building interfaces with reusable components and well-organized state."
     },
     {
-      "icon": "supabase",
-      "name": "Supabase",
-      "text": "PostgreSQL, Auth, and RLS in the inventory system."
+      "icon": "typescript",
+      "name": "TypeScript",
+      "text": "Strict typing from the database to the interface to keep code predictable."
+    },
+    {
+      "icon": "tailwind",
+      "name": "Tailwind CSS v4",
+      "text": "Styling with consistent tokens, controlled spacing, and responsive layout."
+    },
+    {
+      "icon": "nodejs",
+      "name": "Node.js",
+      "text": "Running APIs, background routines, and integrations with external services."
     },
     {
       "icon": "python",
       "name": "Python",
-      "text": "Process automation and bulk archiving."
+      "text": "Process automation, spreadsheet handling, and bulk archiving."
+    },
+    {
+      "icon": "supabase",
+      "name": "Supabase",
+      "text": "PostgreSQL with authentication, storage, and row-level access rules."
+    },
+    {
+      "icon": "postgresql",
+      "name": "PostgreSQL",
+      "text": "Main relational database with clean modeling and query-oriented indexes."
     },
     {
       "icon": "vercel",
       "name": "Vercel",
-      "text": "Deploy and previews for this site and the systems."
+      "text": "Continuous deployment with preview environments before going to production."
+    },
+    {
+      "icon": "git",
+      "name": "Git",
+      "text": "Daily versioning with organized branches and continuous integration."
     }
   ]
 }

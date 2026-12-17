@@ -103,7 +103,7 @@
 }
 
 .stack-marquee-track {
-  animation: stack-marquee 36s linear infinite;
+  animation: stack-marquee 60s linear infinite;
   will-change: transform;
 }
 
