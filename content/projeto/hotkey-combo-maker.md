@@ -1,16 +1,14 @@
 ---
 title: Hotkey Combo Maker
-description: "Atalhos do Windows viram conflito quando cada programa quer as mesmas combinações de teclas."
+description: "Sistema de atalhos AutoHotkey v2 com acumulação de modificadores. Combo mode ativado por gesto: sem conflito com atalhos do sistema."
 status: desatualizado
 draft: false
-order: 11
+order: 2
 featured: false
 github: "https://github.com/Yuri-Machado-Luz/tool-autohotkey-macros"
 pubDate: 2026-03-17
 updatedAt: 2026-03-23
 ---
-
-**Lab e arquivo** — ferramenta de outra fase, mantida como registro. Não representa minha stack atual.
 
 Scripts AutoHotkey v2 para Windows, organizados em módulos plug-and-play. O projeto principal é o **Hotkey Combo Maker**: um sistema de atalhos com acumulação de modificadores.
 

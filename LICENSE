@@ -1,0 +1,50 @@
+Licença de uso restrito — yurim-web-core
+
+Copyright © 2026 Yuri Machado Luz. Todos os direitos reservados.
+
+Este repositório contém o código-fonte e o conteúdo do site pessoal de
+Yuri Machado Luz (https://www.yurimachado.dev.br). Ele é publicado para
+transparência e estudo, e não sob uma licença open source.
+
+1. O que é permitido
+
+   Ler, estudar e executar localmente o código-fonte deste repositório
+   para fins pessoais de aprendizado, sem fins comerciais.
+
+2. O que não é permitido sem autorização prévia e por escrito do autor
+
+   a) Usar o código, no todo ou em parte, para fins comerciais, direta ou
+      indiretamente, incluindo em produtos, serviços ou trabalhos para
+      terceiros;
+   b) Copiar, redistribuir, publicar, sublicenciar ou disponibilizar o
+      código a terceiros, com ou sem modificações;
+   c) Usar o conteúdo editorial do site — textos, posts, descrições e
+      demais escritos — em qualquer outro lugar;
+   d) Usar a identidade visual do site — nome, logo, design, layout,
+      cores, tipografia e demais elementos de marca — de forma que possa
+      ser confundida com o site original ou com o trabalho do autor;
+   e) Remover ou alterar avisos de direitos autorais.
+
+3. Dependências de terceiros
+
+   Bibliotecas e demais dependências usadas por este projeto continuam
+   sob as licenças dos respectivos autores. Esta licença se aplica apenas
+   ao código e ao conteúdo de autoria de Yuri Machado Luz.
+
+4. Sem garantias
+
+   O código é disponibilizado "como está", sem garantias de qualquer
+   natureza, expressas ou implícitas. Em nenhuma hipótese o autor será
+   responsável por danos decorrentes do uso ou da impossibilidade de uso
+   deste material.
+
+Para pedir autorização de uso fora do permitido acima, entre em contato
+pelo site: https://www.yurimachado.dev.br/contato
+
+---
+
+Summary in English: this is a personal website published for reading and
+study only. Commercial use, redistribution, sublicensing, and reuse of
+the editorial content or visual identity are not permitted without prior
+written permission from Yuri Machado Luz. The code is provided "as is",
+without warranties of any kind.

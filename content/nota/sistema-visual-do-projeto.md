@@ -1,5 +1,4 @@
 ---
-featured: true
 title: Sistema visual do projeto
 description: Tokens CSS com Tailwind v4, paleta de cores, tipografia e componentes semânticos adotados no site.
 draft: false
