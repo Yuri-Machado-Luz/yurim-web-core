@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 
-import { NotFoundView } from "@/components/composed";
+import { NotFoundView } from "@/components/composed/NotFoundView";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 

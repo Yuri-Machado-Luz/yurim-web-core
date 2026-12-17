@@ -4,10 +4,13 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
 
-import { PageShell } from "@/components/composed";
-import { Toaster } from "@/components/ui";
+import { PageShell } from "@/components/composed/PageShell";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { personJsonLd, rootMetadata, SITE } from "@/meta";
@@ -80,6 +83,7 @@ export default async function LocaleLayout({
 
   const messages = await getMessages();
   const clientMessages = { shared: messages.shared };
+  const shared = await getTranslations({ locale, namespace: "shared" });
 
   return (
     <html
@@ -96,8 +100,15 @@ export default async function LocaleLayout({
       </head>
       <body className="text-foreground flex min-h-full flex-col">
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
+          {/* Primeiro elemento focável: pula a navegação e vai direto
+              ao conteúdo (id em MainSurface). */}
+          <a
+            href="#main-content"
+            className="focus:border-border focus:bg-background focus:text-foreground focus:outline-ring sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:border focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:outline-2 focus:outline-offset-2"
+          >
+            {shared("navigation.skipToContent")}
+          </a>
           <PageShell>{children}</PageShell>
-          <Toaster theme="dark" />
         </NextIntlClientProvider>
       </body>
     </html>

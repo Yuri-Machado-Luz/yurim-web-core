@@ -1,21 +1,23 @@
 import { MDXContent } from "@content-collections/mdx/react";
+import { TriangleAlert } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { PageHeader } from "@/components/composed";
+import { PageHeader } from "@/components/composed/PageHeader";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
 import {
-  Badge,
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-  Separator,
-} from "@/components/ui";
+} from "@/components/ui/breadcrumb";
+import { Separator } from "@/components/ui/separator";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { POST_CURATION } from "@/components/composed/PostCard";
+import { STATUS_KEY_MAP } from "@/i18n/types";
 import { getPost, listPostMeta } from "@/lib/content";
 import { formatDate } from "@/lib/date";
 import { proseClassName } from "@/lib/prose";
@@ -67,14 +69,15 @@ export default async function BlogPostPage({ params }: PageProps) {
   const post = getPost(slug[0]);
   if (!post) notFound();
 
-  const [shared, postCopy, blog] = await Promise.all([
+  const [shared, postCopy] = await Promise.all([
     getTranslations({ locale, namespace: "shared" }),
     getTranslations({ locale, namespace: "post" }),
-    getTranslations({ locale, namespace: "blog" }),
   ]);
 
-  const curation = POST_CURATION[post.slug];
-  const languageNote = postCopy("languageNote");
+  const outdatedDisclaimer = postCopy.raw(
+    "outdatedProjectDisclaimer",
+  ) as string[];
+  const statusKey = post.status ? STATUS_KEY_MAP[post.status] : undefined;
 
   return (
     <>
@@ -99,51 +102,46 @@ export default async function BlogPostPage({ params }: PageProps) {
       />
 
       <section className="mt-2 flex flex-wrap items-center gap-2">
-        {curation ? (
-          <Badge variant="outline">
-            {blog(`categories.${curation.category}`)}
-          </Badge>
-        ) : null}
-        {curation ? (
-          <Badge variant="secondary">
-            {blog(`maturity.${curation.maturity}`)}
-          </Badge>
-        ) : null}
-        {post.status === "arquivado" ? (
-          <Badge variant="secondary">{postCopy("archived")}</Badge>
+        {statusKey ? (
+          <Badge variant="destructive">{shared(`status.${statusKey}`)}</Badge>
         ) : null}
         {post.pubDate ? (
           <time
             className="text-muted-foreground text-sm"
             dateTime={post.pubDate}
           >
-            {postCopy("publishedOn", {
-              date: formatDate(post.pubDate, locale),
-            })}
-          </time>
-        ) : null}
-        {post.updatedAt ? (
-          <time
-            className="text-muted-foreground text-sm"
-            dateTime={post.updatedAt}
-          >
-            {postCopy("revisedOn", {
-              date: formatDate(post.updatedAt, locale),
-            })}
+            {formatDate(post.pubDate, locale)}
           </time>
         ) : null}
       </section>
 
       <Separator className="my-1" />
 
-      {languageNote ? (
-        <p className="text-muted-foreground mb-8 text-sm">{languageNote}</p>
-      ) : null}
-
       {post.status === "desatualizado" ? (
-        <p className="text-muted-foreground border-border/60 mb-8 rounded-xl border px-5 py-4 text-sm">
-          {postCopy("outdatedNote")}
-        </p>
+        <Alert
+          variant="destructive"
+          className="border-destructive/40 bg-destructive/10 mb-8 gap-2 px-5 py-4 shadow-[0_0_24px_color-mix(in_srgb,var(--destructive)_18%,transparent)]"
+        >
+          <TriangleAlert className="size-5" aria-hidden />
+          <AlertTitle className="text-destructive text-base font-semibold tracking-wide uppercase">
+            {postCopy("outdatedWarningTitle")}
+          </AlertTitle>
+          <AlertDescription className="text-destructive mt-1 flex flex-col gap-3">
+            {outdatedDisclaimer.map((line) => (
+              <p key={line} className="mb-0!">
+                {line}
+              </p>
+            ))}
+            <p className="mb-0!">
+              <Link
+                href="/blog/dando-um-tempo"
+                className="font-semibold text-white/80 underline-offset-4 hover:underline"
+              >
+                {postCopy("outdatedProjectLink")}
+              </Link>
+            </p>
+          </AlertDescription>
+        </Alert>
       ) : null}
 
       <article className={proseClassName}>

@@ -30,8 +30,9 @@ const nextConfig: NextConfig = {
       "font-src 'self' data:",
       "style-src 'self' 'unsafe-inline'",
       "script-src 'self' 'unsafe-inline'",
-      // Formulário de contato envia direto para a API do EmailJS.
-      "connect-src 'self' https://api.emailjs.com",
+      // Contato passa por POST /api/contato (mesma origem); o
+      // EmailJS é chamado só pelo servidor, fora do browser.
+      "connect-src 'self'",
     ].join("; ");
 
     return [
