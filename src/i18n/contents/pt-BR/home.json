@@ -42,32 +42,52 @@
     {
       "icon": "nextjs",
       "name": "Next.js 16",
-      "text": "App Router e Server Components neste site e nos sistemas em uso."
-    },
-    {
-      "icon": "typescript",
-      "name": "TypeScript",
-      "text": "Tipagem de ponta a ponta, do banco à interface."
+      "text": "Aplicações com App Router, renderização no servidor e SEO técnico."
     },
     {
       "icon": "react",
       "name": "React 19",
-      "text": "Interface dos sistemas e deste site."
+      "text": "Criação de interfaces com componentes reutilizáveis e estado bem organizado."
     },
     {
-      "icon": "supabase",
-      "name": "Supabase",
-      "text": "PostgreSQL, Auth e RLS no sistema de inventário."
+      "icon": "typescript",
+      "name": "TypeScript",
+      "text": "Tipagem estrita do banco de dados até a interface para manter o código previsível."
+    },
+    {
+      "icon": "tailwind",
+      "name": "Tailwind CSS v4",
+      "text": "Estilização com tokens consistentes, espaçamento controlado e layout responsivo."
+    },
+    {
+      "icon": "nodejs",
+      "name": "Node.js",
+      "text": "Execução de APIs, rotinas em segundo plano e integrações com serviços externos."
     },
     {
       "icon": "python",
       "name": "Python",
-      "text": "Automação de processo e arquivamento em massa."
+      "text": "Automação de processos, tratamento de planilhas e arquivamento em massa."
+    },
+    {
+      "icon": "supabase",
+      "name": "Supabase",
+      "text": "PostgreSQL com autenticação, armazenamento e regras de acesso por linha."
+    },
+    {
+      "icon": "postgresql",
+      "name": "PostgreSQL",
+      "text": "Banco relacional principal com modelagem limpa e índices voltados às consultas."
     },
     {
       "icon": "vercel",
       "name": "Vercel",
-      "text": "Deploy e preview deste site e dos sistemas."
+      "text": "Deploy contínuo com ambientes de preview antes de ir para produção."
+    },
+    {
+      "icon": "git",
+      "name": "Git",
+      "text": "Versionamento diário com branches organizadas e integração contínua."
     }
   ]
 }
