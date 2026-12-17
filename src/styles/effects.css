@@ -92,3 +92,28 @@
     transform: none !important;
   }
 }
+
+@keyframes stack-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.stack-marquee-track {
+  animation: stack-marquee 36s linear infinite;
+  will-change: transform;
+}
+
+.stack-marquee:hover .stack-marquee-track,
+.stack-marquee:focus-within .stack-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-marquee-track {
+    animation: none;
+  }
+}

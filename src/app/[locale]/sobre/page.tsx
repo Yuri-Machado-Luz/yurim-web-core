@@ -5,6 +5,7 @@ import { ResumeDownloads } from "@/components/composed/ResumeDownloads";
 import { SocialLinks } from "@/components/composed/SocialLinks";
 import { FadeIn } from "@/components/composed/motion/FadeIn";
 import { StaggerGroup } from "@/components/composed/motion/StaggerGroup";
+import { SectionHeading } from "@/components/composed/motion/SectionHeading";
 import { StaggerItem } from "@/components/composed/motion/StaggerItem";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -114,11 +115,12 @@ export default async function AboutPage({ params }: LocalePageProps) {
       </header>
 
       <section className="flex flex-col gap-6">
-        <FadeIn>
-          <h2 className="font-heading text-foreground text-2xl font-semibold md:text-3xl">
-            {sections.bio}
-          </h2>
-        </FadeIn>
+        <SectionHeading
+          className="font-heading text-foreground text-2xl font-semibold md:text-3xl"
+          barClassName="h-7"
+        >
+          {sections.bio}
+        </SectionHeading>
         <StaggerGroup className="flex flex-col gap-5">
           {bio.map((paragraph) => (
             <StaggerItem
@@ -134,14 +136,17 @@ export default async function AboutPage({ params }: LocalePageProps) {
       </section>
 
       <section className="flex flex-col gap-6">
-        <FadeIn>
-          <div>
-            <h2 className="font-heading text-foreground text-2xl font-semibold md:text-3xl">
-              {sections.skills}
-            </h2>
+        <div>
+          <SectionHeading
+            className="font-heading text-foreground text-2xl font-semibold md:text-3xl"
+            barClassName="h-7"
+          >
+            {sections.skills}
+          </SectionHeading>
+          <FadeIn delay={0.15}>
             <p className="text-muted-foreground mt-2">{sections.skillsLead}</p>
-          </div>
-        </FadeIn>
+          </FadeIn>
+        </div>
         <StaggerGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {skillCategories.map((category) => (
             <StaggerItem
@@ -166,20 +171,22 @@ export default async function AboutPage({ params }: LocalePageProps) {
       </section>
 
       <section className="flex flex-col gap-8">
-        <FadeIn>
-          <h2 className="font-heading text-foreground text-2xl font-semibold md:text-3xl">
-            {sections.experience}
-          </h2>
-        </FadeIn>
+        <SectionHeading
+          className="font-heading text-foreground text-2xl font-semibold md:text-3xl"
+          barClassName="h-7"
+        >
+          {sections.experience}
+        </SectionHeading>
         <ExperienceTimeline items={experience} />
       </section>
 
       <section className="flex flex-col gap-6">
-        <FadeIn>
-          <h2 className="font-heading text-foreground text-2xl font-semibold md:text-3xl">
-            {sections.education}
-          </h2>
-        </FadeIn>
+        <SectionHeading
+          className="font-heading text-foreground text-2xl font-semibold md:text-3xl"
+          barClassName="h-7"
+        >
+          {sections.education}
+        </SectionHeading>
         <StaggerGroup className="grid gap-4 sm:grid-cols-2">
           {education.map((item) => (
             <StaggerItem
@@ -204,11 +211,12 @@ export default async function AboutPage({ params }: LocalePageProps) {
       </section>
 
       <section className="flex flex-col gap-6">
-        <FadeIn>
-          <h2 className="font-heading text-foreground text-2xl font-semibold md:text-3xl">
-            {sections.languages}
-          </h2>
-        </FadeIn>
+        <SectionHeading
+          className="font-heading text-foreground text-2xl font-semibold md:text-3xl"
+          barClassName="h-7"
+        >
+          {sections.languages}
+        </SectionHeading>
         <StaggerGroup className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {languages.map((item) => (
             <StaggerItem
@@ -230,7 +238,7 @@ export default async function AboutPage({ params }: LocalePageProps) {
 
       <Separator />
 
-      <FadeIn initial={{ y: 10 }} whileInView={{ y: 0 }}>
+      <FadeIn>
         <section className="flex min-h-[40vh] flex-col items-center justify-center gap-6 py-16 text-center">
           <h2 className="font-heading text-foreground text-3xl font-semibold md:text-4xl">
             {copy("ctaTitle")}

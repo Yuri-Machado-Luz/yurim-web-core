@@ -11,10 +11,9 @@ import {
 
 import { techIcons, type TechIconName } from "@/assets/icons/tech";
 import {
-  easeOut,
+  springReveal,
   fadeLeftVariants,
   fadeRightVariants,
-  staggerDelay,
 } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -316,8 +315,8 @@ export function ExperienceTimeline({ items }: ExperienceTimelineProps) {
             variants={enterVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-8%" }}
-            transition={{ ...easeOut, delay: staggerDelay(idx, 0.04) }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={springReveal}
           >
             {article}
           </motion.article>

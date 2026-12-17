@@ -13,7 +13,7 @@ type FadeInProps = HTMLMotionProps<"div"> & {
 export function FadeIn({
   children,
   delay = 0,
-  initial = { y: 20, opacity: 0 },
+  initial = { y: 32, opacity: 0 },
   whileInView = { y: 0, opacity: 1 },
   transition = springReveal,
   viewport = viewportOnce,

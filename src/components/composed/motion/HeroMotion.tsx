@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
-import { easeOut, heroWordContainer, heroWordItem } from "@/lib/motion";
+import { heroWordContainer, heroWordItem, springHero } from "@/lib/motion";
 
 type HeroTitleProps = {
   title: string;
@@ -53,9 +53,9 @@ export function HeroActions({ children, className }: HeroActionsProps) {
   return (
     <motion.div
       className={className}
-      initial={{ y: 12 }}
-      animate={{ y: 0 }}
-      transition={{ ...easeOut, delay: 0.1 }}
+      initial={{ y: 24, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ ...springHero, delay: 0.6 }}
     >
       {children}
     </motion.div>

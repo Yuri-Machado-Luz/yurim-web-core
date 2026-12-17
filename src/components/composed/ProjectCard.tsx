@@ -40,7 +40,7 @@ export function ProjectCard({
   return (
     <Card
       className={cn(
-        "hover:border-primary/50 relative flex h-full flex-col transition duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+        "hover:border-primary/50 relative flex h-full flex-col transition duration-300 ease-out hover:-translate-y-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
         className,
       )}
     >
