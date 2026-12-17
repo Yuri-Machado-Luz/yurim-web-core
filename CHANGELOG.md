@@ -1,3 +1,10 @@
+# [5.2.0-alpha.22](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.21...v5.2.0-alpha.22) (2026-12-17)
+
+
+### Bug Fixes
+
+* ajustes de layout e cards ([#44](https://github.com/Yuri-Machado-Luz/yurim-web-core/issues/44)) ([e6b525d](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/e6b525d1440cfe2e5304f359097e61bbd8c39439))
+
 # [5.2.0-alpha.21](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.20...v5.2.0-alpha.21) (2026-12-17)
 
 
