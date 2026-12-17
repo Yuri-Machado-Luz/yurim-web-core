@@ -1,3 +1,10 @@
+# [5.2.0-alpha.15](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.14...v5.2.0-alpha.15) (2026-12-17)
+
+
+### Bug Fixes
+
+* texto do case do portfólio ([f75a62d](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/f75a62d1783f55422989403fb9e5b987e5fc503d))
+
 # [5.2.0-alpha.14](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.13...v5.2.0-alpha.14) (2026-12-17)
 
 
