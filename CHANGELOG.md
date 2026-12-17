@@ -1,3 +1,10 @@
+# [5.2.0-alpha.27](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.26...v5.2.0-alpha.27) (2026-12-17)
+
+
+### Bug Fixes
+
+* sobre a esquerda, contato abaixo dos botoes e divisoria dos cards alinhada ([#49](https://github.com/Yuri-Machado-Luz/yurim-web-core/issues/49)) ([4c37e20](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/4c37e2092f0179f1c3e562a7be0de5840c1c7fdd))
+
 # [5.2.0-alpha.26](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.25...v5.2.0-alpha.26) (2026-12-17)
 
 
