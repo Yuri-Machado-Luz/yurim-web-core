@@ -1,3 +1,10 @@
+# [5.2.0-alpha.20](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.19...v5.2.0-alpha.20) (2026-12-17)
+
+
+### Features
+
+* página agora e revisão dos textos do site ([#42](https://github.com/Yuri-Machado-Luz/yurim-web-core/issues/42)) ([a74e468](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/a74e468c33c9c2303b6bedf96135f1a824cf9bbd))
+
 # [5.2.0-alpha.19](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.18...v5.2.0-alpha.19) (2026-12-17)
 
 
