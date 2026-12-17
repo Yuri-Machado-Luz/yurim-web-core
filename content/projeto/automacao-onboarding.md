@@ -1,17 +1,17 @@
 ---
 title: Automação de onboarding
-description: "Onboarding em operação de BPO: integração de 7 para 3 dias, com cerca de 1.200 processos por mês."
+description: "Onboarding na IBM:  integração de 7 para 3 dias, com cerca de 1.200 processos por mês."
 draft: false
 status: arquivado
 order: 3
 featured: true
 role: automação de processo
-stack: ["Python", "Power Automate"]
+stack: ["Python", "VBA", "Dados"]
 pubDate: 2026-12-16
 updatedAt: 2026-12-16
 ---
 
-Automação do onboarding numa operação de BPO. Cliente omitido.
+Automação do onboarding na IBM, onde atuei como Assistente Administrativo em Processos & Automação (dez/2024–abr/2025).
 
 ## O problema
 

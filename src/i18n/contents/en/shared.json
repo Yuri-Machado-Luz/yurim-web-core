@@ -43,5 +43,6 @@
     "description": "The route you accessed is not available.",
     "backHome": "Back to the Home Page",
     "illustrationAlt": "404"
-  }
+  },
+  "confidential": "confidential client"
 }

@@ -112,21 +112,6 @@ export default async function HomePage({ params }: LocalePageProps) {
                 <SocialLinks size="4xl" className="sm:hidden" />
               </div>
             </HeroActions>
-            <FadeIn delay={0.45}>
-              <ul className="border-border max-w-xl divide-y border-y">
-                {facts.map((fact) => (
-                  <li
-                    key={fact.period + fact.text}
-                    className="flex gap-4 py-2 text-sm"
-                  >
-                    <span className="text-muted-foreground w-24 shrink-0 font-mono text-xs leading-5">
-                      {fact.period}
-                    </span>
-                    <span className="text-foreground">{fact.text}</span>
-                  </li>
-                ))}
-              </ul>
-            </FadeIn>
           </div>
         </div>
 
@@ -183,6 +168,7 @@ export default async function HomePage({ params }: LocalePageProps) {
                         : undefined,
                       github: projects("github"),
                       live: projects("live"),
+                      confidential: shared("confidential"),
                     }}
                   />
                 </StaggerItem>
@@ -213,6 +199,22 @@ export default async function HomePage({ params }: LocalePageProps) {
           <span aria-hidden="true" className="bg-primary h-8 w-1 shrink-0" />
           {aboutTeaser.title}
         </h2>
+        <p className="text-muted-foreground max-w-xl text-base md:text-lg">
+          {aboutTeaser.body}
+        </p>
+        <ul className="border-border w-full max-w-xl divide-y border-y text-left">
+          {facts.map((fact) => (
+            <li
+              key={fact.period + fact.text}
+              className="flex gap-4 py-2 text-sm"
+            >
+              <span className="text-muted-foreground w-24 shrink-0 font-mono text-xs leading-5">
+                {fact.period}
+              </span>
+              <span className="text-foreground">{fact.text}</span>
+            </li>
+          ))}
+        </ul>
         <Button asChild size="lg" className="min-w-42 tracking-wide">
           <Link href="/sobre">{aboutTeaser.cta}</Link>
         </Button>
