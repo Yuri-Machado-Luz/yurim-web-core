@@ -1,3 +1,10 @@
+# [5.2.0-alpha.11](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.10...v5.2.0-alpha.11) (2026-12-17)
+
+
+### Bug Fixes
+
+* atualiza texto do currículo ([2cfa7f9](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/2cfa7f986aac574a5a8e9f2c901c3e9f86928e3e))
+
 # [5.2.0-alpha.10](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.9...v5.2.0-alpha.10) (2026-12-17)
 
 
