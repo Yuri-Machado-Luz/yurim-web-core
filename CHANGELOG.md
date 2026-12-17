@@ -1,3 +1,10 @@
+# [5.2.0-alpha.9](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.8...v5.2.0-alpha.9) (2026-12-17)
+
+
+### Features
+
+* adiciona analytics sem cookies e Speed Insights ([de31a39](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/de31a39f7bd2ca7cb3e6f70c4f925998ccac7581))
+
 # [5.2.0-alpha.8](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.2.0-alpha.7...v5.2.0-alpha.8) (2026-12-17)
 
 
