@@ -1,5 +1,7 @@
 import "@/styles/global.css";
 
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -110,6 +112,10 @@ export default async function LocaleLayout({
           </a>
           <PageShell>{children}</PageShell>
         </NextIntlClientProvider>
+        {/* Métricas sem cookies: não identificam o visitante, então
+            não precisam de banner de consentimento. */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
