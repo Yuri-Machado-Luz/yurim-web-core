@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 
-import {
-  ExperienceTimeline,
-  ResumeDownloads,
-  SocialLinks,
-} from "@/components/composed";
-import {
-  FadeIn,
-  StaggerGroup,
-  StaggerItem,
-} from "@/components/composed/motion";
-import { Badge, Button, Separator } from "@/components/ui";
+import { ExperienceTimeline } from "@/components/composed/ExperienceTimeline";
+import { ResumeDownloads } from "@/components/composed/ResumeDownloads";
+import { SocialLinks } from "@/components/composed/SocialLinks";
+import { FadeIn } from "@/components/composed/motion/FadeIn";
+import { StaggerGroup } from "@/components/composed/motion/StaggerGroup";
+import { StaggerItem } from "@/components/composed/motion/StaggerItem";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 import { Link } from "@/i18n/navigation";
 import { createPageMetadata, type LocalePageProps } from "@/meta";
 import { cn } from "@/lib/utils";
@@ -28,7 +26,10 @@ export async function generateMetadata({
 
 export default async function AboutPage({ params }: LocalePageProps) {
   const { locale } = await params;
-  const copy = await getTranslations({ locale, namespace: "about" });
+  const [copy, resume] = await Promise.all([
+    getTranslations({ locale, namespace: "about" }),
+    getTranslations({ locale, namespace: "resume" }),
+  ]);
 
   const bio = copy.raw("bio") as string[];
   const sections = copy.raw("sections") as {
@@ -39,27 +40,27 @@ export default async function AboutPage({ params }: LocalePageProps) {
     education: string;
     languages: string;
   };
-  const experience = copy.raw("experience") as Array<{
+  const experience = resume.raw("experience") as Array<{
     role: string;
     company: string;
     period: string;
     bullets: string[];
   }>;
-  const education = copy.raw("education") as Array<{
+  const education = resume.raw("education") as Array<{
     degree: string;
     institution: string;
     detail: string;
     description?: string;
   }>;
-  const skillCategories = copy.raw("stackGroups") as Array<{
+  const skillCategories = resume.raw("skillCategories") as Array<{
     label: string;
     skills: string[];
   }>;
-  const languages = copy.raw("languages") as Array<{
+  const languages = resume.raw("languages") as Array<{
     name: string;
     level: string;
   }>;
-  const quickFacts = copy.raw("quickFacts") as string[];
+  const quickFacts = resume.raw("quickFacts") as string[];
 
   return (
     <div className="flex flex-col gap-16 md:gap-20">
@@ -141,7 +142,7 @@ export default async function AboutPage({ params }: LocalePageProps) {
             <p className="text-muted-foreground mt-2">{sections.skillsLead}</p>
           </div>
         </FadeIn>
-        <StaggerGroup className="grid gap-6 sm:grid-cols-2">
+        <StaggerGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {skillCategories.map((category) => (
             <StaggerItem
               key={category.label}

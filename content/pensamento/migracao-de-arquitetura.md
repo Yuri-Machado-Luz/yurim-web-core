@@ -1,5 +1,4 @@
 ---
-featured: true
 title: Migração de Arquitetura
 description: Reflexões sobre a decisão de abandonar Quartz e migrar para sistema próprio. Motivações, desafios técnicos e o que realmente está envolvido nesse processo.
 draft: false

@@ -27,7 +27,11 @@ export function NavbarChrome({ children, className }: NavbarChromeProps) {
         "sticky top-0 z-[var(--z-navbar)] w-full",
         // One transform utility at a time (Tailwind source order ≠ className order).
         "transition-transform duration-300 ease-out motion-reduce:transition-none",
-        hidden ? "pointer-events-none -translate-y-full" : "translate-y-0",
+        hidden
+          ? // Foco dentro do header (teclado) sempre revela a barra:
+            // nunca esconder o elemento focado.
+            "pointer-events-none -translate-y-full focus-within:pointer-events-auto focus-within:translate-y-0"
+          : "translate-y-0",
         className,
       )}
     >

@@ -1,90 +1,93 @@
 {
   "title": "Serviços",
-  "description": "Sistemas web e internos, automação e mapeamento de processos, APIs e integrações, interface e documentação.",
-  "intro": "O que eu construo para projetos selecionados. Se o seu problema não está aqui, escreva mesmo assim — eu digo com franqueza se consigo ajudar.",
+  "description": "Desenvolvimento de sistemas, APIs, automações, infraestrutura, consultoria técnica e documentação.",
   "items": [
     {
       "slug": "sistemas-web",
-      "title": "Sistemas web e internos",
-      "body": "Aplicações sob medida para a operação: cadastro, estoque, vendas, painéis e relatórios, com login e permissões por usuário.",
+      "title": "Sistemas web full-stack",
+      "body": "Desenvolvimento de aplicações com autenticação, banco de dados relacional/NOSQL, painel administrativo e integração com front-end (React/Next.js).",
       "specs": [
-        "React, Next.js e TypeScript",
-        "Banco PostgreSQL (Supabase) com regras de acesso",
-        "Autenticação e perfis de acesso",
-        "Deploy e domínio configurados"
+        "Autenticação e autorização (JWT, OAuth)",
+        "Banco de dados PostgreSQL, MongoDB ou MySQL",
+        "Painel administrativo (admin dashboard)",
+        "Integração com serviços externos (REST/GraphQL)",
+        "Deploy em VPS ou cloud (AWS, GCP)"
       ]
     },
     {
-      "slug": "automacao-processos",
-      "title": "Automação e mapeamento de processos",
-      "body": "Antes de automatizar, eu mapeio como o trabalho acontece hoje. Depois transformo as etapas repetitivas em script, integração ou sistema.",
+      "slug": "api-integracoes",
+      "title": "APIs e webhooks",
+      "body": "Criação de APIs REST e GraphQL, endpoints de webhook, sistemas de fila, retry e logging estruturado para integração entre sistemas.",
       "specs": [
-        "Mapeamento do processo atual e dos gargalos",
+        "Design de API RESTful ou GraphQL",
+        "Webhooks com verificação de assinatura",
+        "Sistemas de fila (RabbitMQ, SQS)",
+        "Logging estruturado (JSON logs)",
+        "Documentação OpenAPI/Swagger"
+      ]
+    },
+    {
+      "slug": "automacao-etl",
+      "title": "Automação e ETL",
+      "body": "Scripts de automação (Python, Node), agendamento de tarefas (cron, jobs) e orquestração de dados entre ferramentas (ETL/ELT).",
+      "specs": [
         "Scripts em Python ou Node.js",
-        "Rotinas em Excel/VBA e Power Automate",
-        "Documentação do processo novo, passo a passo"
+        "Agendamento via cron ou job schedulers",
+        "Integração com APIs e bancos de dados",
+        "ETL/ELT para data warehousing",
+        "Monitoramento e alertas"
+      ]
+    },
+
+    {
+      "slug": "migracao",
+      "title": "Migração e modernização",
+      "body": "Migração de sistemas legados, refatoração de código, atualização de dependências e stacks, e replataformização.",
+      "specs": [
+        "Análise de sistemas legados",
+        "Refatoração e reescrita de código",
+        "Atualização de dependências e frameworks",
+        "Migração de banco de dados",
+        "Replataformização (ex: on-premise → cloud)"
       ]
     },
     {
-      "slug": "apis-integracoes",
-      "title": "APIs e integrações",
-      "body": "Conexão entre sistemas que hoje não conversam: APIs REST, webhooks e sincronização de dados com registro do que aconteceu.",
+      "slug": "auditoria",
+      "title": "Auditoria e consultoria técnica",
+      "body": "Revisão de arquitetura, análise de desempenho e escalabilidade, avaliação de segurança (OWASP básico) e adequação a boas práticas.",
       "specs": [
-        "APIs REST com autenticação",
-        "Webhooks e integração com serviços externos",
-        "Registro de erros e do que foi sincronizado",
-        "Documentação dos endpoints"
+        "Revisão de arquitetura de software",
+        "Análise de desempenho e escalabilidade",
+        "Avaliação de segurança (OWASP Top 10)",
+        "Recomendações de boas práticas",
+        "Relatório executivo com plano de ação"
       ]
     },
     {
-      "slug": "interface-documentacao",
-      "title": "Interface e documentação",
-      "body": "Telas claras para quem usa todo dia e texto que a equipe entende: interface, manual e ajuda dentro do próprio sistema.",
+      "slug": "documentacao",
+      "title": "Documentação técnica e UX writing",
+      "body": "Redação de documentação de API (OpenAPI/Swagger), manuais de usuário, wikis internas e especificações funcionais.",
       "specs": [
-        "Interface responsiva, no celular e no computador",
-        "Textos de interface e mensagens de erro claras",
-        "Manual de uso e material de treinamento",
-        "Revisão de telas e fluxos existentes"
+        "Documentação de API (OpenAPI/Swagger)",
+        "Manuais de usuário e guias rápidos",
+        "Wikis internas (Confluence, Notion)",
+        "Especificações funcionais e técnicas",
+        "Padronização de termos e UX writing"
+      ]
+    },
+    {
+      "slug": "mvp",
+      "title": "MVP e prototipagem",
+      "body": "Desenvolvimento rápido de protótipos funcionais e MVPs para validação de hipóteses de produto com ciclos curtos de feedback.",
+      "specs": [
+        "Prototipagem de interfaces (Figma)",
+        "Desenvolvimento de MVP funcional",
+        "Validação com usuários reais",
+        "Iteração rápida com feedback",
+        "Plano de evolução para produto completo"
       ]
     }
   ],
-  "process": {
-    "title": "Como eu trabalho",
-    "steps": [
-      {
-        "title": "Mapear o processo",
-        "body": "Conversa e observação de como o trabalho é feito hoje: quem faz, em que ordem, onde trava. Sem isso, o sistema só digitaliza o problema."
-      },
-      {
-        "title": "Desenhar a solução",
-        "body": "Proposta com escopo fechado: o que entra, o que fica de fora, as telas principais e como o resultado vai ser percebido no dia a dia."
-      },
-      {
-        "title": "Construir em etapas",
-        "body": "Entregas parciais que você já consegue testar, com ajuste de rota antes de virar retrabalho caro."
-      },
-      {
-        "title": "Documentar e treinar",
-        "body": "Manual curto, passo a passo das rotinas e acompanhamento nos primeiros usos, para o sistema não depender de mim."
-      }
-    ]
-  },
-  "qualification": {
-    "fitTitle": "Faz sentido me chamar se…",
-    "fit": [
-      "Sua operação depende de planilha, papel ou retrabalho manual e você quer transformar isso em sistema.",
-      "Você precisa de um sistema interno, painel ou automação — não de um site institucional genérico.",
-      "A vaga pede desenvolvimento web com entendimento de processo, dados e rotina administrativa.",
-      "Você quer alguém que documenta e explica, não só entrega código."
-    ],
-    "notFitTitle": "Não sou a pessoa certa se…",
-    "notFit": [
-      "Você procura identidade visual ou um especialista sênior em arquitetura distribuída.",
-      "O projeto exige prazo fechado antes de entendermos o processo e o escopo.",
-      "É um aplicativo nativo iOS/Android ou um e-commerce de grande escala.",
-      "Você espera o menor preço possível, sem conversa sobre escopo."
-    ]
-  },
-  "cta": "Falar sobre um projeto",
-  "specsHeading": "O que entra"
+  "cta": "Entrar em contato",
+  "specsHeading": "Especificações"
 }

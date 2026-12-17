@@ -1,161 +1,20 @@
 {
   "title": "Yuri Machado Luz",
   "metaTitle": "About",
-  "description": "Full-Stack Developer · São Paulo, Brazil · internal systems, process automation, and web interfaces",
-  "quickFacts": [
-    "Open to Junior/Mid-level roles and selected projects",
-    "São Paulo, Brazil · remote or hybrid",
-    "Advanced English",
-    "React · Next.js · TypeScript · PostgreSQL",
-    "GitHub: Yuri-Machado-Luz",
-    "LinkedIn: yurimachadoluz"
-  ],
+  "description": "Full-Stack Developer · Systems Analyst · São Paulo, Brazil",
   "bio": [
-    "I work at the intersection of web development, administrative operations, and design/writing. I build internal systems, websites, and automations with React, Next.js, and TypeScript — and I got here by the opposite route from most people: first I lived the process from the inside, then I learned to build the tool that fixes the process.",
-    "I started in technical support and back-office roles in banking and payments environments. At Cielo, I automated email triage and routing with Power Automate; at IBM, I redesigned an operation's onboarding and cut integration time from 7 to 3 days, automated bulk archiving with Python, and built indicator dashboards in Excel/VBA, along with an SOP manual. Mapping processes and automating repetitive work is what showed me where I wanted to be: on the side that builds the system.",
-    "Since July 2022 I have worked as an independent full-stack developer: internal systems, portfolios, institutional websites, e-commerce, landing pages, integrations, and automations, with PostgreSQL/SQL, CI/CD, accessibility, and Brazil's LGPD privacy law on the radar from the first sketch. In parallel, since 2020, I do graphic design and writing — visual identity, institutional materials, and academic review — which helps me write interfaces and documentation people actually understand.",
-    "I live in São Paulo, Brazil, and work remotely or hybrid. I have advanced English, I am studying Systems Analysis and Development, and I completed eight semesters of Psychology, which I did not finish — but which still shapes how I think about the person using the system. I am open to Junior/Mid-level roles and selected projects."
+    "Independent full-stack developer since 2020. I build web systems, APIs, and automations for small businesses and my own products.",
+    "In 2024–2025 at IBM, I redesigned onboarding and cut integration time from 7 to 3 days (−57%). I automated bulk archiving with Python and built a KPI dashboard in Excel/VBA.",
+    "Alongside engineering: visual identity, UI/UX prototyping, and technical documentation for NDA clients."
   ],
   "sections": {
-    "bio": "From operations to development",
-    "skills": "Stack",
-    "skillsLead": "No inflation: I separate what I use with confidence, in production, from what I have used in real work and keep deepening.",
+    "bio": "Bio",
+    "skills": "Skills",
+    "skillsLead": "Stack and tools I use in production.",
     "experience": "Experience",
     "education": "Education",
     "languages": "Languages"
   },
-  "stackGroups": [
-    {
-      "label": "I use with confidence",
-      "skills": [
-        "TypeScript",
-        "React",
-        "Next.js",
-        "Tailwind CSS",
-        "Supabase / PostgreSQL (RLS)",
-        "SQL",
-        "Vercel",
-        "GitHub Actions (CI/CD)"
-      ]
-    },
-    {
-      "label": "Experience with",
-      "skills": [
-        "Node.js",
-        "Python (automation)",
-        "Prisma",
-        "Docker",
-        "Power Automate",
-        "Excel / VBA",
-        "Figma",
-        "Adobe Suite"
-      ]
-    }
-  ],
-  "experience": [
-    {
-      "role": "Full-Stack Developer",
-      "company": "Independent",
-      "period": "Jul 2022 – present",
-      "bullets": [
-        "Internal systems, portfolios, institutional websites, e-commerce, and landing pages; integrations, automations, and product refactoring.",
-        "React, Next.js, TypeScript, Node.js, Prisma, PostgreSQL, and Docker, focused on performance, SEO, CI/CD, accessibility, and LGPD."
-      ]
-    },
-    {
-      "role": "Design and Writing",
-      "company": "Independent · São Paulo, Brazil",
-      "period": "Jan 2020 – present",
-      "bullets": [
-        "Visual identity, graphic pieces, and institutional materials (Adobe Suite, Figma, Canva).",
-        "Academic review and co-authorship under ABNT standards."
-      ]
-    },
-    {
-      "role": "Process and Service Consultant",
-      "company": "Clínica Natuee",
-      "period": "Dec 2025 – Apr 2026",
-      "bullets": [
-        "Mapping of service processes and systems; diagnosis and roadmap for strategic projects.",
-        "Decision-tree support bot and platform migration as the focal point."
-      ]
-    },
-    {
-      "role": "Administrative Assistant, Processes & Automation",
-      "company": "IBM (BPO Decision)",
-      "period": "Dec 2024 – Apr 2025",
-      "bullets": [
-        "Onboarding redesigned from 7 to 3 days (−57%), with 1,200 processes/month under my responsibility; documentation archive.",
-        "Python automation for extraction and archiving with document-type validation; indicator dashboard in Excel/VBA and an SOP manual.",
-        "Systems migration with data validation, reconciliation, and structuring."
-      ]
-    },
-    {
-      "role": "Intern",
-      "company": "Associação Estrela Azul · Mauá, Brazil",
-      "period": "Mar 2023 – Jun 2023",
-      "bullets": [
-        "Support for youth development; teaching materials and records."
-      ]
-    },
-    {
-      "role": "Intern",
-      "company": "Mental health clinic · São Paulo, Brazil",
-      "period": "Aug 2022 – Apr 2023",
-      "bullets": [
-        "Multidisciplinary internship: patient record updates, clinic website updates, and support with consulting materials.",
-        "Administrative routines."
-      ]
-    },
-    {
-      "role": "Backoffice Analyst",
-      "company": "Cielo (BPO Atento Brasil)",
-      "period": "Jul 2021 – Apr 2022",
-      "bullets": [
-        "Receivables processing; focal point for the ombudsman and legal teams.",
-        "Email triage and routing automation with Power Automate, reducing handling SLA."
-      ]
-    },
-    {
-      "role": "Technical Support Analyst",
-      "company": "Santander (BPO Atma)",
-      "period": "May 2020 – Jan 2021",
-      "bullets": [
-        "L2 support for internal users and database maintenance.",
-        "Information security protocols in a banking context."
-      ]
-    }
-  ],
-  "education": [
-    {
-      "degree": "Systems Analysis and Development",
-      "institution": "UNICID",
-      "detail": "Aug 2025 – Aug 2027 · in progress"
-    },
-    {
-      "degree": "Psychology",
-      "institution": "UNINOVE",
-      "detail": "Jan 2020 – Dec 2023 · 8 semesters completed (not finished)"
-    }
-  ],
-  "languages": [
-    {
-      "name": "Portuguese",
-      "level": "Native"
-    },
-    {
-      "name": "English",
-      "level": "Advanced"
-    },
-    {
-      "name": "Spanish",
-      "level": "Basic"
-    },
-    {
-      "name": "French",
-      "level": "Basic"
-    }
-  ],
   "ctaTitle": "Want to talk?",
   "cta": "Contact me",
   "downloads": {

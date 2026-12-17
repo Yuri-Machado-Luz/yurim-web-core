@@ -4,31 +4,30 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import { z } from "zod";
 
+import { Button } from "@/components/ui/button";
 import {
-  Button,
   Form,
   FormControl,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
-  Input,
-  Textarea,
-} from "@/components/ui";
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  CONTACT_LIMITS,
+  CONTACT_TYPES,
+  createContactSchema,
+  type ContactErrorMessages,
+  type ContactFormValues,
+  type ContactType,
+} from "@/lib/contact-schema";
 import { cn } from "@/lib/utils";
 
-export const CONTACT_TYPES = ["job", "project", "other"] as const;
-export type ContactType = (typeof CONTACT_TYPES)[number];
-
-export type ContactFormValues = {
-  name: string;
-  email: string;
-  type: ContactType;
-  message: string;
-  _hp?: string;
-};
+export { CONTACT_TYPES };
+export type { ContactFormValues, ContactType };
 
 export type ContactFormLabels = {
   name: string;
@@ -43,12 +42,7 @@ export type ContactFormLabels = {
   emailPlaceholder?: string;
   messagePlaceholder?: string;
   privacy?: string;
-  errors: {
-    name: string;
-    email: string;
-    type: string;
-    message: string;
-  };
+  errors: ContactErrorMessages;
 };
 
 type ContactFormProps = {
@@ -65,18 +59,13 @@ export function ContactForm({
   defaultType = "other",
 }: ContactFormProps) {
   const [sent, setSent] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   // Mensagens de erro vêm dos rótulos: sem isso o zod vaza o padrão
-  // em inglês no formulário em português (e vice-versa).
+  // em inglês no formulário em português (e vice-versa). O schema é
+  // o mesmo do servidor (src/lib/contact-schema.ts).
   const schema = useMemo(
-    () =>
-      z.object({
-        name: z.string().min(2, labels.errors.name),
-        email: z.string().email(labels.errors.email),
-        type: z.enum(CONTACT_TYPES, { message: labels.errors.type }),
-        message: z.string().min(10, labels.errors.message),
-        _hp: z.string().max(0).optional(),
-      }),
+    () => createContactSchema(labels.errors),
     [labels.errors],
   );
 
@@ -92,15 +81,26 @@ export function ContactForm({
   });
 
   async function handleSubmit(values: ContactFormValues) {
+    setSent(false);
+    setFailed(false);
     try {
       await onSubmit(values);
       toast.success(labels.success);
       setSent(true);
       form.reset({ ...values, name: "", email: "", message: "", _hp: "" });
     } catch {
-      setSent(false);
+      setFailed(true);
       toast.error(labels.error);
     }
+  }
+
+  // Foco explícito no primeiro campo com erro, na ordem visual do
+  // formulário (o foco automático do react-hook-form segue a ordem
+  // de registro, que nem sempre é a que a pessoa vê).
+  function handleInvalid(errors: typeof form.formState.errors) {
+    const order = ["type", "name", "email", "message"] as const;
+    const first = order.find((field) => errors[field]);
+    if (first) form.setFocus(first);
   }
 
   const itemClass = compact ? "gap-1.5" : "pb-2";
@@ -112,7 +112,7 @@ export function ContactForm({
           "surface-glass card-glow-subtle border-border/60 flex w-full flex-col rounded-2xl border",
           compact ? "gap-2.5 p-4 sm:p-5" : "gap-4 p-6 sm:p-8",
         )}
-        onSubmit={form.handleSubmit(handleSubmit)}
+        onSubmit={form.handleSubmit(handleSubmit, handleInvalid)}
         noValidate
       >
         <FormField
@@ -160,6 +160,7 @@ export function ContactForm({
               <FormControl>
                 <Input
                   autoComplete="name"
+                  maxLength={CONTACT_LIMITS.name.max}
                   className="h-11 w-full"
                   placeholder={labels.namePlaceholder}
                   {...field}
@@ -180,6 +181,7 @@ export function ContactForm({
                 <Input
                   type="email"
                   autoComplete="email"
+                  maxLength={CONTACT_LIMITS.email.max}
                   className="h-11 w-full"
                   placeholder={labels.emailPlaceholder}
                   {...field}
@@ -199,6 +201,7 @@ export function ContactForm({
               <FormControl>
                 <Textarea
                   rows={compact ? 4 : 5}
+                  maxLength={CONTACT_LIMITS.message.max}
                   className={cn("w-full", compact && "min-h-24")}
                   placeholder={labels.messagePlaceholder}
                   {...field}
@@ -223,6 +226,15 @@ export function ContactForm({
             className="text-foreground text-center text-sm font-medium"
           >
             {labels.success}
+          </p>
+        ) : null}
+
+        {failed ? (
+          <p
+            role="alert"
+            className="text-destructive text-center text-sm font-medium"
+          >
+            {labels.error}
           </p>
         ) : null}
 

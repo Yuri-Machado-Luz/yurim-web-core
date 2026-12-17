@@ -1,26 +1,7 @@
 {
   "title": "Blog",
-  "description": "Notes, records, and essays on processes and automation, React/Next, interface, and the transition from operations to development. Each text shows when it was last revised.",
-  "languageNote": "The posts themselves are written in Portuguese for now — this page is in English, the texts are not yet. Titles and dates below are the originals.",
-  "startHereTitle": "Start here",
-  "startHereDescription": "The texts that best show how I think and work today.",
-  "archiveTitle": "Archive",
-  "archiveDescription": "Everything I have published, including older records kept as history.",
+  "description": "Devlogs, architecture decisions, and project documentation: web systems, APIs, and automations.",
   "empty": "No posts available yet.",
   "viewAll": "All",
-  "filterLabel": "Filter:",
-  "categories": {
-    "processos-automacao": "Processes and automation",
-    "react-next": "React / Next",
-    "interface": "Interface",
-    "transicao": "Transition"
-  },
-  "maturity": {
-    "nota": "Note",
-    "registro": "Record",
-    "ensaio": "Essay"
-  },
-  "revisedOn": "Revised on {date}",
-  "publishedOn": "Published on {date}",
-  "archived": "Archived"
+  "filterLabel": "Filter:"
 }

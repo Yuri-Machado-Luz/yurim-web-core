@@ -16,6 +16,8 @@ export function MainSurface({ children, className }: MainSurfaceProps) {
 
   return (
     <main
+      id="main-content"
+      tabIndex={-1}
       className={cn(
         "mx-auto flex w-full flex-1 flex-col px-6",
         "transition-[max-width] duration-300 ease-out",

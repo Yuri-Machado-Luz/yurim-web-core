@@ -1,5 +1,4 @@
 ---
-featured: true
 title: Changelog
 description: Histórico de versões do site unificado (portfólio + blog) em www.yurimachado.dev.br.
 draft: false

@@ -3,7 +3,7 @@
 import { ExternalLink } from "lucide-react";
 import { useState } from "react";
 
-import { Card, CardHeader, CardContent } from "@/components/ui";
+import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { ServiceModal } from "./ServiceModal";
 
 type Service = {
@@ -17,26 +17,23 @@ type ServicesListProps = {
   items: Service[];
   specsHeading: string;
   ctaLabel: string;
-  headingLevel?: 2 | 3;
 };
 
 export function ServicesList({
   items,
   specsHeading,
   ctaLabel,
-  headingLevel = 2,
 }: ServicesListProps) {
-  const Heading = headingLevel === 3 ? "h3" : "h2";
   const [selected, setSelected] = useState<Service | null>(null);
 
   return (
     <>
-      <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <ul className="mt-5 grid grid-cols-2 gap-4">
         {items.map((item, index) => {
           const isLastAndOdd =
             index === items.length - 1 && items.length % 2 !== 0;
           return (
-            <li key={item.slug} className={isLastAndOdd ? "sm:col-span-2" : ""}>
+            <li key={item.slug} className={isLastAndOdd ? "col-span-2" : ""}>
               <Card
                 role="button"
                 tabIndex={0}
@@ -51,9 +48,9 @@ export function ServicesList({
                 }}
               >
                 <CardHeader className="flex flex-row items-start justify-between gap-3">
-                  <Heading className="text-foreground group-hover/card:text-primary-text font-sans text-xl font-semibold transition-colors duration-300">
+                  <h2 className="text-foreground group-hover/card:text-primary-text font-sans text-xl font-semibold transition-colors duration-300">
                     {item.title}
-                  </Heading>
+                  </h2>
                   <ExternalLink
                     aria-hidden
                     className="text-muted-foreground group-hover/card:text-primary-text mt-1 size-4 shrink-0 transition-colors duration-300"

@@ -35,13 +35,10 @@ const LAST_LOCK_SLACK = 0.22;
 
 const OPPOSITE_STACKS: TechIconName[][] = [
   ["react", "nextjs", "typescript", "tailwind"],
-  ["figma", "sparkles", "css3"],
-  ["zap", "database", "git"],
-  ["python", "postgresql", "database"],
-  ["sparkles", "figma"],
-  ["html5", "css3", "database"],
-  ["zap", "database", "git"],
-  ["database", "cloudflare", "git"],
+  ["nodejs", "figma", "sparkles"],
+  ["python", "postgresql", "git"],
+  ["zap", "fastapi", "astro"],
+  ["html5", "css3", "cloudflare"],
 ];
 
 const STACK_LAYOUT = [

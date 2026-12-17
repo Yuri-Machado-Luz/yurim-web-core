@@ -1,90 +1,93 @@
 {
   "title": "Services",
-  "description": "Web and internal systems, process mapping and automation, APIs and integrations, interface and documentation.",
-  "intro": "What I build for selected projects. If your problem isn't listed here, write anyway — I'll tell you honestly whether I can help.",
+  "description": "Web systems, APIs, automation, infrastructure, technical consulting and documentation.",
   "items": [
     {
       "slug": "sistemas-web",
-      "title": "Web and internal systems",
-      "body": "Custom applications for day-to-day operations: records, inventory, sales, dashboards, and reports, with login and per-user permissions.",
+      "title": "Custom web systems",
+      "body": "Full-stack applications with authentication, relational/NOSQL database, admin panel and front-end integration (React/Next.js).",
       "specs": [
-        "React, Next.js, and TypeScript",
-        "PostgreSQL database (Supabase) with access rules",
-        "Authentication and access profiles",
-        "Deployment and domain set up for you"
+        "Authentication and authorization (JWT, OAuth)",
+        "PostgreSQL, MongoDB or MySQL database",
+        "Admin dashboard",
+        "Integration with external services (REST/GraphQL)",
+        "Deployment on VPS or cloud (AWS, GCP)"
       ]
     },
     {
-      "slug": "automacao-processos",
-      "title": "Process mapping and automation",
-      "body": "Before automating anything, I map how the work happens today. Then I turn the repetitive steps into a script, an integration, or a system.",
-      "specs": [
-        "Mapping of the current process and its bottlenecks",
-        "Scripts in Python or Node.js",
-        "Excel/VBA and Power Automate routines",
-        "Step-by-step documentation of the new process"
-      ]
-    },
-    {
-      "slug": "apis-integracoes",
+      "slug": "api-integracoes",
       "title": "APIs and integrations",
-      "body": "Connecting systems that don't talk to each other today: REST APIs, webhooks, and data sync with a record of what happened.",
+      "body": "REST and GraphQL APIs, webhook endpoints, queue systems, retry and structured logging for system integration.",
       "specs": [
-        "REST APIs with authentication",
-        "Webhooks and third-party integrations",
-        "Error logging and sync records",
-        "Endpoint documentation"
+        "RESTful or GraphQL API design",
+        "Webhooks with signature verification",
+        "Queue systems (RabbitMQ, SQS)",
+        "Structured logging (JSON logs)",
+        "OpenAPI/Swagger documentation"
       ]
     },
     {
-      "slug": "interface-documentacao",
-      "title": "Interface and documentation",
-      "body": "Clear screens for the people who use them every day, and writing the team actually understands: interface, manual, and in-product help.",
+      "slug": "automacao-etl",
+      "title": "Automation and ETL",
+      "body": "Automation scripts (Python, Node), task scheduling (cron, jobs) and data orchestration between tools (ETL/ELT).",
       "specs": [
-        "Responsive interface, on phone and desktop",
-        "Clear interface copy and error messages",
-        "User manual and training material",
-        "Review of existing screens and flows"
+        "Python or Node.js scripts",
+        "Scheduling via cron or job schedulers",
+        "Integration with APIs and databases",
+        "ETL/ELT for data warehousing",
+        "Monitoring and alerts"
+      ]
+    },
+
+    {
+      "slug": "migracao",
+      "title": "Migration and modernization",
+      "body": "Legacy system migration, code refactoring, dependency and stack upgrades, and replatforming.",
+      "specs": [
+        "Legacy system analysis",
+        "Code refactoring and rewriting",
+        "Dependency and framework upgrades",
+        "Database migration",
+        "Replatforming (e.g., on-premise → cloud)"
+      ]
+    },
+    {
+      "slug": "auditoria",
+      "title": "Audit and technical consulting",
+      "body": "Architecture review, performance and scalability analysis, security assessment (OWASP basic) and best practices recommendations.",
+      "specs": [
+        "Software architecture review",
+        "Performance and scalability analysis",
+        "Security assessment (OWASP Top 10)",
+        "Best practices recommendations",
+        "Executive report with action plan"
+      ]
+    },
+    {
+      "slug": "documentacao",
+      "title": "Technical documentation and UX writing",
+      "body": "API documentation (OpenAPI/Swagger), user manuals, internal wikis and functional specifications.",
+      "specs": [
+        "API documentation (OpenAPI/Swagger)",
+        "User manuals and quick guides",
+        "Internal wikis (Confluence, Notion)",
+        "Functional and technical specifications",
+        "Term standardization and UX writing"
+      ]
+    },
+    {
+      "slug": "mvp",
+      "title": "MVP and prototyping",
+      "body": "Rapid development of functional prototypes and MVPs for product hypothesis validation with short feedback cycles.",
+      "specs": [
+        "Interface prototyping (Figma)",
+        "Functional MVP development",
+        "Validation with real users",
+        "Rapid iteration based on feedback",
+        "Evolution plan to full product"
       ]
     }
   ],
-  "process": {
-    "title": "How I work",
-    "steps": [
-      {
-        "title": "Map the process",
-        "body": "A conversation and a close look at how the work is done today: who does it, in what order, and where it gets stuck. Without that, software just digitizes the problem."
-      },
-      {
-        "title": "Design the solution",
-        "body": "A proposal with a fixed scope: what's included, what's not, the main screens, and how the result will show up in daily work."
-      },
-      {
-        "title": "Build in stages",
-        "body": "Partial deliveries you can actually test, so we can adjust course before it becomes expensive rework."
-      },
-      {
-        "title": "Document and train",
-        "body": "A short manual, step-by-step routines, and support during the first uses, so the system doesn't depend on me."
-      }
-    ]
-  },
-  "qualification": {
-    "fitTitle": "It makes sense to reach out if…",
-    "fit": [
-      "Your operation runs on spreadsheets, paper, or manual rework and you want to turn it into a system.",
-      "You need an internal system, dashboard, or automation — not a generic institutional website.",
-      "The role calls for web development plus an understanding of process, data, and administrative routines.",
-      "You want someone who documents and explains, not just ships code."
-    ],
-    "notFitTitle": "I'm not the right person if…",
-    "notFit": [
-      "You're looking for brand identity work or a senior specialist in distributed architecture.",
-      "The project needs a fixed deadline before we understand the process and scope.",
-      "It's a native iOS/Android app or a large-scale e-commerce operation.",
-      "You expect the lowest possible price with no conversation about scope."
-    ]
-  },
-  "cta": "Talk about a project",
-  "specsHeading": "What's included"
+  "cta": "Contact me",
+  "specsHeading": "Specifications"
 }
