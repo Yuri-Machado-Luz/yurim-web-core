@@ -48,6 +48,7 @@ export default async function BlogPage({ params }: LocalePageProps) {
               status: post.status
                 ? shared(`status.${STATUS_KEY_MAP[post.status]}`)
                 : undefined,
+              statusKey: post.status ? STATUS_KEY_MAP[post.status] : undefined,
             },
           }))}
           emptyLabel={blog("empty")}

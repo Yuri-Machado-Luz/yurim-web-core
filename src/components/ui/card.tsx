@@ -13,7 +13,7 @@ function Card({
       className={cn(
         "group/card flex flex-col gap-(--card-spacing)",
         "overflow-hidden rounded-xl py-(--card-spacing) text-sm",
-        "border-border/60 bg-card/55 text-card-foreground backdrop-blur-sm",
+        "border-border bg-card/55 text-card-foreground backdrop-blur-sm",
         "ring-foreground/5 shadow-[var(--shadow-card-subtle)] ring-1",
         "transition-[box-shadow,border-color,background-color,ring-color] duration-300 ease-out",
         "hover:border-primary/35 hover:bg-card/70",

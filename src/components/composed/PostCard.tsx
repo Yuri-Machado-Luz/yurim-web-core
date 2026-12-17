@@ -11,12 +11,14 @@ import {
 import { Link } from "@/i18n/navigation";
 import type { ContentMeta } from "@/lib/content";
 import { formatDate } from "@/lib/date";
+import { statusBadgeClassName } from "@/lib/status";
 import { cn } from "@/lib/utils";
 
 export type PostCardLabels = {
   readPost: string;
   format: string;
   status?: string;
+  statusKey?: string;
   locale: string;
 };
 
@@ -39,7 +41,12 @@ export function PostCard({ post, labels, className }: PostCardProps) {
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline">{labels.format}</Badge>
           {labels.status ? (
-            <Badge variant="secondary">{labels.status}</Badge>
+            <Badge
+              variant="outline"
+              className={statusBadgeClassName(labels.statusKey)}
+            >
+              {labels.status}
+            </Badge>
           ) : null}
         </div>
         {post.pubDate ? (
@@ -57,7 +64,7 @@ export function PostCard({ post, labels, className }: PostCardProps) {
           <h2 className="font-heading text-foreground group-hover/card:text-primary-text text-base leading-snug font-semibold tracking-tight transition-colors duration-300 ease-out md:text-lg">
             <Link
               href={post.href}
-              className="focus-visible:ring-ring rounded-sm focus-visible:ring-2 focus-visible:outline-none"
+              className="focus-visible:ring-ring rounded-sm focus-visible:ring-3 focus-visible:outline-none"
             >
               {post.title}
             </Link>

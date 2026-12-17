@@ -35,14 +35,19 @@
   },
   "footer": {
     "rights": "Todos os direitos reservados.",
-    "changelog": "Changelog"
+    "changelog": "Changelog",
+    "cv": "Currículo em PDF"
   },
   "notFound": {
     "code": "404",
     "title": "Página Não Encontrada",
     "description": "A rota acessada não está disponível.",
-    "backHome": "Voltar para a Página Inicial",
-    "illustrationAlt": "404"
+    "backHome": "Voltar para a Página Inicial"
   },
-  "confidential": "cliente sigiloso"
+  "confidential": "cliente sigiloso",
+  "error": {
+    "title": "Algo deu errado",
+    "description": "Ocorreu um erro inesperado ao carregar esta página.",
+    "retry": "Tentar de novo"
+  }
 }

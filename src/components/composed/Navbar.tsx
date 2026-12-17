@@ -4,7 +4,7 @@ import { MobileNav } from "./MobileNav";
 import { NavbarChrome } from "./NavbarChrome";
 import { NavLink } from "./NavLink";
 import { NAV_ITEMS, NAV_ITEMS_MOBILE } from "@/lib/nav-items";
-import { cn, breakPoints } from "@/lib/utils";
+import { cn, breakPoints, containerPadding } from "@/lib/utils";
 import { getTranslations } from "next-intl/server";
 
 export async function Navbar() {
@@ -26,8 +26,8 @@ export async function Navbar() {
     <NavbarChrome>
       <div
         className={cn(
-          "mx-auto flex h-[var(--navbar-height)] w-full items-center justify-between gap-4 px-6",
-          "transition-[max-width] duration-300 ease-in-out",
+          "mx-auto flex h-[var(--navbar-height)] w-full items-center justify-between gap-4",
+          containerPadding,
           breakPoints,
         )}
       >

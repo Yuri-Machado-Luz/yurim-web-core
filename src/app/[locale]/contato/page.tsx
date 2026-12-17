@@ -37,9 +37,25 @@ export default async function ContactPage({ params }: LocalePageProps) {
         />
       </FadeIn>
 
-      <div className="grid flex-1 grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-8 lg:gap-10">
+      <div className="grid flex-1 grid-cols-1 items-start gap-5 md:grid-cols-[1.1fr_0.9fr] md:gap-8 lg:gap-10">
         <FadeIn delay={0.1} className="flex min-h-0 flex-col gap-2.5">
-          <Suspense fallback={null}>
+          <h2 className="text-foreground text-lg font-semibold">
+            {contact("formTitle")}
+          </h2>
+          <Suspense
+            fallback={
+              <div
+                aria-hidden="true"
+                className="surface-glass border-border/60 flex w-full animate-pulse flex-col gap-2.5 rounded-2xl border p-4 motion-reduce:animate-none sm:p-5"
+              >
+                <div className="bg-muted h-11 rounded-3xl" />
+                <div className="bg-muted h-11 rounded-3xl" />
+                <div className="bg-muted h-11 rounded-3xl" />
+                <div className="bg-muted h-24 rounded-3xl" />
+                <div className="bg-muted h-11 w-32 self-center rounded-3xl" />
+              </div>
+            }
+          >
             <ContactFormSection
               compact
               labels={{
@@ -71,6 +87,9 @@ export default async function ContactPage({ params }: LocalePageProps) {
         </FadeIn>
         <FadeIn className="flex flex-col gap-4 md:gap-5">
           <section className="flex flex-col gap-2.5">
+            <h2 className="text-foreground text-lg font-semibold">
+              {contact("infoTitle")}
+            </h2>
             <ul className="flex flex-col gap-2">
               <li>
                 <a
@@ -112,7 +131,7 @@ export default async function ContactPage({ params }: LocalePageProps) {
                 </a>
               </li>
               <li>
-                <address className="surface-glass surface-tint card-glow-subtle flex items-center gap-3 !p-3 not-italic">
+                <address className="border-border/60 flex items-center gap-3 rounded-xl border border-dashed p-3 not-italic">
                   <MapPin className="text-muted-foreground size-4 shrink-0" />
                   <span>
                     <span className="field-label block text-xs">
@@ -128,6 +147,9 @@ export default async function ContactPage({ params }: LocalePageProps) {
           </section>
 
           <section className="flex flex-col gap-2">
+            <h2 className="text-foreground text-lg font-semibold">
+              {contact("socialTitle")}
+            </h2>
             <SocialLinks size="sm" showLabels className="mt-0.5" />
           </section>
         </FadeIn>

@@ -89,5 +89,8 @@
       "name": "Git",
       "text": "Daily versioning with organized branches and continuous integration."
     }
-  ]
+  ],
+  "stackHeading": "Stack",
+  "stackPause": "Pause the stack strip",
+  "stackPlay": "Resume the stack strip"
 }

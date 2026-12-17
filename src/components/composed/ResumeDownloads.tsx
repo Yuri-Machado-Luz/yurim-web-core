@@ -12,6 +12,7 @@ export type ResumeDownloadsLabels = {
   docx: string;
   json: string;
   yaml: string;
+  otherFormats: string;
 };
 
 type ResumeDownloadsProps = {
@@ -44,50 +45,57 @@ export function ResumeDownloads({
             PDF
           </a>
         </Button>
-        <Button asChild variant="outline" size={size} className="min-h-11">
-          <a
-            href={`${RESUME_BASE}.docx`}
-            download
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={labels.docx}
-          >
-            <Download className="size-3.5" />
-            DOCX
-          </a>
-        </Button>
-        <Button
-          asChild
-          variant="ghost"
-          size="sm"
-          className="text-muted-foreground min-h-11"
-        >
-          <a
-            href={`${RESUME_BASE}.json`}
-            download
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={labels.json}
-          >
-            JSON
-          </a>
-        </Button>
-        <Button
-          asChild
-          variant="ghost"
-          size="sm"
-          className="text-muted-foreground min-h-11"
-        >
-          <a
-            href={`${RESUME_BASE}.yaml`}
-            download
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={labels.yaml}
-          >
-            YAML
-          </a>
-        </Button>
+        <details className="group">
+          <summary className="text-muted-foreground hover:text-foreground inline-flex min-h-11 cursor-pointer items-center px-2 text-sm underline-offset-4 hover:underline">
+            {labels.otherFormats}
+          </summary>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <Button asChild variant="outline" size={size} className="min-h-11">
+              <a
+                href={`${RESUME_BASE}.docx`}
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={labels.docx}
+              >
+                <Download className="size-3.5" />
+                DOCX
+              </a>
+            </Button>
+            <Button
+              asChild
+              variant="ghost"
+              size="sm"
+              className="text-muted-foreground min-h-11"
+            >
+              <a
+                href={`${RESUME_BASE}.json`}
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={labels.json}
+              >
+                JSON
+              </a>
+            </Button>
+            <Button
+              asChild
+              variant="ghost"
+              size="sm"
+              className="text-muted-foreground min-h-11"
+            >
+              <a
+                href={`${RESUME_BASE}.yaml`}
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={labels.yaml}
+              >
+                YAML
+              </a>
+            </Button>
+          </div>
+        </details>
       </nav>
     </div>
   );

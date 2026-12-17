@@ -12,11 +12,13 @@ import {
 import { Icon } from "./Icons";
 import { Link } from "@/i18n/navigation";
 import type { ContentMeta } from "@/lib/content";
+import { statusBadgeClassName } from "@/lib/status";
 import { cn } from "@/lib/utils";
 
 export type ProjectCardLabels = {
   format: string;
   status?: string;
+  statusKey?: string;
   github: string;
   live: string;
   confidential?: string;
@@ -36,6 +38,7 @@ export function ProjectCard({
   index,
 }: ProjectCardProps) {
   const hasActions = Boolean(project.github || project.liveLink);
+  const hasFooter = hasActions || Boolean(project.stack?.length);
 
   return (
     <Card
@@ -53,7 +56,7 @@ export function ProjectCard({
           ) : null}
           <Link
             href={project.href}
-            className="group/title focus-visible:after:ring-ring inline-block after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-offset-2"
+            className="group/title focus-visible:after:ring-ring inline-block after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-3 focus-visible:after:ring-inset"
             aria-label={project.title}
           >
             <CardTitle
@@ -76,7 +79,10 @@ export function ProjectCard({
             </Badge>
           ) : null}
           {labels.status ? (
-            <Badge variant="secondary" className="text-xs">
+            <Badge
+              variant="outline"
+              className={cn("text-xs", statusBadgeClassName(labels.statusKey))}
+            >
               {labels.status}
             </Badge>
           ) : null}
@@ -89,15 +95,15 @@ export function ProjectCard({
             {project.description}
           </CardDescription>
         ) : null}
-        {project.stack?.length ? (
-          <p className="text-muted-foreground mt-3 font-mono text-xs">
-            {project.stack.join(" · ")}
-          </p>
-        ) : null}
       </CardContent>
 
-      {hasActions ? (
-        <CardFooter className="relative z-10 flex flex-wrap items-center gap-2 pt-2">
+      {hasFooter ? (
+        <CardFooter className="border-border/60 relative z-10 mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 border-t pt-4">
+          {project.stack?.length ? (
+            <p className="text-muted-foreground mr-auto font-mono text-xs">
+              {project.stack.join(" · ")}
+            </p>
+          ) : null}
           {project.github ? (
             <Button asChild variant="outline" size="sm" className="gap-1.5">
               <a

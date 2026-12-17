@@ -58,16 +58,22 @@ export function BlogFeed({
             variant="line"
             className="flex w-auto flex-wrap justify-start"
           >
-            <TabsTrigger value="all" className="min-h-11 px-3">
+            <TabsTrigger value="all" className="min-h-11 gap-1.5 px-3">
               {viewAllLabel}
+              <span className="text-muted-foreground text-xs tabular-nums">
+                {items.length}
+              </span>
             </TabsTrigger>
             {tabs.map((tab) => (
               <TabsTrigger
                 key={tab.value}
                 value={tab.value}
-                className="min-h-11 px-3"
+                className="min-h-11 gap-1.5 px-3"
               >
                 {tab.label}
+                <span className="text-muted-foreground text-xs tabular-nums">
+                  {items.filter(({ post }) => post.format === tab.value).length}
+                </span>
               </TabsTrigger>
             ))}
           </TabsList>
@@ -75,9 +81,11 @@ export function BlogFeed({
       </div>
 
       {filtered.length === 0 ? (
-        <p className="text-muted-foreground">{emptyLabel}</p>
+        <p className="border-border text-muted-foreground rounded-xl border px-5 py-6">
+          {emptyLabel}
+        </p>
       ) : (
-        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
+        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map(({ post, labels }, index) => (
             <StaggerItem
               key={`${filter}-${post.slug}`}
