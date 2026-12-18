@@ -1,3 +1,11 @@
+## [5.3.2](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.3.1...v5.3.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* ajusta alinhamento do hero e do botão sobre ([538eb39](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/538eb392bc010586442c9e413e78338fc495b9aa))
+* quebra linha do texto da hero ([c1fe630](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/c1fe630d3d1c2708b0f1ed2d27f5a983cec2e057))
+
 ## [5.3.1](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.3.0...v5.3.1) (2026-12-17)
 
 
