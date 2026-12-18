@@ -47,4 +47,4 @@ Na demonstração os dados ficam no navegador de quem visita. Nada é enviado pa
 
 O glossário existe só na demonstração: explica faturamento, custo, margem e os outros termos do relatório com exemplo numérico, para quem visita entender o que cada número quer dizer. No sistema real, quem usa já conhece os termos do dia a dia da loja.
 
-![Tela de vendas da demonstração: grade de produtos com preço e estoque ao lado do carrinho com itens, forma de pagamento e total](/images/demo-inventario-pdv.webp)
+![Tela de vendas da demonstração no celular: grade de produtos com preço, estoque e botão de brinde, com o carrinho e o total embaixo](/images/demo-inventario-pdv.webp)

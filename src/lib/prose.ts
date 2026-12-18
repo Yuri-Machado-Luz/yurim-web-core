@@ -7,6 +7,7 @@ export const proseClassName = cn(
   "[&>h3]:mt-4 [&>h3]:scroll-mt-16",
   "[&>h4]:mt-4 [&>h4]:scroll-mt-16",
   "prose-a:text-primary-text prose-a:underline prose-a:decoration-primary-text/50 prose-a:underline-offset-4 prose-a:hover:decoration-primary-text",
+  "prose-img:mx-auto prose-img:max-h-[42rem] prose-img:w-auto",
   "prose-img:rounded-md prose-img:shadow-sm",
   "prose-img:shadow-black/5 dark:prose-img:shadow-black/20",
   "[&>ul]:list-disc [&>ul]:pl-6",
