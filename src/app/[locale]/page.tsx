@@ -92,7 +92,7 @@ export default async function HomePage({ params }: LocalePageProps) {
               className="font-heading text-foreground max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl md:text-7xl"
             />
             <HeroItem>
-              <p className="text-muted-foreground max-w-xl text-base sm:text-lg">
+              <p className="text-muted-foreground max-w-xl text-base whitespace-pre-line sm:text-lg">
                 {home("paragraph")}
               </p>
             </HeroItem>
@@ -110,7 +110,7 @@ export default async function HomePage({ params }: LocalePageProps) {
               </Button>
               <SocialLinks size="4xl" />
             </HeroItem>
-            <HeroItem className="-mt-2 flex flex-wrap justify-end gap-x-6 gap-y-2 sm:justify-start">
+            <HeroItem className="-mt-2 flex flex-wrap justify-start gap-x-6 gap-y-2">
               <a
                 href="/downloads/curriculo-yuri-machado.pdf"
                 download
@@ -244,7 +244,7 @@ export default async function HomePage({ params }: LocalePageProps) {
               </li>
             ))}
           </ul>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="mt-6 flex w-full max-w-xl flex-wrap items-center justify-center gap-x-6 gap-y-3">
             <Button asChild size="lg" className="min-w-42 tracking-wide">
               <Link href="/sobre">{aboutTeaser.cta}</Link>
             </Button>
