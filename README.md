@@ -66,7 +66,7 @@ A interface é bilíngue. Os posts são só em português.
 
 ## Decisões
 
-Registradas em [`docs/adr/`](docs/adr/): conteúdo versionado sem CMS, i18n `as-needed`, OG dinâmica por seção, semantic-release com dois canais, Tailwind com shadcn/ui.
+Registradas em [`docs/adr/`](docs/adr/): conteúdo versionado sem CMS, i18n `as-needed`, OG dinâmica por seção, semantic-release na main, Tailwind com shadcn/ui.
 
 ## Limitações
 
@@ -83,9 +83,9 @@ Vitest cobre: helper `cn`, listagem de posts, schema do contato, metadados por i
 | Branch        | Papel                        |
 | ------------- | ---------------------------- |
 | `main`        | Estável, tags `vX.Y.Z`       |
-| `development` | Alpha, tags `vX.Y.Z-alpha.N` |
+| `development` | Trabalho, sem versão própria |
 
-O trabalho é em `development`. O semantic-release commita `CHANGELOG.md` e `package.json` nas duas branches, então elas divergem nesses arquivos. Promoção para estável: merge de `development` em `main` resolvendo os dois arquivos a favor da versão estável, depois merge de `main` de volta em `development`.
+O trabalho é em `development`, que não gera versão. A release sai só na `main`, com semver limpo (`vX.Y.Z`): promoção é merge de `development` em `main`, e o semantic-release calcula o próximo número pelos commits desde a última tag. Depois, merge de `main` de volta em `development` para alinhar `CHANGELOG.md` e `package.json`.
 
 Commits seguem Conventional Commits. `feat:` gera minor, `fix:` gera patch.
 
