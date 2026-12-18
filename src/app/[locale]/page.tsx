@@ -92,7 +92,7 @@ export default async function HomePage({ params }: LocalePageProps) {
               className="font-heading text-foreground max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl md:text-7xl"
             />
             <HeroItem>
-              <p className="text-muted-foreground max-w-xl text-base sm:text-lg">
+              <p className="text-muted-foreground max-w-xl text-base whitespace-pre-line sm:text-lg">
                 {home("paragraph")}
               </p>
             </HeroItem>
