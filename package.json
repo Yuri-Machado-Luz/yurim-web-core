@@ -5,7 +5,7 @@
   "description": "yurimachado.dev.br — portfolio + blog (Next.js)",
   "packageManager": "pnpm@11.18.0",
   "engines": {
-    "node": ">=22"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "next dev",
