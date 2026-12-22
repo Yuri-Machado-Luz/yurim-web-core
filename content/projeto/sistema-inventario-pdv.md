@@ -29,11 +29,15 @@ O ponto mais delicado sempre foi o custo: nem sempre ele é conhecido na hora da
 
 ## Decisões
 
-- **Custo em três estados: definido, brinde e pendente.** O relatório separa o que ainda não tem custo, em vez de fingir que custou zero. Quando o custo aparece, ele entra e a margem se corrige.
-- **Toda movimentação registrada.** Venda baixa o estoque, cancelamento devolve, e o histórico por produto fica guardado. Erro de caixa se resolve olhando o registro, não a memória de quem vendeu.
-- **Relatório direto.** Faturamento, custo, lucro bruto, margem e ticket médio numa tela só, com exportação em CSV.
-- **Consulta por agente.** A versão oficial tem uma API de consulta via MCP. Qualquer agente (Claude, Muse, Gemini, ChatGPT) conecta e responde pelo chat como está a loja: estoque, vendas, margem. Sem abrir o sistema.
-- **Celular primeiro.** A loja vende pelo celular, então a tela de caixa foi desenhada para toque: grade de produtos, carrinho em folha deslizante, poucos passos até fechar a venda.
+O custo tem três estados: definido, brinde e pendente. O relatório separa o que ainda não tem custo, em vez de atribuir  custo zero. Quando o custo aparece, ele entra e a margem se corrige.
+
+Venda baixa o estoque, cancelamento devolve, e o histórico por produto fica guardado. Erro de caixa se resolve olhando o registro, sem depender da memória de quem vendeu.
+
+Faturamento, custo, lucro bruto, margem e ticket médio com dashboard próprio, com exportação em CSV.
+
+A versão oficial tem uma API do agente, com chave de acesso. Com ela, um agente responde pelo chat como está a loja: estoque, vendas, margem. Sem abrir o sistema, facilitando modificações por áudio.
+
+A loja vende pelo celular, então a tela de caixa foi desenhada para toque: grade de produtos, carrinho em folha deslizante, poucos passos até fechar a venda.
 
 ## Resultado
 
