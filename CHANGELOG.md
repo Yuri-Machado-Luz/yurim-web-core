@@ -1,3 +1,10 @@
+# [5.4.0](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.3.2...v5.4.0) (2027-01-01)
+
+
+### Features
+
+* recoloca Explorer Sort na lista de projetos ([14459be](https://github.com/Yuri-Machado-Luz/yurim-web-core/commit/14459be117ac6e80761b85b7fd0db95575ba6414))
+
 ## [5.3.2](https://github.com/Yuri-Machado-Luz/yurim-web-core/compare/v5.3.1...v5.3.2) (2026-12-18)
 
 
